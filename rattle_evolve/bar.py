@@ -56,6 +56,20 @@ def _inputs(forward, reverse, bits):
     return f, r, Q(f.total(), r.total())
 
 
+def _tails(counts):
+    # For t = exp(-x), use t/(k+t) = t/k - t**2/(k*(k+t)).
+    # Remove a whole leading order only when its exact coefficient vanishes.
+    first = Counter()
+    for (x, k), c in counts.items():
+        first[x] += c/k
+    for (x, k), c in counts.items():
+        if c:
+            if first[x]:
+                yield x, x, k, c
+            else:
+                yield 2*x, x, k, -c/k
+
+
 def _evaluate(f, r, ratio, delta, bits):
     # Turn near-one terms into exact counts minus small positive tails.
     counts = Counter()
@@ -70,14 +84,13 @@ def _evaluate(f, r, ratio, delta, bits):
             else:
                 constant += sign*count
                 counts[-x, 1/k] -= sign*count
-    scale = Q(0) if constant else min((x for (x, k), c in counts.items() if c), default=Q(0))
+    tails = list(_tails(counts))
+    scale = Q(0) if constant else min((p for p, _, _, _ in tails), default=Q(0))
     low = high = constant
     unit = 1 << bits
-    for (x, k), c in counts.items():
-        if not c:
-            continue
+    for power, x, k, c in tails:
         a, b = _exp_minus(x, bits)
-        left, right = _exp_minus(x-scale, bits) if scale else (a, b)
+        left, right = (a, b) if power-scale == x else _exp_minus(power-scale, bits)
         # Bound the numerator and denominator independently. Round each
         # contribution to a common dyadic grid to bound denominator growth.
         l = left/(k+b)

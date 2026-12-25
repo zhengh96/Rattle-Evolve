@@ -6,6 +6,19 @@ from rattle_evolve.bar import bracket, verify, residual
 
 
 class BAR(unittest.TestCase):
+    def test_leading_tail_cancellation(self):
+        for x in (10, 100, 10000):
+            for k in (2, 3, 4, 5):
+                f, r = [x]*(2*k), [x, 2*x]
+                pos = residual(f, r, 0)
+                neg = residual(r, f, 0)
+                self.assertEqual(pos.scale, 2*x if k == 2 else x)
+                self.assertEqual((pos.lower, pos.upper), (-neg.upper, -neg.lower))
+                if k == 2:
+                    self.assertGreater(pos.lower, 0)
+                else:
+                    self.assertLess(pos.upper, 0)
+
     def test_sample_multiplicity(self):
         counts = Counter([0, 0, 8])
         for ambiguous in (counts, dict(counts), set(counts), counts.keys()):
