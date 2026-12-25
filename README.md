@@ -24,6 +24,19 @@ assert refine(vectors, 1, limit=128).decision == "above"
 
 The squared length is exactly 1 + 2⁻⁸⁰. Ordinary binary64 addition rounds that value to 1. The exact calculation certifies a strict inequality. See the [derivation and limitations](research/distance.md) and the [agent instructions](skills/distance-bounds/SKILL.md). Remove the package with `.venv/bin/python -m pip uninstall rattle-evolve`.
 
+## Checking an analytic reference
+
+Use `contains_root` to test a closed rational interval against an analytic length of the form √(a + b√d). A rounded reference can agree with a wrong singleton. This [worked example](research/reference.md) was developed in response to an independent review.
+
+```python
+from fractions import Fraction
+from rattle_evolve.reference import contains_root
+
+q = Fraction(4160783518353059, 2251799813685248)
+assert not contains_root(q, q, a=2, b=1, d=2)
+assert contains_root(q, q + Fraction(1, 2**52), a=2, b=1, d=2)
+```
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
