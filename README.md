@@ -24,6 +24,19 @@ assert refine(vectors, 1, limit=128).decision == "above"
 
 The squared length is exactly 1 + 2⁻⁸⁰. Ordinary binary64 addition rounds that value to 1. The exact calculation certifies a strict inequality. See the [derivation and limitations](research/distance.md) and the [agent instructions](skills/distance-bounds/SKILL.md). Remove the package with `.venv/bin/python -m pip uninstall rattle-evolve`.
 
+## Growth on a geometric grid
+
+When a positive quantity increases by a multiple of its enclosing grid power, [bound the long-run growth](research/growth.md) or [check a proposed cycle](skills/geometric-growth/SKILL.md).
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.growth import bounds, periodic_rate
+
+assert bounds(3, Q(1, 2), 20) == (Q(1, 2), Q(1, 2))
+assert periodic_rate(3, Q(1, 2), 1, (1, 0)) == Q(1, 2)
+assert periodic_rate(3, Q(1, 2), 1, (0, 1)) is None
+```
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
