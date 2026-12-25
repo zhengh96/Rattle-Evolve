@@ -24,6 +24,21 @@ assert refine(vectors, 1, limit=128).decision == "above"
 
 The squared length is exactly 1 + 2⁻⁸⁰. Ordinary binary64 addition rounds that value to 1. The exact calculation certifies a strict inequality. See the [derivation and limitations](research/distance.md) and the [agent instructions](skills/distance-bounds/SKILL.md). Remove the package with `.venv/bin/python -m pip uninstall rattle-evolve`.
 
+## How much error can a short importance run have?
+
+Estimate a finite normalizing constant with four independent draws. Two proposals can rank in opposite orders by variance and expected absolute relative error. This small exact check uses only synthetic integer masses.
+
+```python
+from rattle_evolve.risk import enclose
+
+target = [4, 96]
+left = enclose(target, [1, 99], draws=4)
+right = enclose(target, [9, 91], draws=4)
+assert left[1] < right[0]
+```
+
+See the [derivation and example](research/risk.md). The reference requires an enumerated target for offline evaluation. It uses only the Python standard library.
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
