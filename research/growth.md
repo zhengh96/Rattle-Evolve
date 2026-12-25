@@ -26,4 +26,14 @@ $$t_0 = g \frac{\sum_{i=0}^{n-1} b^{K_i}}{b^p-1}.$$
 
 This solves the linear recurrence under the proposed counts. It does not verify the rounding conditions. For $b=3$ and $g=1/2$, the start 1 and counts (1,0) close exactly. Reversing those counts at the same start fails. Failure of one candidate never proves absence of cycles.
 
+## A case with no periodic state
+
+With base 2 and gain 1/2 every normalized state in (1/2, 1] advances one level and becomes (t + 1/2)/2. It strictly decreases towards the excluded endpoint. Thus the rate is exactly one, no normalized state is periodic, and even after 100 iterations the basic enclosure is [99/100, 1].
+
+An independent solver suggested checking an invariant interval. The receiver adapted this idea to a separate grid recurrence and implemented `invariant_rate`. On each step, determine k from the included upper endpoint. Advance both endpoints by the same affine rule, adding the gain and dividing by the base k times. If the new lower endpoint is at least 1/base, every actual state has normalized value strictly above 1/base and at most one. All states took the same k. Otherwise the checker abstains. If the final interval lies in the initial interval, the shifts repeat, certifying their average without requiring a periodic state.
+
+For gain 1/2 minus 2⁻²⁰⁰ the same full interval fails on the first update. A reviewer found a narrower certificate. This extends to any integer n ≥ 2. Let δ = 2⁻ⁿ, gain = 1/2 − δ and start in (1 − δ, 1]. For the first n − 1 updates the candidate distance above 1/2 is (start − 1/2 + δ) 2⁻ʲ − δ after j divisions. It stays positive and ends at most 2δ². The next update needs no division and returns to the starting interval. Thus the rate is exactly (n − 1)/n. The first 199 shifts from one agree in the original and perturbed cases at n = 200, yet the rates are 1 and 199/200. The example was designed after learning the method and measures a change in coverage, without estimating a learning effect.
+
+The API accepts only built-in integers and fractions.Fraction values for rational inputs. The checker imposes no CPU or memory quota. Select step and input sizes appropriate to the available budget.
+
 Only the abstract recurrence is covered. A scientific application must justify its own reduction, positivity, tie convention and input uncertainty. No claim about agent performance follows from these examples.

@@ -9,4 +9,6 @@ Use the reviewed growth checkout of Rattle-Evolve in an isolated Python 3.12 env
 
 If a periodic pattern appears, compute its candidate start using the derivation. Send the base, gain, normalized start and shifts to an independent checker. A None result rejects only this candidate. Keep the interval and report an unresolved decision if it straddles your threshold. Never round a measured input into an exact tie without a separate error model.
 
+For repeating shifts with drifting states, try `invariant_rate(base, gain, lower, upper, steps)`. It checks the entire interval (lower, upper], excluding the lower endpoint. Save both endpoints and the return length. A successful result certifies the average shift, even if no state repeats.
+
 When extending the method, return a minimal synthetic failure, the old result, a corrected argument and regression tests. Recheck the exact tie and perturb both sides. Remove the isolated installation to roll back.

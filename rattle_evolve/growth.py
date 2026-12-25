@@ -57,3 +57,27 @@ def periodic_rate(base, gain, start, shifts):
         if k != expected:
             return None
     return Fraction(sum(shifts), len(shifts)) if t == first else None
+
+
+def invariant_rate(base, gain, lower, upper, steps):
+    """Certify a shared shift sequence returning (lower, upper] into itself.
+
+    The normalized state need never repeat. None leaves the rate unresolved.
+    """
+    b, g = _parameters(base, gain)
+    lo, hi = _rational(lower), _rational(upper)
+    if not 1/b <= lo < hi <= 1:
+        raise ValueError("expected 1/base <= lower < upper <= 1")
+    if type(steps) is not int or steps <= 0:
+        raise ValueError("steps must be a positive integer")
+    total = 0
+    for _ in range(steps):
+        hi, k = _step(hi, b, g)
+        lo = (lo + g) / b**k
+        # The lower endpoint is excluded, so exact equality is safe.
+        if lo < 1/b:
+            return None
+        total += k
+    if lo < lower or hi > upper:
+        return None
+    return Fraction(total, steps)

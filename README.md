@@ -30,11 +30,12 @@ When a positive quantity increases by a multiple of its enclosing grid power, [b
 
 ```python
 from fractions import Fraction as Q
-from rattle_evolve.growth import bounds, periodic_rate
+from rattle_evolve.growth import bounds, invariant_rate, periodic_rate
 
 assert bounds(3, Q(1, 2), 20) == (Q(1, 2), Q(1, 2))
 assert periodic_rate(3, Q(1, 2), 1, (1, 0)) == Q(1, 2)
 assert periodic_rate(3, Q(1, 2), 1, (0, 1)) is None
+assert invariant_rate(2, Q(1, 2), Q(1, 2), 1, 1) == 1
 ```
 
 ## Research protocol
