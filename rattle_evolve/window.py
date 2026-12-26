@@ -56,16 +56,27 @@ def _lower_success(n,x,tail,steps):
     if x == 0:
         return Q(0)
 
+    # Sum the shorter of the success tail and its complement. Factor
+    # out the common power before evaluating the homogeneous polynomial.
+    direct = 2*x > n
+    start = x if direct else n-x+1
+    threshold = tail if direct else 1-tail
+    coefficients = []
+    choose = 1
+    for i in range(1,n-start+1):
+        choose = choose*(n+1-i)//i
+        coefficients.append(choose)
+
     def below(p):
-        # P(X >= x) < tail iff the unnormalized left sum exceeds
-        # (1-tail)*denominator**n. Every ratio update is integral.
         a,d = p.numerator,p.denominator
-        b = d-a
-        term = total = b**n
-        for j in range(1,x):
-            term = term*(n+1-j)*a//(j*b)
-            total += term
-        return total*tail.denominator > (tail.denominator-tail.numerator)*d**n
+        u,v = (a,d-a) if direct else (d-a,a)
+        poly = power = 1
+        for coefficient in coefficients:
+            power *= v
+            poly = poly*u + coefficient*power
+        left = poly*u**start*threshold.denominator
+        right = d**n*threshold.numerator
+        return left < right if direct else left > right
 
     return _below_root(below,steps)
 
