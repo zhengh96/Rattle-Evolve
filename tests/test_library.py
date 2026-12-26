@@ -49,6 +49,10 @@ class Library(unittest.TestCase):
             self.assertEqual(result["capabilities"]["pooling"]["entry"], "excess")
             companion, = result["related"]["pooling"]
             self.assertEqual(companion["entry"], "paired_excess")
+            module, entry = companion["callable"].rsplit(".", 1)
+            self.assertIs(getattr(import_module(module), entry), paired_excess)
+            self.assertIn("positive means worse", companion["returns"])
+            self.assertIn("mean over pilots", companion["returns"])
             self.assertEqual(companion["signature"], "paired_excess" + str(signature(paired_excess)))
             self.assertIn("left minus right", companion["requires"])
             self.assertIn("pairing", companion["avoid"])

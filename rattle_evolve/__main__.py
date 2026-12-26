@@ -36,7 +36,10 @@ def _paired_entry():
     from .pooling import paired_excess
     return {
         "entry": paired_excess.__name__,
+        "callable": f"{paired_excess.__module__}.{paired_excess.__name__}",
         "signature": paired_excess.__name__ + str(signature(paired_excess)),
+        "returns": "Fraction, mean over pilots of pooled squared loss minus unpooled squared loss "
+                   "against the remaining pairs' mean difference, positive means worse.",
         "question": "How does fixed historical pooling change squared loss for a paired difference?",
         "requires": "Use left minus right, two or more intact pairs of exact rational readings, "
                     "and a historical pair and separate weights in [0, 1] fixed before the replay.",
@@ -70,7 +73,7 @@ def main():
             output["related"] = {"pooling": [paired]}
             lines.append(f"pooling      {paired['entry']}: {paired['question']}")
             if args.show:
-                lines.extend([paired["signature"], paired["requires"], paired["avoid"]])
+                lines.extend([paired["signature"], paired["requires"], paired["returns"], paired["avoid"]])
         if args.show:
             item = catalog[args.show]
             entry = getattr(import_module(f"rattle_evolve.{args.show}"), item["entry"])

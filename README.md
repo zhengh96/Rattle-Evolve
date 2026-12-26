@@ -22,7 +22,7 @@ Use `--show NAME --json` for a single guide and `--check NAME` to verify its syn
 
 ## Choosing between three measurement questions
 
-In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when present. For example, `related.pooling` exposes the paired call, its signature and its assumptions for users who have two readings per trial.
+In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when present. For example, `related.pooling` exposes the full callable path, signature, assumptions and loss direction for users who have two readings per trial.
 
 * To compare a fixed historical weight with a single current measurement, use [pooling](research/pooling.md). Keep pairs intact. The same two columns can imply opposite decisions under a different pairing.
 * To evaluate buying a second current measurement on a limited set of items, use [repeat](research/repeat-value.md). It requires recorded triples and a fixed priority policy.
