@@ -27,8 +27,11 @@ def _probabilities(costs, k, unit):
     ordered = sorted(costs)
     # The kth and (k+1)st costs also bound x, even in the presence of
     # extreme outliers. See the two one-sided counts in the derivation.
-    x_min = max(ordered[0]*k/(n-k), ordered[k-1]/n)
-    x_max = min(ordered[-1]*k/(n-k), ordered[k]*n)
+    x_min = ordered[0]*k/(n-k)
+    x_max = ordered[-1]*k/(n-k)
+    if type(k) is int:
+        x_min = max(x_min, ordered[k-1]/n)
+        x_max = min(x_max, ordered[k]*n)
     # Work on an integer grid for x with a common denominator, doubling
     # the denominator at each step instead of rounding the bisection.
     left = x_min.numerator * x_max.denominator
@@ -126,6 +129,41 @@ def minimize(costs: Sequence[tuple[Number, Number]], mass: int,
     all remaining corners after monotone elimination, up to numerical bounds.
     An incomplete result uses a box lower bound and a feasible upper bound.
     """
+    if type(mass) is not int:
+        raise ValueError("expected integer mass")
+    return _solve(costs, mass, linear, bits, max_corners)
+
+
+def minimize_fractional(costs: Sequence[tuple[Number, Number]], mass: Number,
+                        *, bits: int = 80, max_corners: int = 4096) -> Bounds:
+    """Bound four times the minimum variance sum without a linear term.
+
+    For a nonintegral total, refuse unless the other costs on each free
+    coordinate satisfy the ratio condition. Integral totals use minimize.
+    """
+    k = _rational(mass)
+    if k.denominator == 1:
+        return minimize(costs, k.numerator, bits=bits, max_corners=max_corners)
+    return _solve(costs, k, None, bits, max_corners)
+
+
+def _require_curvature(box):
+    if len(box) <= 2:
+        return
+    # Each extremum can lose two indices, the moving coordinate and
+    # the opposite extremum. A cost cannot take two values at once.
+    smallest = sorted((lo, i) for i, (lo, _) in enumerate(box))[:3]
+    largest = sorted(((hi, i) for i, (_, hi) in enumerate(box)), reverse=True)[:3]
+    for i, (lo, hi) in enumerate(box):
+        if lo == hi:
+            continue
+        for a, j in smallest:
+            for b, h in largest:
+                if i != j and i != h and j != h and b > a and b*b + a*a > 62*a*b:
+                    raise ValueError("cannot certify fractional mass at this cost ratio")
+
+
+def _solve(costs, mass, linear, bits, max_corners):
     if (type(bits) is not int or bits < 2 or type(max_corners) is not int
             or max_corners < 1):
         raise ValueError("bits must be >= 2 and max_corners >= 1")
@@ -136,12 +174,16 @@ def minimize(costs: Sequence[tuple[Number, Number]], mass: int,
         raise ValueError("expected an ordered sequence of coefficients")
     box = [(_rational(a), _rational(b)) for a,b in costs]
     coeff = [Fraction(0)]*len(box) if linear is None else [_rational(a) for a in linear]
-    if type(mass) is not int or not 0 < mass < len(box):
-        raise ValueError("mass must be an integer strictly between zero and n")
+    if len(box) < 2 or not 0 < mass < len(box):
+        raise ValueError("need at least two costs and mass strictly between zero and n")
     if any(not 0 < a <= b for a,b in box):
         raise ValueError("positive ordered costs required")
     if len(coeff) != len(box) or max(coeff)-min(coeff) > 2:
         raise ValueError("one coefficient per cost, with spread <= 2")
+    if type(mass) is not int:
+        if linear is not None:
+            raise ValueError("fractional mass does not support a linear term")
+        _require_curvature(box)
     unit = 1 << bits
     offset = (max(coeff)+min(coeff))/2
     bias = [((a-offset)*unit//1, -((offset-a)*unit//1)) for a in coeff]

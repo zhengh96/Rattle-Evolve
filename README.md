@@ -20,6 +20,16 @@ assert ordered.complete and ordered.corners <= 9
 
 Each pair specifies the positive rational bounds of a separate cost c in p=x/(x+c). Pass integers or fractions. The returned interval encloses the minimum of **four times** the variance sum, plus the specified linear term. The largest and smallest linear coefficients may differ by at most 2. Check the interval width even when `complete` is true. Shared adjustable parameters, fractional totals and optimization of the maximum fall outside the theorem. To remove this installation, discard the isolated environment.
 
+For nonintegral totals without a linear term, use the separate [ratio test and solver](research/fractional-minimum.md). On each adjustable axis the largest feasible ratio R between two distinct other costs must satisfy R+1/R ≤ 62, with R=1 for a single other cost. Wider ratios can admit interior minima. Both APIs return the same scale.
+
+```python
+from fractions import Fraction
+from rattle_evolve.profile_box import minimize_fractional
+
+result = minimize_fractional([(1, 1)] * 3, Fraction(3, 2))
+assert result.complete and result.lower <= 3 <= result.upper
+```
+
 For a returned improvement, include a synthetic input, assumptions, a reference that does not depend on your shortcut, the old and new bounds, cost and a case where the shortcut must be refused. See the [transfer procedure](research/transfer.md).
 
 ## Research question
