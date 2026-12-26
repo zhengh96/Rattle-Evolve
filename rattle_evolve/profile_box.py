@@ -24,13 +24,16 @@ def _rational(x):
 def _probabilities(costs, k, unit):
     """Return intervals for unit*x/(x+c), with x chosen to balance the sum."""
     n = len(costs)
-    lo, hi = min(costs), max(costs)
-    # x is between the two roots obtained by making all costs lo or hi.
+    ordered = sorted(costs)
+    # The kth and (k+1)st costs also bound x, even in the presence of
+    # extreme outliers. See the two one-sided counts in the derivation.
+    x_min = max(ordered[0]*k/(n-k), ordered[k-1]/n)
+    x_max = min(ordered[-1]*k/(n-k), ordered[k]*n)
     # Work on an integer grid for x with a common denominator, doubling
     # the denominator at each step instead of rounding the bisection.
-    left = lo.numerator * hi.denominator * k
-    right = hi.numerator * lo.denominator * k
-    den = lo.denominator * hi.denominator * (n-k)
+    left = x_min.numerator * x_max.denominator
+    right = x_max.numerator * x_min.denominator
+    den = x_min.denominator * x_max.denominator
     nums = [(c.numerator, c.denominator) for c in costs]
     iterations = (right//left).bit_length() + unit.bit_length() + 3
     for _ in range(iterations):
@@ -55,16 +58,16 @@ def _enclose(box, k, unit):
     low, high = zip(*box)
     if low == high:
         return _probabilities(low, k, unit)
-    # Bound x via the two extreme systems. At the low-cost solution, changing
-    # one denominator from lo to hi maps p to p*lo/(p*lo+(1-p)*hi).
+    # All coordinates constrain the same x. Use each informative one to
+    # bound x before evaluating a tail with a wide cost ratio.
     small = _probabilities(low, k, unit)
     large = _probabilities(high, k, unit)
+    xmin = max(c*p/(unit-p) for c,(p,_) in zip(low,small,strict=True))
+    xmax = min((c*q/(unit-q) for c,(_,q) in zip(high,large,strict=True)
+                if q < unit), default=max(high)*k/(len(box)-k))
     out = []
-    for (lo, hi), (p, _), (_, q) in zip(box, small, large, strict=True):
-        a = lo.numerator*hi.denominator
-        b = hi.numerator*lo.denominator
-        out.append((unit*p*a // (p*a+(unit-p)*b),
-                    -((-unit*q*b) // (q*b+(unit-q)*a))))
+    for lo, hi in box:
+        out.append((unit*xmin // (xmin+hi), -((-unit*xmax) // (xmax+lo))))
     return out
 
 
@@ -144,11 +147,20 @@ def minimize(costs: Sequence[tuple[Number, Number]], mass: int,
     bias = [((a-offset)*unit//1, -((offset-a)*unit//1)) for a in coeff]
     cover = _reduce(box, mass, bias, unit)
     free = [i for i,(a,b) in enumerate(box) if a != b]
-    complete = 2**len(free) <= max_corners
+    free.sort(key=box.__getitem__)
+    ordered = (len({coeff[i] for i in free}) <= 1 and
+               all(box[i][1] <= box[j][0] for i,j in zip(free, free[1:])))
+    required = len(free)+1 if ordered else 2**len(free)
+    complete = required <= max_corners
     costs_at_corner = [a for a,b in box]
     lower = upper = None
     count = 0
-    choices = product((0,1), repeat=len(free)) if complete else [(0,)*len(free)]
+    if not complete:
+        choices = [(0,)*len(free)]
+    elif ordered:
+        choices = ((0,)*j + (1,)*(len(free)-j) for j in range(len(free)+1))
+    else:
+        choices = product((0,1), repeat=len(free))
     for choice in choices:
         for i, side in zip(free, choice, strict=True):
             costs_at_corner[i] = box[i][side]

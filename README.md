@@ -12,9 +12,15 @@ from rattle_evolve.profile_box import minimize
 result = minimize([(1, 9)] * 4, mass=2)
 assert result.lower <= 3 <= result.upper
 assert result.upper - result.lower < 1e-15
+
+# With equal linear coefficients, eight ordered intervals need at most nine corners.
+ordered = minimize([(10**i, 10**(i+1)) for i in range(8)], 4, max_corners=9)
+assert ordered.complete and ordered.corners <= 9
 ```
 
-Each pair specifies the positive rational bounds of a separate cost c in p=x/(x+c). Pass integers or fractions. The returned interval encloses the minimum of **four times** the variance sum, plus the specified linear term. Check its width even when `complete` is true. Shared adjustable parameters, fractional totals and optimization of the maximum fall outside the theorem. To remove this installation, discard the isolated environment.
+Each pair specifies the positive rational bounds of a separate cost c in p=x/(x+c). Pass integers or fractions. The returned interval encloses the minimum of **four times** the variance sum, plus the specified linear term. The largest and smallest linear coefficients may differ by at most 2. Check the interval width even when `complete` is true. Shared adjustable parameters, fractional totals and optimization of the maximum fall outside the theorem. To remove this installation, discard the isolated environment.
+
+For a returned improvement, include a synthetic input, assumptions, a reference that does not depend on your shortcut, the old and new bounds, cost and a case where the shortcut must be refused. See the [transfer procedure](research/transfer.md).
 
 ## Research question
 
