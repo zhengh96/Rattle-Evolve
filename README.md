@@ -39,6 +39,19 @@ assert left[1] < right[0]
 
 See the [derivation and example](research/risk.md). The reference requires an enumerated target for offline evaluation. It uses only the Python standard library.
 
+## How often could an entire run miss an event?
+
+For exact stationary miss probabilities and a separately justified spectral bound, use the [consecutive miss bounds](research/avoidance.md). In this example the probability of a miss is 4/5 and the probability of two consecutive misses is 7/10. The finite reversible chain must have all nonconstant eigenvalues in [0, 3/5].
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.avoidance import bounds
+
+assert bounds([Q(4,5), Q(7,10)], Q(3,5), 3) == (Q(49,80), Q(313,500))
+```
+
+The bounds are simultaneously attainable at all longer horizons. Substituting observed frequencies can give an incorrect answer even when the input passes every consistency test. See the [agent instructions](skills/finite-sampling/SKILL.md).
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
