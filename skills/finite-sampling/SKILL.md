@@ -1,11 +1,12 @@
 ---
 name: finite-sampling
-description: Audit small importance samples or bound the probability of missing an event on every observation of a stationary reversible chain.
+description: Audit small importance samples, count complete misses on truncated runs or bound miss probabilities for stationary reversible chains.
 ---
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
 
 * Known finite target and proposal masses, independent sampling with replacement, expected absolute relative normalizer error — use rattle_evolve.risk.enclose. Supply integer masses in identical state order. Report an unresolved comparison when intervals overlap.
+* Fixed list of starts, possibly incomplete or dependent — use rattle_evolve.roster.first_window. Verify the enrollment list and join continuations before counting each origin once. Keep empty prefixes. Report counts and the fraction range under arbitrary missing tails. Never substitute these fractions for population probabilities.
 * Exact probabilities for consecutive misses and a justified spectral cap — use rattle_evolve.avoidance.bounds. Entry j counts misses on every one of the first j observations, beginning at j=1. Verify equilibrium start, reversibility and nonnegative spectrum off constants. Use fractions.Fraction. State how the cap was justified independently of the readout.
 * Only one duration recorded, with a valid probability interval for complete misses — use rattle_evolve.window.from_interval. A confidence interval retains its coverage assumptions. Check the same spectral and stationarity conditions as for exact prefixes.
 * Independent, identically distributed equilibrium restarts, with duration, number of starts, horizon, event and error level selected before sampling — use rattle_evolve.window.from_independent_runs. Require the same finite reversible transition kernel and cadence, nonnegative spectrum and a justified cap below one. Count runs with no occurrence at all. Report the propagated confidence interval and assumptions. Each endpoint includes at most 2^-32 absolute numerical slack.

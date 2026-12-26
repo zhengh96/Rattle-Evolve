@@ -41,6 +41,18 @@ See the [derivation and example](research/risk.md). The reference requires an en
 
 ## How often could an entire run miss an event?
 
+For a [fixed list of runs](research/roster.md), include every start once, even when follow-up ended early. Each row contains an origin ID, the number of consecutive observations checked and the one-based first hit, if observed.
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.roster import first_window
+
+counts = first_window(3, [("a", 4, 4), ("b", 1, 1), ("c", 2, None)])
+assert counts.fractions == (Q(1, 3), Q(2, 3))
+```
+
+These fractions describe only the listed starts. They cannot serve as probability inputs to the methods below.
+
 For exact stationary miss probabilities and a separately justified spectral bound, use the [consecutive miss bounds](research/avoidance.md). In this example the probability of a miss is 4/5 and the probability of two consecutive misses is 7/10. The finite reversible chain must have all nonconstant eigenvalues in [0, 3/5].
 
 ```python
