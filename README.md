@@ -20,6 +20,10 @@ python3.12 -m venv .venv
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
 
+## Which records should I keep for a future measurement?
+
+[Retention](research/retention.md) chooses a fixed number of records from an ordered archive. It gives a checkable worst-case error for questions fixed independently of the draw. If the researcher chose the question after inspecting the retained records, use the separate ranges in `Plan.bounds`. Run `python -I -m rattle_evolve --check retention` after installation.
+
 ## Can a label forget its start and remember it later?
 
 The [refresh example](research/refresh.md) shows why a single successful lag can mislead. Its second Gibbs label is independent of the initial label for every mixture weight. Dependence returns at the third draw for some weights. Run `python -I -m rattle_evolve --check refresh` after installation. The checker accepts finite reversible flows and reports exact counterexample priors.

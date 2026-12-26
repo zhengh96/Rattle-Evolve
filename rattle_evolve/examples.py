@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, pairing, paths
-from . import pooling, profile_box, reference, refresh, repeat, reporting, risk, roster, tilt, window
+from . import pooling, profile_box, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -143,6 +143,13 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _retention() -> None:
+    design = retention.plan([(1,)] * 4, 2, max_size=2)
+    _expect((design.lower, design.worst), (2, 2))
+    _expect(design.estimate({0: 1, 2: 1}), (4,))
+    _expect(design.bounds({0: 1, 2: 1}), ((2, 4),))
+
+
 def _budget() -> None:
     reports = (Q(106, 125), Q(4, 5)) * 2
     _expect(budget.symmetric_floor(reports[1], reports[3]), Q(13, 4))
@@ -177,6 +184,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "refresh": _refresh,
     "repeat": _repeat,
     "reporting": _reporting,
+    "retention": _retention,
     "risk": _risk,
     "roster": _roster,
     "tilt": _tilt,
