@@ -18,6 +18,23 @@ class Evaluation:
     within: Fraction
     probabilities: tuple[Triple, ...]
 
+    def expected_cost(self, costs) -> Fraction:
+        """Price only the additional trials in the same row and trial order.
+
+        Supply positive costs in one common unit. The policy still buys a
+        fixed count. An expected cost cannot enforce a per-run limit.
+        """
+        if len(_sequence(costs)) != len(self.probabilities):
+            raise ValueError("expected one cost triple per item")
+        bill = Fraction()
+        for prices, probs in zip(costs, self.probabilities, strict=True):
+            t = _triple(prices)
+            if min(t) <= 0:
+                raise ValueError("trial costs must be positive")
+            for j, probability in enumerate(probs):
+                bill += probability * (t[j-1] + t[j-2]) / 6
+        return bill
+
 
 def _number(x):
     if type(x) in (int, Fraction) or (type(x) is float and isfinite(x)):

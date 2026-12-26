@@ -17,9 +17,10 @@ budget = 1
 out = evaluate(values, priority, budget)
 assert out.baseline == 1
 assert out.loss == Fraction(29, 24)  # buying according to this rule hurts
+assert out.expected_cost([(10, 1, 1), (4, 4, 4)]) == Fraction(9, 2)
 ```
 
-Use three completed trials per item, one common nominal repeat price, and a predeclared row order. This evaluates prediction of another trial. It cannot determine whether all three trials share a bias. The example is synthetic. See [how to return a change](research/transfer.md) for evidence and rollback requirements.
+Use three completed trials per item, a fixed purchase count and a predeclared row order. If trial prices vary, `expected_cost` measures the expected repeat bill under that same rule. It cannot guarantee a deadline or detect a bias shared by all trials. The example is synthetic. See [how to return a change](research/transfer.md) for evidence and rollback requirements.
 
 ## Exact distance bounds
 
