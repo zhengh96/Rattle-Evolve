@@ -1,5 +1,20 @@
 # Rattle-Evolve
 
+## How many independent draws do you need?
+
+Use [conditional root moments](research/conditional-root.md) when each row has a known finite distribution and the quantity of interest is a nonlinear estimate **after** resampling all rows. A draw picks one positive cost c from each independent row in proportion to its integer weight. The estimate is log x, with x chosen so that the sum of x/(x+c) is half the row count.
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.conditional import moments
+
+row = [(Q(1,2), 1), (2, 1)]
+result = moments([row, row], degree=20)
+assert result.draws(Q(1,10)) == (25, 25)
+```
+
+Here the mean of 25 complete independent estimates reaches a root mean square error of 0.1 relative to its own expectation. Distinct count endpoints mean the minimum remains unresolved. Independence matters. Copying the same draw to both rows would require 49 draws. The proof covers the specified finite law and exact roots. It does not establish physical equilibration. Use Python 3.12 or newer, with the installation and test commands below.
+
 ## Minimum information under uncertain logistic costs
 
 When a common offset is refit to keep the sum of probabilities at a fixed integer, independently varying costs change every probability. This candidate bounds the minimum of a sum of Bernoulli variances with an optional linear term. It includes a [proof, algorithm and counterexample](research/balanced-minimum.md).
