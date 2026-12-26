@@ -57,6 +57,21 @@ def word_probability(a, b, p, word):
 
 
 class Refresh(TestCase):
+    def test_fourth_symbol_is_needed(self):
+        from rattle_evolve.refresh import stride_two
+
+        a = normalized([[0, 0, 2, 0], [0, 0, 0, 2], [2, 0, 1, 1], [0, 2, 1, 1]])
+        b = normalized([[0, 0, 3, 0], [0, 0, 0, 1], [3, 0, 0, 1], [0, 1, 1, 2]])
+        p = Q(1, 2)
+        for size in range(1, 4):
+            for word in product("AB", repeat=size):
+                self.assertEqual(word_probability(a, b, p, word), p**size)
+        self.assertEqual(word_probability(a, b, p, "ABBA"), Q(1023, 16384))
+        for bad in (stride_two(a, b, p), stride_two(a, b)):
+            self.assertEqual(len(bad.word), 4)
+            self.assertNotEqual(bad.actual, bad.expected)
+            self.assertEqual(bad.actual, word_probability(a, b, bad.prior, bad.word))
+
     def test_stride_two(self):
         from rattle_evolve.refresh import stride_two
 
