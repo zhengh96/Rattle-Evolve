@@ -95,6 +95,12 @@
     "requires": "Give each distinct observable signal a positive integer mass and a label, with rewards in [0, 1] and randomized unit-cost funding under an expected budget.",
     "avoid": "Do not apply this bound to a hard quota per batch."
   },
+  "retention": {
+    "question": "Which records should I keep to estimate several totals from a later bounded measurement?",
+    "entry": "plan",
+    "requires": "Use ordered, nonzero integer coefficient vectors. Keep one independent random draw per contiguous block and fix the measurement independently of those draws.",
+    "avoid": "For a question selected using the retained records, use Plan.bounds instead of the fixed-question risk guarantee."
+  },
   "risk": {
     "question": "What is the expected absolute relative error of an importance sampling estimate of the normalizing constant?",
     "entry": "enclose",
