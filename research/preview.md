@@ -14,6 +14,7 @@ Start from the question and the type of evidence you already have. Run `python -
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |
+| Can label dependence return after two draws? | [refresh](refresh.md) | Fixed reversible coordinate kernels and conditional equilibrium starts |
 | What can merging signals cost? | [reporting](reporting.md) | Budget holds in expectation under randomized funding |
 | Which scores survive separation of paired streams? | [pairing](pairing.md) | Keep one verified pairing and the common score order |
 | Can a balanced logistic minimum be restricted to corners? | [profile_box](balanced-minimum.md) | Check the [nonintegral case](fractional-minimum.md) separately |

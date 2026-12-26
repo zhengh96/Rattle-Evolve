@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from . import avoidance, bar, conditional, contrast, distance, group_risk, growth, pairing, paths
-from . import pooling, profile_box, reference, repeat, reporting, risk, roster, window
+from . import pooling, profile_box, reference, refresh, repeat, reporting, risk, roster, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -134,6 +134,14 @@ def _group_risk() -> None:
     _expect(r.loss(Q(1, 2)), Q(1, 4))
 
 
+def _refresh() -> None:
+    a = [[Q(x,32) for x in row] for row in ((3,2,7), (2,1,1), (7,1,8))]
+    b = [[a[i][j] for j in (1,0,2)] for i in (1,0,2)]
+    result = refresh.audit(a, b, Q(1,4))
+    _expect((result.two_failure, result.correlations[1]), (None, 0))
+    _expect(result.correlations[2] > 0 and result.three_failure is not None, True)
+
+
 EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
@@ -147,6 +155,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "pooling": _pooling,
     "profile_box": _profile_box,
     "reference": _reference,
+    "refresh": _refresh,
     "repeat": _repeat,
     "reporting": _reporting,
     "risk": _risk,
