@@ -3,7 +3,7 @@ name: distance-bounds
 description: Certify a path length, a difference of path lengths or a signed sum of real square roots of rationals.
 ---
 
-Use a reviewed Rattle-Evolve 0.3.0rc1 checkout or installation. Confirm the exact inputs. Distinguish a sum of lengths from the length of a sum, a squared norm, an optimization objective or a floating-point execution trace.
+Use a reviewed Rattle-Evolve revision that includes the `paths` and `reference` modules. Record the version or commit and confirm the exact inputs. Distinguish a sum of lengths from the length of a sum, a squared norm, an optimization objective or a floating-point execution trace.
 
 For two paths, call `rattle_evolve.paths.compare_paths(left, right, threshold=offset)` on sequences of displacement vectors. It compares left length minus right length minus offset with zero. For a signed sum, call `compare_roots(terms, constant=offset)` in the same module with pairs of rational coefficients and nonnegative rational radicands. Here the offset is **added**. Try a one-term check for the sign convention. Save the precision and rank limits, returned method and interval. An unresolved comparison has no certified sign. Do not silently increase limits. Rank can cost exponential work.
 
