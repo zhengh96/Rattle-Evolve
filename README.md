@@ -80,6 +80,21 @@ The resulting 95% confidence interval, rounded outward to five decimal places, i
 
 Installed agent guides and derivations are under `share/rattle-evolve/` in the environment prefix. For rollback remove the isolated environment or reinstall the previously reviewed revision.
 
+## What could be lost by merging observations?
+
+A later agent can fund selected cases under an expected budget. Three distinguishable signals occur with relative frequencies 3, 1 and 4. The first two get the same label. Compare optimal funding with and without the full observation for every possible conditional reward in [0,1].
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.reporting import audit
+
+result = audit([3, 1, 4], ["small", "small", "large"])
+assert result.loss == Q(3, 32)
+assert result.budget == Q(1, 8) and result.successes == (1,)
+```
+
+For this witness, only the second signal pays. With full observations the return is 1/8. With labels alone it is 1/32. The gap of 3/32 is the most the merger can cost in this model. See the [proof, assumptions and resource limits](research/reporting.md).
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.

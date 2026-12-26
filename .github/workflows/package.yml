@@ -25,4 +25,5 @@ jobs:
           "$py" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests"
           test -s verify-env/share/rattle-evolve/research/window.md
           test -s verify-env/share/rattle-evolve/research/roster.md
+          test -s verify-env/share/rattle-evolve/research/reporting.md
           test -s verify-env/share/rattle-evolve/skills/finite-sampling/SKILL.md

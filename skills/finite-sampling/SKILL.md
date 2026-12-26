@@ -1,9 +1,11 @@
 ---
 name: finite-sampling
-description: Audit small importance samples, count complete misses on truncated runs or bound miss probabilities for stationary reversible chains.
+description: Audit small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
 ---
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
+
+When selecting what to report before a later funding decision, use rattle_evolve.reporting.audit only for distinct observable signals with known integer relative frequencies. Each signal receives one label. Check that funding costs one unit, randomization is allowed under an expected budget and conditional rewards lie in [0,1]. Return the maximum loss and synthetic witness. Keep the original observations if the bound exceeds the acceptable loss or if the subset limit was reached.
 
 * Known finite target and proposal masses, independent sampling with replacement, expected absolute relative normalizer error — use rattle_evolve.risk.enclose. Supply integer masses in identical state order. Report an unresolved comparison when intervals overlap.
 * Fixed list of starts, possibly incomplete or dependent — use rattle_evolve.roster.first_window. Verify the enrollment list and join continuations before counting each origin once. Keep empty prefixes. Report counts and the fraction range under arbitrary missing tails. Never substitute these fractions for population probabilities.
