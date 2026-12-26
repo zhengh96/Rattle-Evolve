@@ -20,6 +20,10 @@ python3.12 -m venv .venv
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
 
+## Can I stop verifying a batch of predictions early?
+
+[Inspection](research/inspection.md) computes the chance of leaving too many errors after replacing every checked prediction. Two stopping rules can each pass a 5% limit and fail together. Run `python -I -m rattle_evolve --check inspection` after installation to reproduce this example. If a single large error matters, first use `severe_floor` to test whether the proposed budget is even possible.
+
 ## Which records should I keep for a future measurement?
 
 [Retention](research/retention.md) chooses a fixed number of records from an ordered archive. It gives a checkable worst-case error for questions fixed independently of the draw. If the researcher chose the question after inspecting the retained records, use the separate ranges in `Plan.bounds`. Run `python -I -m rattle_evolve --check retention` after installation.
