@@ -3,4 +3,4 @@
 Use --show NAME for a call signature and assumptions, --check for the
 synthetic tests, and --json for machine-readable output.
 """
-__version__ = "0.3.0rc4"
+__version__ = "0.3.0rc5"

@@ -26,6 +26,8 @@ The [refresh example](research/refresh.md) shows why a single successful lag can
 
 ## Choosing a measurement question
 
+Use [tilt](research/tilt.md) to check whether two forward and two reverse work averages could arise from the same pair of equilibrium populations. It can reject a joint explanation even when both directions separately have positive variance. Run `python -I -m rattle_evolve --check tilt` after installation. The accompanying guide explains why a pass alone cannot validate a simulation.
+
 In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when present. For example, `related.pooling` exposes the full callable path, signature, assumptions and loss direction for users who have two readings per trial.
 
 * To compare a fixed historical weight with a single current measurement, use [pooling](research/pooling.md). Keep pairs intact. The same two columns can imply opposite decisions under a different pairing.
