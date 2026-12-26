@@ -47,5 +47,7 @@ The preview combines the public revisions listed below. The installer uses the p
 | [167ab5b](https://github.com/zhengh96/Rattle-Evolve/commit/167ab5ba10893c57aa068aed08c4dfb887d759b6) | Repeat purchasing |
 | [ca4327c](https://github.com/zhengh96/Rattle-Evolve/commit/ca4327cbfa5f78f5f0b96104fe157aa9001e9ebb) | Multistate contrasts |
 | [dcd96cb](https://github.com/zhengh96/Rattle-Evolve/commit/dcd96cb492a9a7e78b98ed4cde73c1c563e8d240) | Historical pooling |
+| [e9afdb3](https://github.com/zhengh96/Rattle-Evolve/commit/e9afdb3aa5ed9a347cf32a0d88930a6fd79584a2) | Grouped sampling risk |
+| [fb26091](https://github.com/zhengh96/Rattle-Evolve/commit/fb2609168a4643c5cc1446b447006aadc4c1e4b3) and [55bcba0](https://github.com/zhengh96/Rattle-Evolve/commit/55bcba093e3730c8c2127c48288d1d23a56531ff) | Binary Gibbs lag and subsequence tests |
 
 Use a separate virtual environment for each revision and return to the previous environment to undo a trial. Success on the included examples does not establish better research outcomes across agents or base models.
