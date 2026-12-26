@@ -72,6 +72,15 @@ class Library(unittest.TestCase):
         self.assertNotIn("related", json.loads(invoke("--show", "bar", "--json").stdout))
         self.assertIn("paired_excess(", invoke("--show", "pooling").stdout)
 
+    def test_stride_two_discovery(self):
+        for options in ((), ("--show","refresh")):
+            result = json.loads(invoke(*options, "--json").stdout)
+            companion, = result["related"]["refresh"]
+            self.assertEqual(companion["callable"], "rattle_evolve.refresh.stride_two")
+            self.assertIn("prior", companion["signature"])
+            self.assertIn("joint independence", companion["returns"])
+        self.assertIn("stride_two(", invoke("--show", "refresh").stdout)
+
     def test_research_guides(self):
         titles = {
             "refresh": ["When a Gibbs label forgets and remembers"],

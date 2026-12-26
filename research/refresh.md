@@ -57,4 +57,29 @@ b = [[0,0,3,0], [0,0,0,1], [3,0,0,1], [0,1,1,6]]
 
 Lag two passes for every prior, since $u$ is zero on the last two states. At $p=1/2$ direct propagation gives lag-four correlation $7/8192$. Even the equal-mass capacity test passes, but these particular kernels fail at lag three. The tests include direct propagation from both initial laws.
 
+## Is every other label jointly independent?
+
+Lag three gives a sufficient condition, yet a process can fail it and still give independent labels at every other draw. Use this exact test on **small** models. The first two lines below convert the four-state example above.
+
+~~~python
+a = [[Q(x,16) for x in row] for row in a]
+b = [[Q(x,16) for x in row] for row in b]
+from rattle_evolve.refresh import stride_two
+
+bad = stride_two(a, b, Q(1, 2))
+assert len(bad.word) == 3 and bad.actual != bad.expected
+assert stride_two(a, b) is not None  # find a failure anywhere in (0,1)
+
+c = [[Q(x,256) for x in row] for row in ((36,36,24), (36,36,24), (24,24,16))]
+d = [[Q(x,256) for x in row] for row in ((45,36,39), (36,27,9), (39,9,16))]
+assert audit(c, d, Q(1,2)).three_failure is not None
+assert stride_two(c, d) is None  # every finite word factors for every prior
+~~~
+
+The observed sequence begins in stationarity. For a word of length $k$ divide its probability by the product of the individual label probabilities. Start a row at $m$. For each letter multiply by $\mathrm{diag}(m)^{-1}F$ or $\mathrm{diag}(m)^{-1}G$ and then by $T$ to skip one draw. The sum of this row gives the ratio. A counterexample reports the prior, word, true probability and independent product.
+
+At fixed prior, only extend rows independent of previously extended ones, preserving the original rows for reporting. If every such extension preserves mass, linearity gives this property on the entire reachable span. Each extension increases the basis size by one when a new independent prefix is processed. There are at most $N$ basis rows including the empty word, so a failure has a witness of length at most $N$. This adapts the linear algebra of [probabilistic automaton equivalence](https://epubs.siam.org/doi/abs/10.1137/0221017).
+
+For any given short word, clear the denominator $D^{2k}$ of its ratio minus one. The initial row contributes degree at most one. Each normalized observed move contributes at most $r$ and each skipped move at most $r+1$. Thus $2+N(2r+1)$ exact interior priors suffice for all words, even if the bases differ at each prior. The fixed-prior algorithm takes $O(N^3)$ rational operations. Testing all priors costs up to $O((1+Nr)N^3)$, with potentially large integers. Use a specified prior if that is the only question.
+
 The projection approach is related to [Liu, Wong and Kong on Gibbs covariance](https://academic.oup.com/biomet/article-abstract/81/1/27/252043) and [Hobert, Roy and Robert on auxiliary transitions](https://arxiv.org/abs/0911.4546). The finite identity check concerns a specific update order and exact equilibrium laws. It cannot certify an empirical histogram, a physical implementation or a speedup.

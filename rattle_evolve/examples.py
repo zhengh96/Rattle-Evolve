@@ -140,6 +140,7 @@ def _refresh() -> None:
     result = refresh.audit(a, b, Q(1,4))
     _expect((result.two_failure, result.correlations[1]), (None, 0))
     _expect(result.correlations[2] > 0 and result.three_failure is not None, True)
+    _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
 EXAMPLES: dict[str, Callable[[], None]] = {

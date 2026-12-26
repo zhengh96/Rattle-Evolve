@@ -47,6 +47,19 @@ def _paired_entry():
     }
 
 
+def _stride_entry():
+    from .refresh import stride_two
+    return {
+        "entry": stride_two.__name__,
+        "callable": f"{stride_two.__module__}.{stride_two.__name__}",
+        "signature": stride_two.__name__ + str(signature(stride_two)),
+        "returns": "A prior, label word and probability discrepancy, or None for joint independence.",
+        "question": "Are stationary labels kept every other draw jointly independent?",
+        "requires": "Use the same normalized symmetric flows as audit. Specify one exact prior or omit it to test all interior priors.",
+        "avoid": "Use small finite models only. A single lag-two correlation is insufficient.",
+    }
+
+
 def main():
     catalog = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description=__doc__)
@@ -68,12 +81,14 @@ def main():
         names = [args.show] if args.show else sorted(catalog)
         output["capabilities"] = {name: catalog[name] for name in names}
         lines = [f"{key:12} {catalog[key]['question']}" for key in names]
-        if "pooling" in names:
-            paired = _paired_entry()
-            output["related"] = {"pooling": [paired]}
-            lines.append(f"pooling      {paired['entry']}: {paired['question']}")
+        for module, build in (("pooling", _paired_entry), ("refresh", _stride_entry)):
+            if module not in names:
+                continue
+            related = build()
+            output.setdefault("related", {})[module] = [related]
+            lines.append(f"{module:12} {related['entry']}: {related['question']}")
             if args.show:
-                lines.extend([paired["signature"], paired["requires"], paired["returns"], paired["avoid"]])
+                lines.extend([related[k] for k in ("signature","requires","returns","avoid")])
         if args.show:
             item = catalog[args.show]
             entry = getattr(import_module(f"rattle_evolve.{args.show}"), item["entry"])

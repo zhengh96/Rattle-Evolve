@@ -36,7 +36,70 @@ def difference(a, b, p, lag):
     return outcomes[1] - outcomes[0]
 
 
+def word_probability(a, b, p, word):
+    posterior_mass = [(1 - p) * sum(x) + p * sum(y) for x, y in zip(a, b, strict=True)]
+    row = posterior_mass
+    for letter in word:
+        for label in (letter, None):
+            row = [
+                sum(
+                    row[i]
+                    * (
+                        (1 - p) * a[i][j] * (label != "B")
+                        + p * b[i][j] * (label != "A")
+                    )
+                    / posterior_mass[i]
+                    for i in range(len(a))
+                )
+                for j in range(len(a))
+            ]
+    return sum(row)
+
+
 class Refresh(TestCase):
+    def test_stride_two(self):
+        from rattle_evolve.refresh import stride_two
+
+        a = normalized([[0, 0, 2, 0], [0, 0, 0, 2], [2, 0, 1, 1], [0, 2, 1, 5]])
+        b = normalized([[0, 0, 3, 0], [0, 0, 0, 1], [3, 0, 0, 1], [0, 1, 1, 6]])
+        p = Q(1, 2)
+        self.assertIsNone(audit(a, b, p).two_failure)
+        self.assertEqual(difference(a, b, p, 4), Q(7, 8192))
+        for bad in (stride_two(a, b, p), stride_two(a, b)):
+            self.assertIsNotNone(bad)
+            self.assertEqual(len(bad.word), 3)
+            self.assertNotEqual(bad.actual, bad.expected)
+            self.assertEqual(bad.actual, word_probability(a, b, bad.prior, bad.word))
+            self.assertEqual(
+                bad.expected,
+                bad.prior ** bad.word.count("B")
+                * (1 - bad.prior) ** bad.word.count("A"),
+            )
+
+    def test_third_lag_failure_can_allow_thinning(self):
+        from rattle_evolve.refresh import stride_two
+
+        a = normalized([[36, 36, 24], [36, 36, 24], [24, 24, 16]])
+        b = normalized([[45, 36, 39], [36, 27, 9], [39, 9, 16]])
+        p = Q(1, 2)
+        self.assertIsNotNone(audit(a, b, p).three_failure)
+        self.assertIsNone(stride_two(a, b))
+        self.assertIsNone(stride_two(a, b, p))
+        for letters in product("AB", repeat=5):
+            self.assertEqual(word_probability(a, b, p, letters), Q(1, 32))
+
+    def test_stride_input(self):
+        from rattle_evolve.refresh import stride_two
+
+        a = [[1]]
+        self.assertIsNone(stride_two(a, a))
+        with self.assertRaises(ValueError):
+            stride_two(a, a, 1)
+        with self.assertRaises(TypeError):
+            stride_two(a, a, 0.25)
+        with self.assertRaises(ValueError):
+            stride_two(a, normalized([[1, 0], [0, 1]]))
+
     def test_rebound(self):
         a = normalized([[3, 2, 7], [2, 1, 1], [7, 1, 8]])
         b = swap(a)
