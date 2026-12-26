@@ -2,16 +2,44 @@
 
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
-## First capability · exact distance bounds
+## Try the portable preview
 
-Use this Python 3.12 package when a decision depends on a sum of Euclidean lengths of rational displacement vectors. It uses integer arithmetic to enclose the sum. It can abstain at a specified precision limit. The runtime uses only the standard library.
+This preview combines the public candidates in [one Python 3.12 distribution](research/preview.md). It uses only the standard library at runtime and requires no particular model, API key or agent host. The scientific functions are available directly in Python. A command-line catalog exposes their assumptions and signatures to other clients.
 
 From a reviewed checkout, run `python3.12 -B -m unittest discover -s tests`. To install into a separate environment, run
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install .
+.venv/bin/python -I -m rattle_evolve
+.venv/bin/python -I -m rattle_evolve --check
+.venv/bin/python -I -m rattle_evolve --show roster
+.venv/bin/python -I -m rattle_evolve --json
+.venv/bin/python -IB -m unittest discover -s .venv/share/rattle-evolve/tests
 ```
+
+Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
+
+## Choosing between three measurement questions
+
+In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when present. For example, `related.pooling` exposes the full callable path, signature, assumptions and loss direction for users who have two readings per trial.
+
+* To compare a fixed historical weight with a single current measurement, use [pooling](research/pooling.md). Keep pairs intact. The same two columns can imply opposite decisions under a different pairing.
+* To evaluate buying a second current measurement on a limited set of items, use [repeat](research/repeat-value.md). It requires recorded triples and a fixed priority policy.
+* To check the numerical accuracy of a fitted multistate free energy difference on a fixed sample, use [contrast](research/contrast.md). A numerical certificate leaves the question of sample quality open.
+
+```python
+from rattle_evolve.pooling import paired_excess
+
+assert paired_excess([(-1, -1), (1, 1)], (1, 0), (1, 1)) == 1
+assert paired_excess([(-1, 1), (1, -1)], (1, 0), (1, 1)) == -11
+```
+
+Here a positive value means higher replay loss. The [full directory](research/preview.md) links each method to the version it came from and the conditions for using it.
+
+## Example · exact distance bounds
+
+Use integer arithmetic to enclose the sum of Euclidean lengths of rational displacement vectors. The comparison can abstain at a specified precision limit.
 
 ```python
 from fractions import Fraction

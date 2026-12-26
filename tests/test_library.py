@@ -1,0 +1,102 @@
+"""The same discovery surface must work from a checkout and a clean installation."""
+from importlib import import_module
+from importlib.metadata import version
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tomllib
+import unittest
+
+import rattle_evolve
+
+
+def invoke(*args):
+    flags = "-IB" if sys.flags.isolated else "-B"
+    return subprocess.run([sys.executable, flags, "-m", "rattle_evolve", *args],
+                          text=True, capture_output=True, timeout=15)
+
+
+class Library(unittest.TestCase):
+    def test_runtime_version_matches_distribution(self):
+        root = Path(rattle_evolve.__file__).resolve().parents[1]
+        if (root / "pyproject.toml").is_file():
+            with (root / "pyproject.toml").open("rb") as stream:
+                expected = tomllib.load(stream)["project"]["version"]
+        else:
+            expected = version("rattle-evolve")
+        self.assertEqual(rattle_evolve.__version__, expected)
+
+    def test_recipients_can_find_the_entry_and_result(self):
+        self.assertIn("python -m rattle_evolve", rattle_evolve.__doc__)
+        result = json.loads(invoke("--show", "roster", "--json").stdout)
+        self.assertIn("counts.fractions", result["guide"])
+        self.assertIn("first_window(", result["signature"])
+
+    def test_catalog(self):
+        p = invoke("--json")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        doc = json.loads(p.stdout)
+        self.assertEqual(doc["version"], rattle_evolve.__version__)
+        entries = doc["capabilities"]
+        self.assertEqual(len(entries), 16)
+        from rattle_evolve.examples import EXAMPLES
+        self.assertEqual(set(entries), set(EXAMPLES))
+        for name, item in entries.items():
+            with self.subTest(name=name):
+                self.assertEqual(set(item), {"question", "entry", "requires", "avoid"})
+                self.assertTrue(all(isinstance(v, str) and v.strip() for v in item.values()))
+                module = import_module(f"rattle_evolve.{name}")
+                self.assertTrue(callable(getattr(module, item["entry"])))
+                detail = invoke("--show", name)
+                self.assertEqual(detail.returncode, 0, detail.stderr)
+                self.assertIn(item["requires"], detail.stdout)
+                self.assertIn(item["avoid"], detail.stdout)
+                self.assertIn("#", detail.stdout)
+
+    def test_paired_entry_discoverable_without_scanning_guide(self):
+        from inspect import signature
+        from rattle_evolve.pooling import paired_excess
+        for options in ((), ("--show", "pooling")):
+            result = json.loads(invoke(*options, "--json").stdout)
+            self.assertEqual(result["capabilities"]["pooling"]["entry"], "excess")
+            companion, = result["related"]["pooling"]
+            self.assertEqual(companion["entry"], "paired_excess")
+            module, entry = companion["callable"].rsplit(".", 1)
+            self.assertIs(getattr(import_module(module), entry), paired_excess)
+            self.assertIn("positive means worse", companion["returns"])
+            self.assertIn("mean over pilots", companion["returns"])
+            self.assertEqual(companion["signature"], "paired_excess" + str(signature(paired_excess)))
+            self.assertIn("left minus right", companion["requires"])
+            self.assertIn("pairing", companion["avoid"])
+        self.assertNotIn("related", json.loads(invoke("--show", "bar", "--json").stdout))
+        self.assertIn("paired_excess(", invoke("--show", "pooling").stdout)
+
+    def test_research_guides(self):
+        titles = {
+            "conditional": ["Taking expectations after solving a nonlinear equation"],
+            "contrast": ["From residuals to a simultaneous error bound for finite MBAR"],
+            "pooling": ["When does a fixed historical contribution help?"],
+            "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
+                            "A sharp ratio condition for nonintegral totals"],
+            "repeat": ["When buying another measurement can hurt"],
+        }
+        for name, expected in titles.items():
+            with self.subTest(name=name):
+                result = invoke("--show", name, "--json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                detail = json.loads(result.stdout)
+                entry = detail["capabilities"][name]["entry"]
+                self.assertTrue(detail["signature"].startswith(entry + "("))
+                headings = [line[2:] for line in detail["guide"].splitlines() if line.startswith("# ")]
+                self.assertEqual(headings, expected)
+
+    def test_offline_checks(self):
+        p = invoke("--check", "--json")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout)["passed"], sorted(json.loads(invoke("--json").stdout)["capabilities"]))
+        self.assertEqual(json.loads(invoke("--check", "pairing", "--json").stdout)["passed"], ["pairing"])
+
+    def test_user_supplied_paths_cannot_select_guides(self):
+        for option in ("--check", "--show"):
+            self.assertNotEqual(invoke(option, "../README").returncode, 0)
