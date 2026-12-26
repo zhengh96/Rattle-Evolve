@@ -101,6 +101,12 @@
     "requires": "Join continuations and record each original start once, including empty prefixes, with checked prefix length and one-based first hit or None.",
     "avoid": "Do not use the roster fraction as a population probability."
   },
+  "tilt": {
+    "question": "Could four forward and reverse work averages describe one equilibrium pair?",
+    "entry": "assess",
+    "requires": "Four simultaneous positive rational intervals for population moments at quarter and half work in both directions. Common support and an exact fourth-power density tilt.",
+    "avoid": "Empirical averages alone give no coverage guarantee. Do not infer equilibration from a pass or failed sampling from a rejection."
+  },
   "window": {
     "question": "What confidence interval for a longer run's miss probability follows from independent runs of one duration?",
     "entry": "from_independent_runs",

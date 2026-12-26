@@ -10,6 +10,7 @@ Start from the question and the type of evidence you already have. Run `python -
 | Do all branches of a grouped sampling plan fit the budget? | [group_risk](group_risk.md) | Compare error across possible shares of between-group variance |
 | What long-run growth follows from a grid update? | [growth](growth.md) | Check the rule at exact powers |
 | Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
+| Are the forward and reverse averages compatible? | [tilt](tilt.md) | Requires simultaneous bounds on four population moments |
 | What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |

@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from . import avoidance, bar, conditional, contrast, distance, group_risk, growth, pairing, paths
-from . import pooling, profile_box, reference, refresh, repeat, reporting, risk, roster, window
+from . import pooling, profile_box, reference, refresh, repeat, reporting, risk, roster, tilt, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -143,6 +143,15 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _tilt() -> None:
+    fixed = ((Q(3, 5), Q(3, 5)), (Q(2, 5), Q(2, 5))) * 2
+    result = tilt.assess(fixed)
+    _expect(result.reason, "gram")
+    _expect(tilt.verify_square(fixed, result.square), True)
+    wider = (fixed[0], (Q(2, 5), Q(1, 2))) * 2
+    _expect(tilt.assess(wider, ratio=(1, 1)).feasible, True)
+
+
 EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
@@ -161,5 +170,6 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "reporting": _reporting,
     "risk": _risk,
     "roster": _roster,
+    "tilt": _tilt,
     "window": _window,
 }
