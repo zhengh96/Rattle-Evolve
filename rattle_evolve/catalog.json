@@ -71,6 +71,12 @@
     "requires": "Supply ordered rational endpoints and rational a, b and d with both radicands nonnegative.",
     "avoid": "Do not substitute a rounded inner root for the exact radical."
   },
+  "refresh": {
+    "question": "Does a binary Gibbs label forget its start after two draws, and can dependence return?",
+    "entry": "audit",
+    "requires": "Supply two normalized symmetric stationary flow tables on the same ordered support with positive row sums, and a label B prior strictly between zero and one. Use exact rationals. The conditional kernels must be fixed across priors.",
+    "avoid": "Do not pass transition probabilities in place of flows, assume a cold start, or infer coordinate mixing from one independent label pair."
+  },
   "repeat": {
     "question": "Does buying a second measurement for the highest-priority items reduce squared error against a third trial?",
     "entry": "evaluate",

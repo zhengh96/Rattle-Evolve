@@ -14,6 +14,7 @@ Start from the question and the type of evidence you already have. Run `python -
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |
+| Can label dependence return after two draws? | [refresh](refresh.md) | Fixed reversible coordinate kernels and conditional equilibrium starts |
 | What can merging signals cost? | [reporting](reporting.md) | Budget holds in expectation under randomized funding |
 | Which scores survive separation of paired streams? | [pairing](pairing.md) | Keep one verified pairing and the common score order |
 | Can a balanced logistic minimum be restricted to corners? | [profile_box](balanced-minimum.md) | Check the [nonintegral case](fractional-minimum.md) separately |
@@ -46,5 +47,7 @@ The preview combines the public revisions listed below. The installer uses the p
 | [167ab5b](https://github.com/zhengh96/Rattle-Evolve/commit/167ab5ba10893c57aa068aed08c4dfb887d759b6) | Repeat purchasing |
 | [ca4327c](https://github.com/zhengh96/Rattle-Evolve/commit/ca4327cbfa5f78f5f0b96104fe157aa9001e9ebb) | Multistate contrasts |
 | [dcd96cb](https://github.com/zhengh96/Rattle-Evolve/commit/dcd96cb492a9a7e78b98ed4cde73c1c563e8d240) | Historical pooling |
+| [e9afdb3](https://github.com/zhengh96/Rattle-Evolve/commit/e9afdb3aa5ed9a347cf32a0d88930a6fd79584a2) | Grouped sampling risk |
+| [fb26091](https://github.com/zhengh96/Rattle-Evolve/commit/fb2609168a4643c5cc1446b447006aadc4c1e4b3) and [55bcba0](https://github.com/zhengh96/Rattle-Evolve/commit/55bcba093e3730c8c2127c48288d1d23a56531ff) | Binary Gibbs lag and subsequence tests |
 
 Use a separate virtual environment for each revision and return to the previous environment to undo a trial. Success on the included examples does not establish better research outcomes across agents or base models.

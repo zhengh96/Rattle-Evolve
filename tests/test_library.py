@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 17)
+        self.assertEqual(len(entries), 18)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -72,8 +72,18 @@ class Library(unittest.TestCase):
         self.assertNotIn("related", json.loads(invoke("--show", "bar", "--json").stdout))
         self.assertIn("paired_excess(", invoke("--show", "pooling").stdout)
 
+    def test_stride_two_discovery(self):
+        for options in ((), ("--show","refresh")):
+            result = json.loads(invoke(*options, "--json").stdout)
+            companion, = result["related"]["refresh"]
+            self.assertEqual(companion["callable"], "rattle_evolve.refresh.stride_two")
+            self.assertIn("prior", companion["signature"])
+            self.assertIn("joint independence", companion["returns"])
+        self.assertIn("stride_two(", invoke("--show", "refresh").stdout)
+
     def test_research_guides(self):
         titles = {
+            "refresh": ["When a Gibbs label forgets and remembers"],
             "conditional": ["Taking expectations after solving a nonlinear equation"],
             "group_risk": ["How much error can a grouped sampling plan incur?"],
             "contrast": ["From residuals to a simultaneous error bound for finite MBAR"],
