@@ -37,6 +37,20 @@ assert not contains_root(q, q, a=2, b=1, d=2)
 assert contains_root(q, q + Fraction(1, 2**52), a=2, b=1, d=2)
 ```
 
+## Comparing two paths
+
+Two separately computed intervals can overlap at every precision. The [path comparison](research/paths.md) works with the signed difference. Both paths must use displacements in the same units and dimension.
+
+```python
+from fractions import Fraction
+from rattle_evolve.paths import compare_paths
+
+assert compare_paths([(1, 1), (1, 1)], [(2, 2)]).decision == "equal"
+a, b = [(1, 1)], [(1, 1 + Fraction(1, 2**300))]
+assert compare_paths(a, b, limit=37, rank_limit=1).decision == "unresolved"
+assert compare_paths(a, b, limit=37, rank_limit=2).upper < 0
+```
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
