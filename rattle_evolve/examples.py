@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, conditional, contrast, distance, group_risk, growth, pairing, paths
+from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, pairing, paths
 from . import pooling, profile_box, reference, refresh, repeat, reporting, risk, roster, tilt, window
 
 
@@ -143,6 +143,14 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _budget() -> None:
+    reports = (Q(106, 125), Q(4, 5)) * 2
+    _expect(budget.symmetric_floor(reports[1], reports[3]), Q(13, 4))
+    _expect(budget.assess(reports, Q(7, 2), Q(7, 2)).reason, "joint")
+    cap = Q(22873, 6480)
+    _expect(budget.assess(reports, cap, cap).feasible, True)
+
+
 def _tilt() -> None:
     fixed = ((Q(3, 5), Q(3, 5)), (Q(2, 5), Q(2, 5))) * 2
     result = tilt.assess(fixed)
@@ -155,6 +163,7 @@ def _tilt() -> None:
 EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
+    "budget": _budget,
     "conditional": _conditional,
     "contrast": _contrast,
     "distance": _distance,
