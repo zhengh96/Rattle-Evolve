@@ -1,19 +1,32 @@
 """The same discovery surface must work from a checkout and a clean installation."""
 from importlib import import_module
+from importlib.metadata import version
 import json
+from pathlib import Path
 import subprocess
 import sys
+import tomllib
 import unittest
 
 import rattle_evolve
 
 
 def invoke(*args):
-    return subprocess.run([sys.executable, "-B", "-m", "rattle_evolve", *args],
+    flags = "-IB" if sys.flags.isolated else "-B"
+    return subprocess.run([sys.executable, flags, "-m", "rattle_evolve", *args],
                           text=True, capture_output=True, timeout=15)
 
 
 class Library(unittest.TestCase):
+    def test_runtime_version_matches_distribution(self):
+        root = Path(rattle_evolve.__file__).resolve().parents[1]
+        if (root / "pyproject.toml").is_file():
+            with (root / "pyproject.toml").open("rb") as stream:
+                expected = tomllib.load(stream)["project"]["version"]
+        else:
+            expected = version("rattle-evolve")
+        self.assertEqual(rattle_evolve.__version__, expected)
+
     def test_recipients_can_find_the_entry_and_result(self):
         self.assertIn("python -m rattle_evolve", rattle_evolve.__doc__)
         result = json.loads(invoke("--show", "roster", "--json").stdout)

@@ -7,6 +7,18 @@ from rattle_evolve.paths import compare_paths, compare_roots, multiply, normaliz
 
 
 class PathTests(unittest.TestCase):
+    def test_near_zero_at_four_independent_roots(self):
+        scale = 2**180
+        terms = [(1, n) for n in (2, 3, 5, 7)]
+        floor_sum = sum(isqrt(n * scale**2) for _, n in terms)
+        kwargs = dict(constant=-F(floor_sum, scale), start=2, limit=2)
+        low = compare_roots(terms, rank_limit=3, **kwargs)
+        high = compare_roots(terms, rank_limit=4, **kwargs)
+        self.assertEqual(low.decision, "unresolved")
+        self.assertEqual((high.decision, high.rank), ("above", 4))
+        self.assertGreater(high.lower, 0)
+        self.assertLess(high.lower, F(len(terms), scale))
+
     def test_retracing_and_different_splits(self):
         left = iter([(1, 1), (-1, -1)])
         right = [(2, 2)]

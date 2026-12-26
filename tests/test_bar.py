@@ -6,6 +6,17 @@ from rattle_evolve.bar import bracket, verify, residual
 
 
 class BAR(unittest.TestCase):
+    def test_ambiguous_midpoint_needs_quarter_steps(self):
+        f, r = [1, 3], [2]
+        width = Q(1, 4)
+        mid = residual(f, r, Q(1, 32), bits=4)
+        self.assertLess(mid.lower, 0)
+        self.assertGreater(mid.upper, 0)
+        self.assertIsNone(bracket(f, r, bits=4, width=width, steps=4))
+        endpoints = bracket(f, r, bits=4, width=width, steps=5)
+        self.assertEqual(endpoints, (-Q(3, 64), Q(3, 16)))
+        self.assertTrue(verify(f, r, endpoints, width=width))
+
     def test_leading_tail_cancellation(self):
         for x in (10, 100, 10000):
             for k in (2, 3, 4, 5):

@@ -23,6 +23,12 @@ jobs:
           "$py" -m pip install --no-compile .
           cd "$RUNNER_TEMP"
           diff -r "$GITHUB_WORKSPACE/tests" verify-env/share/rattle-evolve/tests
+          diff -r "$GITHUB_WORKSPACE/research" verify-env/share/rattle-evolve/research
+          diff -r "$GITHUB_WORKSPACE/skills" verify-env/share/rattle-evolve/skills
+          # A stale checkout must not shadow the installed CLI in child processes.
+          mkdir -p shadow/rattle_evolve
+          touch shadow/rattle_evolve/__init__.py
+          (cd shadow && "$py" -IB -m unittest discover -s ../verify-env/share/rattle-evolve/tests -p test_library.py)
           "$py" -IB -m unittest discover -s verify-env/share/rattle-evolve/tests
           "$py" -I -m rattle_evolve --check --json
           "$py" -IO -m rattle_evolve --check --json

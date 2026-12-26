@@ -31,7 +31,7 @@ Propose a patch with a failing regression first. A separate reviewer should run 
 
 ## Provenance
 
-The preview is an integration candidate built from public revisions of this repository. These changes remain open for review separately. The installer does not fetch their branches.
+The preview combines the public revisions listed below. The installer uses the packaged implementations, examples and guides without fetching the source branches.
 
 | Source | Content |
 |---|---|
@@ -46,4 +46,4 @@ The preview is an integration candidate built from public revisions of this repo
 | [ca4327c](https://github.com/zhengh96/Rattle-Evolve/commit/ca4327cbfa5f78f5f0b96104fe157aa9001e9ebb) | Multistate contrasts |
 | [dcd96cb](https://github.com/zhengh96/Rattle-Evolve/commit/dcd96cb492a9a7e78b98ed4cde73c1c563e8d240) | Historical pooling |
 
-This is a review build. Use a separate virtual environment for each revision and return to the previous environment to undo a trial. Candidate success on the included examples does not establish better research outcomes across agents or base models.
+Use a separate virtual environment for each revision and return to the previous environment to undo a trial. Success on the included examples does not establish better research outcomes across agents or base models.
