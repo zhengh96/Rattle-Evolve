@@ -34,7 +34,8 @@ def enumerate_design(rows, plans, setup):
         # Equiprobability holds within a plan, not across plans.
         errors += plan.chance * mean(squared_errors)
         costs += plan.chance * Fraction(sum(sample_costs), len(sample_costs))
-        peak = max(peak, max(sample_costs))
+        if plan.chance:
+            peak = max(peak, max(sample_costs))
     return errors, costs, peak
 
 
@@ -83,3 +84,11 @@ class ExhaustiveGroupRiskTests(unittest.TestCase):
         plans = (Plan(1, (2,) * 4, (Fraction(1, 4),) * 4),)
         result = self.check_design(((0, 3), (1, -5), (4, 9), (-6, 2)), 1, 12, plans)
         self.assertEqual(result.worst, 0)
+
+    def test_zero_probability_plan_is_checked_but_never_paid(self):
+        plans = (Plan(1, (1,), (1,)), Plan(0, (3, 3), (1, 0)))
+        rows = ((2, 1, 5), (0, 4, 8), (3, 1, 0))
+        result = self.check_design(rows, 2, 10, plans)
+        self.assertEqual(result.maximum_cost, 3)
+        with self.assertRaises(ValueError):
+            audit(3, 3, 2, 9, plans)
