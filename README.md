@@ -52,6 +52,22 @@ assert bounds([Q(4,5), Q(7,10)], Q(3,5), 3) == (Q(49,80), Q(313,500))
 
 The bounds are simultaneously attainable at all longer horizons. Substituting observed frequencies can give an incorrect answer even when the input passes every consistency test. See the [agent instructions](skills/finite-sampling/SKILL.md).
 
+## Only one duration was recorded
+
+Use [single-duration bounds](research/window.md) when the record contains a guaranteed probability interval or counts from independent equilibrium starts. Suppose 8 of 40 independent runs miss an event in all three observations. In this example the reversible chain has all nonconstant eigenvalues in [0, 2/3]. What is the complete-miss probability over nine observations?
+
+```python
+from fractions import Fraction as Q
+from rattle_evolve.window import from_independent_runs
+
+lo, hi = from_independent_runs(3, 9, Q(2,3), starts=40, misses=8, alpha=Q(1,20))
+assert 0 < lo < Q(1,1000) and Q(12,100) < hi < Q(13,100)
+```
+
+The resulting 95% confidence interval, rounded outward to five decimal places, is 0.00074 to 0.12213. The spectral cap must be justified independently. Overlapping windows do not qualify as independent starts.
+
+Installed agent guides and derivations are under `share/rattle-evolve/` in the environment prefix. For rollback remove the isolated environment or reinstall the previously reviewed revision.
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.

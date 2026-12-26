@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rattle-evolve"
-version = "0.1.0+risk.2"
+version = "0.1.0+risk.3"
 description = "Checkable capabilities for scientific agents"
 requires-python = ">=3.12"
 readme = "README.md"
@@ -17,4 +17,4 @@ packages = ["rattle_evolve"]
 [tool.setuptools.data-files]
 "share/rattle-evolve/skills/finite-sampling" = ["skills/finite-sampling/SKILL.md"]
 "share/rattle-evolve/skills/distance-bounds" = ["skills/distance-bounds/SKILL.md"]
-"share/rattle-evolve/research" = ["research/avoidance.md", "research/risk.md", "research/distance.md", "research/transfer.md"]
+"share/rattle-evolve/research" = ["research/avoidance.md", "research/window.md", "research/risk.md", "research/distance.md", "research/transfer.md"]
