@@ -2,7 +2,24 @@
 
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
-## First capability · exact distance bounds
+## Can I trust the free energy differences from a numerical fit?
+
+Use [finite MBAR contrast bounds](research/contrast.md) when all states are sampled and you have the complete table of reduced potentials. A small residual can accompany a large error. This offline check combines a residual bound with overlap across states. It also handles deterministic uncertainty in every table entry.
+
+```python
+from fractions import Fraction as F
+from rattle_evolve.contrast import bound
+
+fit = bound([1, 1], [0, 0], [[0, 0], [0, 0]], error=F(1, 100))
+assert fit.within(F(3, 100))
+assert not fit.within(F(2, 100))  # equality fails a strict test
+weak = bound([1, 1], [0, 1], [[0, 500], [500, 0]])
+assert weak.radius is None
+```
+
+The second table is symmetric and its true contrast is zero. The candidate is wrong by one reduced unit even though the residual is tiny. A missing bound means the check abstains. This tool cannot assess sampling bias or validate the physical model. All examples are synthetic. See [returning a change](research/transfer.md) for independent verification and rollback.
+
+## Exact distance bounds
 
 Use this Python 3.12 package when a decision depends on a sum of Euclidean lengths of rational displacement vectors. It uses integer arithmetic to enclose the sum. It can abstain at a specified precision limit. The runtime uses only the standard library.
 
