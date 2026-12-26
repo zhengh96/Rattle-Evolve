@@ -29,6 +29,12 @@
     "requires": "Supply a rational threshold and rational displacement vectors of one common positive dimension.",
     "avoid": "Do not report equality when the precision limit leaves the comparison unresolved."
   },
+  "group_risk": {
+    "question": "How much sampling error and setup cost can a proposed grouped design incur?",
+    "entry": "audit",
+    "requires": "Equal group sizes, unit charge per observation, fixed setup fee per group. Randomly permute groups and independently sample without replacement inside each one. Use int or Fraction entries.",
+    "avoid": "Do not use for unequal group sizes, adaptive plans, missing records, or extrapolation to an external population."
+  },
   "growth": {
     "question": "How many geometric grid levels does the process gain per update in the long run?",
     "entry": "bounds",

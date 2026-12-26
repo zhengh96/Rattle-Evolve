@@ -26,6 +26,7 @@ In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when 
 
 * To compare a fixed historical weight with a single current measurement, use [pooling](research/pooling.md). Keep pairs intact. The same two columns can imply opposite decisions under a different pairing.
 * To evaluate buying a second current measurement on a limited set of items, use [repeat](research/repeat-value.md). It requires recorded triples and a fixed priority policy.
+* To compare fixed sampling plans with a setup charge per group, use [group_risk](research/group_risk.md). It checks every branch and bounds mean squared error when the variance split is uncertain.
 * To check the numerical accuracy of a fitted multistate free energy difference on a fixed sample, use [contrast](research/contrast.md). A numerical certificate leaves the question of sample quality open.
 
 ```python

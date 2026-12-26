@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, conditional, contrast, distance, growth, pairing, paths
+from . import avoidance, bar, conditional, contrast, distance, group_risk, growth, pairing, paths
 from . import pooling, profile_box, reference, repeat, reporting, risk, roster, window
 
 
@@ -127,12 +127,20 @@ def _window() -> None:
         raise AssertionError(f"Unexpected window bounds {lo!r}, {hi!r}")
 
 
+def _group_risk() -> None:
+    plan = group_risk.Plan(1, (2, 2), (Q(1, 2), Q(1, 2)))
+    r = group_risk.audit(4, 4, 2, 8, (plan,))
+    _expect((r.between, r.within, r.maximum_cost), (Q(1, 3), Q(1, 6), 8))
+    _expect(r.loss(Q(1, 2)), Q(1, 4))
+
+
 EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
     "conditional": _conditional,
     "contrast": _contrast,
     "distance": _distance,
+    "group_risk": _group_risk,
     "growth": _growth,
     "pairing": _pairing,
     "paths": _paths,

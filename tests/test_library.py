@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 16)
+        self.assertEqual(len(entries), 17)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -75,6 +75,7 @@ class Library(unittest.TestCase):
     def test_research_guides(self):
         titles = {
             "conditional": ["Taking expectations after solving a nonlinear equation"],
+            "group_risk": ["How much error can a grouped sampling plan incur?"],
             "contrast": ["From residuals to a simultaneous error bound for finite MBAR"],
             "pooling": ["When does a fixed historical contribution help?"],
             "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
