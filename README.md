@@ -1,5 +1,23 @@
 # Rattle-Evolve
 
+## Minimum information under uncertain logistic costs
+
+When a common offset is refit to keep the sum of probabilities at a fixed integer, independently varying costs change every probability. This candidate bounds the minimum of a sum of Bernoulli variances with an optional linear term. It includes a [proof, algorithm and counterexample](research/balanced-minimum.md).
+
+Install a reviewed checkout into a fresh Python 3.12 environment with `python -m pip install .`. Run `python -I -m unittest discover -s tests` there. No external solver is required.
+
+```python
+from rattle_evolve.profile_box import minimize
+
+result = minimize([(1, 9)] * 4, mass=2)
+assert result.lower <= 3 <= result.upper
+assert result.upper - result.lower < 1e-15
+```
+
+Each pair specifies the positive rational bounds of a separate cost c in p=x/(x+c). Pass integers or fractions. The returned interval encloses the minimum of **four times** the variance sum, plus the specified linear term. Check its width even when `complete` is true. Shared adjustable parameters, fractional totals and optimization of the maximum fall outside the theorem. To remove this installation, discard the isolated environment.
+
+## Research question
+
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
 ## First capability · exact distance bounds
