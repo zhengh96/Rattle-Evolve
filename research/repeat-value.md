@@ -35,7 +35,7 @@ Between includes the benefit of uniform purchases. Subtract baseline × budget /
 
 A recipient used the [first version](https://github.com/zhengh96/Rattle-Evolve/tree/7456c4388c01040a16dae0979aab49aea736d3a4) to compare fixed purchase counts under an expected-time limit. The recipient reused the conditional probabilities and added a pricing function. Its synthetic counterexample and an independent enumeration test are part of this revision.
 
-Provide positive cost triples in the same units and order as the original values. For one item with times t and conditional probabilities p, the expected repeat bill is
+Provide positive cost triples in one common cost unit, matching the item and trial order of the original values. For one item with times t and conditional probabilities p, the expected repeat bill is
 
     sum_j p[j] × (sum(t) − t[j]) / 6.
 
