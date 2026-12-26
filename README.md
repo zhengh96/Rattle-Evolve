@@ -24,6 +24,21 @@ assert refine(vectors, 1, limit=128).decision == "above"
 
 The squared length is exactly 1 + 2⁻⁸⁰. Ordinary binary64 addition rounds that value to 1. The exact calculation certifies a strict inequality. See the [derivation and limitations](research/distance.md) and the [agent instructions](skills/distance-bounds/SKILL.md). Remove the package with `.venv/bin/python -m pip uninstall rattle-evolve`.
 
+## Should a new pilot borrow from an older measurement?
+
+If you have at least two current repeats, compare a **fixed** pooling rule with using one new reading alone. Positive excess means higher squared error in this replay. Keep paired readings together. Even the sign can depend on the pairing.
+
+```python
+from fractions import Fraction
+from rattle_evolve.pooling import excess, paired_excess
+
+assert excess([-1, 1], 0, Fraction(1, 2)) == Fraction(-7, 4)
+assert paired_excess([(-1, -1), (1, 1)], (1, 0), (1, 1)) == 1
+assert paired_excess([(-1, 1), (1, -1)], (1, 0), (1, 1)) == -11
+```
+
+Shared starts and adaptive weights can invalidate forecasts of future benefit. See [what the score estimates, with an exact sign reversal](research/pooling.md) before using it to plan new work.
+
 ## Research protocol
 
 We track [transfer, independent validation and return of improvements](research/transfer.md). The initial release contains an executable example and a protocol. No claim of autonomous research gain is made. All examples here are synthetic. This repository does not include a docking engine, private research traces, held-out tasks or a model.
