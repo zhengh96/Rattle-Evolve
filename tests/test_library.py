@@ -26,7 +26,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 11)
+        self.assertEqual(len(entries), 16)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -40,6 +40,25 @@ class Library(unittest.TestCase):
                 self.assertIn(item["requires"], detail.stdout)
                 self.assertIn(item["avoid"], detail.stdout)
                 self.assertIn("#", detail.stdout)
+
+    def test_research_guides(self):
+        titles = {
+            "conditional": ["Taking expectations after solving a nonlinear equation"],
+            "contrast": ["From residuals to a simultaneous error bound for finite MBAR"],
+            "pooling": ["When does a fixed historical contribution help?"],
+            "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
+                            "A sharp ratio condition for nonintegral totals"],
+            "repeat": ["When buying another measurement can hurt"],
+        }
+        for name, expected in titles.items():
+            with self.subTest(name=name):
+                result = invoke("--show", name, "--json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                detail = json.loads(result.stdout)
+                entry = detail["capabilities"][name]["entry"]
+                self.assertTrue(detail["signature"].startswith(entry + "("))
+                headings = [line[2:] for line in detail["guide"].splitlines() if line.startswith("# ")]
+                self.assertEqual(headings, expected)
 
     def test_offline_checks(self):
         p = invoke("--check", "--json")

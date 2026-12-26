@@ -9,7 +9,18 @@ from pathlib import Path
 from . import __version__
 
 
+_GUIDES = {
+    "conditional": ("conditional-root",),
+    "profile_box": ("balanced-minimum", "fractional-minimum"),
+    "repeat": ("repeat-value",),
+}
+
+
 def guide(name):
+    return "\n".join(_read_guide(stem) for stem in _GUIDES.get(name, (name,)))
+
+
+def _read_guide(name):
     root = Path(__file__).resolve().parent.parent
     if (root / "pyproject.toml").is_file():
         return (root / "research" / f"{name}.md").read_text(encoding="utf-8")

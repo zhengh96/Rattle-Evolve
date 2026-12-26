@@ -15,6 +15,11 @@ Start from the question and the type of evidence you already have. Run `python -
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |
 | What can merging signals cost? | [reporting](reporting.md) | Budget holds in expectation under randomized funding |
 | Which scores survive separation of paired streams? | [pairing](pairing.md) | Keep one verified pairing and the common score order |
+| Can a balanced logistic minimum be restricted to corners? | [profile_box](balanced-minimum.md) | Check the [nonintegral case](fractional-minimum.md) separately |
+| Can we average a nonlinear root over independent draws? | [conditional](conditional-root.md) | Solving after averaging inputs can change the answer |
+| Which current pilots should receive a second measurement? | [repeat](repeat-value.md) | Replay a fixed priority rule with three recorded trials per item |
+| How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
+| Does borrowing a fixed historical value help a new pilot? | [pooling](pooling.md) | Preserve paired readings and distinguish replay from future risk |
 
 A useful refusal is as important as a successful call. For example, an incomplete collection of correlated runs can support a roster bound. It cannot justify passing the reported fractions to the longer-duration probability tools. In an integration test, include a case where the next step must stop.
 
@@ -35,5 +40,10 @@ The preview is an integration candidate built from public revisions of this repo
 | [720f7df](https://github.com/zhengh96/Rattle-Evolve/commit/720f7df4fc6a40d90f68bb29320d35a46433c733) | Bennett root |
 | [c6a1b0d](https://github.com/zhengh96/Rattle-Evolve/commit/c6a1b0d41acb840729348b6f9a9325f02d4ce348) | Finite runs and observation reporting |
 | [80839b8](https://github.com/zhengh96/Rattle-Evolve/commit/80839b835f540464a124c3c1ca92ab360be5486b) | Pairing |
+| [82e1a39](https://github.com/zhengh96/Rattle-Evolve/commit/82e1a39a69f25d780a8b7a9d4f23efc5b02d90e0) | Integer and fractional minima |
+| [57d6ae2](https://github.com/zhengh96/Rattle-Evolve/commit/57d6ae2f9f04cff7182d3fdb11f4112626d2d25b) | Conditional roots, including the unchanged minimum routines |
+| [167ab5b](https://github.com/zhengh96/Rattle-Evolve/commit/167ab5ba10893c57aa068aed08c4dfb887d759b6) | Repeat purchasing |
+| [ca4327c](https://github.com/zhengh96/Rattle-Evolve/commit/ca4327cbfa5f78f5f0b96104fe157aa9001e9ebb) | Multistate contrasts |
+| [dcd96cb](https://github.com/zhengh96/Rattle-Evolve/commit/dcd96cb492a9a7e78b98ed4cde73c1c563e8d240) | Historical pooling |
 
 This is a review build. Use a separate virtual environment for each revision and return to the previous environment to undo a trial. Candidate success on the included examples does not establish better research outcomes across agents or base models.

@@ -22,8 +22,12 @@ jobs:
           py="$RUNNER_TEMP/verify-env/bin/python"
           "$py" -m pip install .
           cd "$RUNNER_TEMP"
-          "$py" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests"
+          diff -r "$GITHUB_WORKSPACE/tests" verify-env/share/rattle-evolve/tests
+          "$py" -IB -m unittest discover -s verify-env/share/rattle-evolve/tests
           "$py" -I -m rattle_evolve --check --json
+          "$py" -IO -m rattle_evolve --check --json
+          "$py" -I -m rattle_evolve --show profile_box --json >/dev/null
+          "$py" -I -m rattle_evolve --show pooling --json >/dev/null
           "$py" -I -m rattle_evolve --show pairing --json >/dev/null
           test -s verify-env/share/rattle-evolve/research/preview.md
           test -s verify-env/share/rattle-evolve/research/window.md

@@ -3,8 +3,8 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, distance, growth, pairing, paths, reference
-from . import reporting, risk, roster, window
+from . import avoidance, bar, conditional, contrast, distance, growth, pairing, paths
+from . import pooling, profile_box, reference, repeat, reporting, risk, roster, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -23,6 +23,22 @@ def _bar() -> None:
     if interval is None or not interval[0] <= 10 <= interval[1]:
         raise AssertionError(f"Expected a bracket containing 10, got {interval!r}")
     _expect(bar.verify(forward, reverse, interval), True)
+
+
+def _conditional() -> None:
+    # The two equally likely log roots are ±log(2)/2.
+    result = conditional.moments([[(Q(1, 2), 1), (2, 1)], [(1, 1)]], degree=10)
+    if not result.mean[0] <= 0 <= result.mean[1]:
+        raise AssertionError(f"Expected a mean interval containing zero, got {result.mean!r}")
+    _expect(result.draws(Q(1, 4)), (2, 2))
+
+
+def _contrast() -> None:
+    fit = contrast.bound([1, 3], [0, 0], [(0, 0)] * 4, error=Q(1, 100))
+    _expect(fit.radius, Q(1, 50))
+    _expect(fit.within(Q(1, 50)), False)
+    separated = contrast.bound([1, 1], [0, 0], [(0, 200), (200, 0)])
+    _expect(separated.radius, None)
 
 
 def _distance() -> None:
@@ -58,10 +74,31 @@ def _paths() -> None:
         raise AssertionError(f"Expected a negative upper bound, got {result.upper!r}")
 
 
+def _pooling() -> None:
+    _expect(pooling.excess([-1, 1], 0, Q(1, 2)), Q(-7, 4))
+    _expect(pooling.excess([-1, 1], 4, Q(1, 2)), Q(9, 4))
+
+
+def _profile_box() -> None:
+    # At costs (4, 1) the balanced probabilities are 1/3 and 2/3.
+    result = profile_box.minimize([(1, 4), (1, 1)], 1)
+    _expect(result.complete, True)
+    if not (result.lower <= Q(16, 9) <= result.upper and result.upper - result.lower < Q(1, 2**48)):
+        raise AssertionError(f"Expected tight bounds around 16/9, got {result!r}")
+
+
 def _reference() -> None:
     q = Q(4160783518353059, 2251799813685248)
     _expect(reference.contains_root(q, q, a=2, b=1, d=2), False)
     _expect(reference.contains_root(q, q + Q(1, 2**52), a=2, b=1, d=2), True)
+
+
+def _repeat() -> None:
+    values = [(-1, 0, 1), (7, 7, 7)]
+    priorities = [(0, 2, 0), (1, 1, 1)]
+    result = repeat.evaluate(values, priorities, budget=1)
+    _expect(result.loss - result.baseline, Q(5, 24))
+    _expect(result.expected_cost([(10, 1, 1), (4, 4, 4)]), Q(9, 2))
 
 
 def _reporting() -> None:
@@ -93,11 +130,16 @@ def _window() -> None:
 EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
+    "conditional": _conditional,
+    "contrast": _contrast,
     "distance": _distance,
     "growth": _growth,
     "pairing": _pairing,
     "paths": _paths,
+    "pooling": _pooling,
+    "profile_box": _profile_box,
     "reference": _reference,
+    "repeat": _repeat,
     "reporting": _reporting,
     "risk": _risk,
     "roster": _roster,
