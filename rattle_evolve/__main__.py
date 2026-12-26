@@ -32,6 +32,18 @@ def _read_guide(name):
     return candidates[0].read_text(encoding="utf-8")
 
 
+def _paired_entry():
+    from .pooling import paired_excess
+    return {
+        "entry": paired_excess.__name__,
+        "signature": paired_excess.__name__ + str(signature(paired_excess)),
+        "question": "How does fixed historical pooling change squared loss for a paired difference?",
+        "requires": "Use left minus right, two or more intact pairs of exact rational readings, "
+                    "and a historical pair and separate weights in [0, 1] fixed before the replay.",
+        "avoid": "Do not break the pairing, subtract marginal losses or assume independent future benefit.",
+    }
+
+
 def main():
     catalog = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description=__doc__)
@@ -53,6 +65,12 @@ def main():
         names = [args.show] if args.show else sorted(catalog)
         output["capabilities"] = {name: catalog[name] for name in names}
         lines = [f"{key:12} {catalog[key]['question']}" for key in names]
+        if "pooling" in names:
+            paired = _paired_entry()
+            output["related"] = {"pooling": [paired]}
+            lines.append(f"pooling      {paired['entry']}: {paired['question']}")
+            if args.show:
+                lines.extend([paired["signature"], paired["requires"], paired["avoid"]])
         if args.show:
             item = catalog[args.show]
             entry = getattr(import_module(f"rattle_evolve.{args.show}"), item["entry"])

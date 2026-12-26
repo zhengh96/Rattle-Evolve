@@ -20,7 +20,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/verify-env"
           py="$RUNNER_TEMP/verify-env/bin/python"
-          "$py" -m pip install .
+          "$py" -m pip install --no-compile .
           cd "$RUNNER_TEMP"
           diff -r "$GITHUB_WORKSPACE/tests" verify-env/share/rattle-evolve/tests
           "$py" -IB -m unittest discover -s verify-env/share/rattle-evolve/tests

@@ -41,6 +41,20 @@ class Library(unittest.TestCase):
                 self.assertIn(item["avoid"], detail.stdout)
                 self.assertIn("#", detail.stdout)
 
+    def test_paired_entry_discoverable_without_scanning_guide(self):
+        from inspect import signature
+        from rattle_evolve.pooling import paired_excess
+        for options in ((), ("--show", "pooling")):
+            result = json.loads(invoke(*options, "--json").stdout)
+            self.assertEqual(result["capabilities"]["pooling"]["entry"], "excess")
+            companion, = result["related"]["pooling"]
+            self.assertEqual(companion["entry"], "paired_excess")
+            self.assertEqual(companion["signature"], "paired_excess" + str(signature(paired_excess)))
+            self.assertIn("left minus right", companion["requires"])
+            self.assertIn("pairing", companion["avoid"])
+        self.assertNotIn("related", json.loads(invoke("--show", "bar", "--json").stdout))
+        self.assertIn("paired_excess(", invoke("--show", "pooling").stdout)
+
     def test_research_guides(self):
         titles = {
             "conditional": ["Taking expectations after solving a nonlinear equation"],
