@@ -1,0 +1,17 @@
+---
+name: finite-sampling
+description: Audit small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
+---
+
+Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
+
+When selecting what to report before a later funding decision, use rattle_evolve.reporting.audit only for distinct observable signals with known integer relative frequencies. Each signal receives one label. Check that funding costs one unit, randomization is allowed under an expected budget and conditional rewards lie in [0,1]. Return the maximum loss and synthetic witness. Keep the original observations if the bound exceeds the acceptable loss or if the subset limit was reached.
+
+* Known finite target and proposal masses, independent sampling with replacement, expected absolute relative normalizer error — use rattle_evolve.risk.enclose. Supply integer masses in identical state order. Report an unresolved comparison when intervals overlap.
+* Fixed list of starts, possibly incomplete or dependent — use rattle_evolve.roster.first_window. Verify the enrollment list and join continuations before counting each origin once. Keep empty prefixes. Report counts and the fraction range under arbitrary missing tails. Never substitute these fractions for population probabilities.
+* Exact probabilities for consecutive misses and a justified spectral cap — use rattle_evolve.avoidance.bounds. Entry j counts misses on every one of the first j observations, beginning at j=1. Verify equilibrium start, reversibility and nonnegative spectrum off constants. Use fractions.Fraction. State how the cap was justified independently of the readout.
+* Only one duration recorded, with a valid probability interval for complete misses — use rattle_evolve.window.from_interval. A confidence interval retains its coverage assumptions. Check the same spectral and stationarity conditions as for exact prefixes.
+* Independent, identically distributed equilibrium restarts, with duration, number of starts, horizon, event and error level selected before sampling — use rattle_evolve.window.from_independent_runs. Require the same finite reversible transition kernel and cadence, nonnegative spectrum and a justified cap below one. Count runs with no occurrence at all. Report the propagated confidence interval and assumptions. Each endpoint includes at most 2^-32 absolute numerical slack.
+* Overlapping windows, related starts, uncertain cap or nonstationary starts — do not feed these directly into the confidence routine. A probability written as a fraction can still be an estimate. Report what additional evidence is required.
+
+For independent checking, enumerate a tiny synthetic sample or propagate only the mass that survives on miss states. Return improvements with a failing synthetic case, repaired behavior and scope. Reinstall the previous pinned revision for rollback.

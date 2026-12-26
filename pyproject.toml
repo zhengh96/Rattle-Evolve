@@ -1,14 +1,26 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "rattle-evolve"
-version = "0.1.0"
+version = "0.3.0rc2"
 description = "Checkable capabilities for scientific agents"
 requires-python = ">=3.12"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 
 [tool.setuptools]
 packages = ["rattle_evolve"]
+
+[tool.setuptools.package-data]
+rattle_evolve = ["catalog.json"]
+
+[tool.setuptools.data-files]
+"share/rattle-evolve/research" = ["research/*.md"]
+"share/rattle-evolve/tests" = ["tests/test_*.py"]
+"share/rattle-evolve/skills/bar-root" = ["skills/bar-root/SKILL.md"]
+"share/rattle-evolve/skills/distance-bounds" = ["skills/distance-bounds/SKILL.md"]
+"share/rattle-evolve/skills/finite-sampling" = ["skills/finite-sampling/SKILL.md"]
+"share/rattle-evolve/skills/geometric-growth" = ["skills/geometric-growth/SKILL.md"]

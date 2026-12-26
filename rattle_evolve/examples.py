@@ -1,0 +1,147 @@
+"""Synthetic, offline checks for the public capability examples."""
+
+from collections.abc import Callable
+from fractions import Fraction as Q
+
+from . import avoidance, bar, conditional, contrast, distance, growth, pairing, paths
+from . import pooling, profile_box, reference, repeat, reporting, risk, roster, window
+
+
+def _expect(actual: object, expected: object) -> None:
+    if actual != expected:
+        raise AssertionError(f"Expected {expected!r}, got {actual!r}")
+
+
+def _avoidance() -> None:
+    interval = avoidance.bounds([Q(4, 5), Q(7, 10)], Q(3, 5), 3)
+    _expect(interval, (Q(49, 80), Q(313, 500)))
+
+
+def _bar() -> None:
+    forward, reverse = [-100, 120], [-130, 110]
+    interval = bar.bracket(forward, reverse)
+    if interval is None or not interval[0] <= 10 <= interval[1]:
+        raise AssertionError(f"Expected a bracket containing 10, got {interval!r}")
+    _expect(bar.verify(forward, reverse, interval), True)
+
+
+def _conditional() -> None:
+    # The two equally likely log roots are ±log(2)/2.
+    result = conditional.moments([[(Q(1, 2), 1), (2, 1)], [(1, 1)]], degree=10)
+    if not result.mean[0] <= 0 <= result.mean[1]:
+        raise AssertionError(f"Expected a mean interval containing zero, got {result.mean!r}")
+    _expect(result.draws(Q(1, 4)), (2, 2))
+
+
+def _contrast() -> None:
+    fit = contrast.bound([1, 3], [0, 0], [(0, 0)] * 4, error=Q(1, 100))
+    _expect(fit.radius, Q(1, 50))
+    _expect(fit.within(Q(1, 50)), False)
+    separated = contrast.bound([1, 1], [0, 0], [(0, 200), (200, 0)])
+    _expect(separated.radius, None)
+
+
+def _distance() -> None:
+    vectors = [(1, Q(1, 2**40))]
+    _expect(distance.refine(vectors, 1, limit=32).decision, "unresolved")
+    _expect(distance.refine(vectors, 1, limit=128).decision, "above")
+
+
+def _growth() -> None:
+    half = Q(1, 2)
+    _expect(growth.bounds(3, half, 20), (half, half))
+    _expect(growth.periodic_rate(3, half, 1, (1, 0)), half)
+    _expect(growth.periodic_rate(3, half, 1, (0, 1)), None)
+
+
+def _pairing() -> None:
+    values = [-1, 1]
+
+    def change(scale: int) -> list[list[int]]:
+        return [[(scale * x + y)**2 - (x + y)**2 for y in values] for x in values]
+
+    record, saved = pairing.capture([change(0), change(2)], [0, 1])
+    _expect(record.keep, (0,))
+    _expect(record.restore(saved), (-3, 5))
+
+
+def _paths() -> None:
+    a, b = [(1, 1)], [(1, 1 + Q(1, 2**300))]
+    _expect(paths.compare_paths(a, b, limit=37, rank_limit=1).decision, "unresolved")
+    result = paths.compare_paths(a, b, limit=37, rank_limit=2)
+    _expect(result.decision, "below")
+    if result.upper >= 0:
+        raise AssertionError(f"Expected a negative upper bound, got {result.upper!r}")
+
+
+def _pooling() -> None:
+    _expect(pooling.excess([-1, 1], 0, Q(1, 2)), Q(-7, 4))
+    _expect(pooling.excess([-1, 1], 4, Q(1, 2)), Q(9, 4))
+
+
+def _profile_box() -> None:
+    # At costs (4, 1) the balanced probabilities are 1/3 and 2/3.
+    result = profile_box.minimize([(1, 4), (1, 1)], 1)
+    _expect(result.complete, True)
+    if not (result.lower <= Q(16, 9) <= result.upper and result.upper - result.lower < Q(1, 2**48)):
+        raise AssertionError(f"Expected tight bounds around 16/9, got {result!r}")
+
+
+def _reference() -> None:
+    q = Q(4160783518353059, 2251799813685248)
+    _expect(reference.contains_root(q, q, a=2, b=1, d=2), False)
+    _expect(reference.contains_root(q, q + Q(1, 2**52), a=2, b=1, d=2), True)
+
+
+def _repeat() -> None:
+    values = [(-1, 0, 1), (7, 7, 7)]
+    priorities = [(0, 2, 0), (1, 1, 1)]
+    result = repeat.evaluate(values, priorities, budget=1)
+    _expect(result.loss - result.baseline, Q(5, 24))
+    _expect(result.expected_cost([(10, 1, 1), (4, 4, 4)]), Q(9, 2))
+
+
+def _reporting() -> None:
+    result = reporting.audit([3, 1, 4], ["small", "small", "large"])
+    _expect(result.loss, Q(3, 32))
+    _expect((result.budget, result.successes), (Q(1, 8), (1,)))
+
+
+def _risk() -> None:
+    target = [4, 96]
+    left = risk.enclose(target, [1, 99], draws=4)
+    right = risk.enclose(target, [9, 91], draws=4)
+    if left[1] >= right[0]:
+        raise AssertionError(f"Expected strictly ordered bounds, got {left!r}, {right!r}")
+
+
+def _roster() -> None:
+    counts = roster.first_window(3, [("a", 4, 4), ("b", 1, 1), ("c", 2, None)])
+    _expect((counts.missed, counts.hit, counts.unresolved), (1, 1, 1))
+    _expect(counts.fractions, (Q(1, 3), Q(2, 3)))
+
+
+def _window() -> None:
+    lo, hi = window.from_independent_runs(3, 9, Q(2, 3), starts=40, misses=8, alpha=Q(1, 20))
+    if not (0 < lo < Q(1, 1000) and Q(12, 100) < hi < Q(13, 100)):
+        raise AssertionError(f"Unexpected window bounds {lo!r}, {hi!r}")
+
+
+EXAMPLES: dict[str, Callable[[], None]] = {
+    "avoidance": _avoidance,
+    "bar": _bar,
+    "conditional": _conditional,
+    "contrast": _contrast,
+    "distance": _distance,
+    "growth": _growth,
+    "pairing": _pairing,
+    "paths": _paths,
+    "pooling": _pooling,
+    "profile_box": _profile_box,
+    "reference": _reference,
+    "repeat": _repeat,
+    "reporting": _reporting,
+    "risk": _risk,
+    "roster": _roster,
+    "window": _window,
+}

@@ -1,0 +1,98 @@
+{
+  "avoidance": {
+    "question": "How tightly do exact short-run miss probabilities bound a longer run with no hits?",
+    "entry": "bounds",
+    "requires": "Supply exact probabilities for lengths 1 through k and a finite stationary reversible chain with nonconstant spectrum in a justified [0, c], 0 < c < 1.",
+    "avoid": "Do not treat observed miss frequencies as exact probabilities."
+  },
+  "bar": {
+    "question": "Which interval encloses the Bennett acceptance ratio root for these samples?",
+    "entry": "bracket",
+    "requires": "Supply nonempty rational forward and reverse work samples in dimensionless units, using the reverse process sign for reverse work.",
+    "avoid": "Do not interpret numerical bracket width as sampling uncertainty."
+  },
+  "conditional": {
+    "question": "What are the mean and variance of log x when each draw refits sum(x/(x+c_i)) = n/2?",
+    "entry": "moments",
+    "requires": "Draw independently from each finite row of (positive rational cost, positive integer weight) pairs. Choose an integer degree of at least two.",
+    "avoid": "Do not substitute a root computed from averaged scores for the mean of the refitted log roots."
+  },
+  "contrast": {
+    "question": "How far can any pairwise difference in my multistate Bennett acceptance ratio (MBAR) fit be from the finite-sample solution?",
+    "entry": "bound",
+    "requires": "Provide positive integer counts for at least two states, rational candidate offsets and one rational reduced potential row per observation in the same state order.",
+    "avoid": "Do not treat an unresolved radius as evidence of a bad fit or a small radius as evidence of adequate sampling."
+  },
+  "distance": {
+    "question": "How does the sum of Euclidean lengths compare with a fixed threshold?",
+    "entry": "refine",
+    "requires": "Supply a rational threshold and rational displacement vectors of one common positive dimension.",
+    "avoid": "Do not report equality when the precision limit leaves the comparison unresolved."
+  },
+  "growth": {
+    "question": "How many geometric grid levels does the process gain per update in the long run?",
+    "entry": "bounds",
+    "requires": "For positive s and rational b > 1 and g > 0, each update must add g times the smallest integer power of b at least s.",
+    "avoid": "Reject rules that advance to the next power on an exact grid tie."
+  },
+  "pairing": {
+    "question": "Which paired means must I save to recover all planned score means?",
+    "entry": "capture",
+    "requires": "Supply aligned square rational score matrices and one verified one-to-one pairing shared by all scores with equal row weights.",
+    "avoid": "Do not combine measurements from different pairings."
+  },
+  "paths": {
+    "question": "Does the difference between two path lengths exceed a given threshold?",
+    "entry": "compare_paths",
+    "requires": "Supply both paths as rational displacement vectors of one common positive dimension and use a rational threshold.",
+    "avoid": "Do not pass absolute waypoints as displacements."
+  },
+  "pooling": {
+    "question": "Does blending a single reading with a historical prediction reduce squared error against the mean of the other readings?",
+    "entry": "excess",
+    "requires": "Supply at least two rational readings in common units. Fix the rational historical prediction and its rational weight in [0, 1] before inspecting the readings.",
+    "avoid": "Do not infer future performance from a replay of correlated repeats."
+  },
+  "profile_box": {
+    "question": "How small can the sum of 4p_i(1-p_i) get when p_i = x/(x+c_i) must sum to a fixed integer?",
+    "entry": "minimize",
+    "requires": "Supply independent positive rational cost intervals for c_i and an integer mass strictly between zero and the number of costs. Optional rational linear coefficients must have spread at most two.",
+    "avoid": "Do not pass log costs or assume that complete corner coverage guarantees a narrow interval."
+  },
+  "reference": {
+    "question": "Does a closed interval contain the exact value of sqrt(a + b*sqrt(d))?",
+    "entry": "contains_root",
+    "requires": "Supply ordered rational endpoints and rational a, b and d with both radicands nonnegative.",
+    "avoid": "Do not substitute a rounded inner root for the exact radical."
+  },
+  "repeat": {
+    "question": "Does buying a second measurement for the highest-priority items reduce squared error against a third trial?",
+    "entry": "evaluate",
+    "requires": "Supply three trials per item, one priority per possible pilot and a fixed repeat count. Freeze tie order and compute each priority from that pilot and prior information alone.",
+    "avoid": "Do not use the expected repeat cost to enforce a hard spending limit."
+  },
+  "reporting": {
+    "question": "How much optimal expected reward could merging signals into labels cost?",
+    "entry": "audit",
+    "requires": "Give each distinct observable signal a positive integer mass and a label, with rewards in [0, 1] and randomized unit-cost funding under an expected budget.",
+    "avoid": "Do not apply this bound to a hard quota per batch."
+  },
+  "risk": {
+    "question": "What is the expected absolute relative error of an importance sampling estimate of the normalizing constant?",
+    "entry": "enclose",
+    "requires": "Supply aligned finite integer masses for target and proposal, positive proposal mass on every state and 1 to 64 independent draws with replacement.",
+    "avoid": "Do not use this bound for error after taking a logarithm."
+  },
+  "roster": {
+    "question": "What fraction of listed starts could have missed every observation through a fixed duration?",
+    "entry": "first_window",
+    "requires": "Join continuations and record each original start once, including empty prefixes, with checked prefix length and one-based first hit or None.",
+    "avoid": "Do not use the roster fraction as a population probability."
+  },
+  "window": {
+    "question": "What confidence interval for a longer run's miss probability follows from independent runs of one duration?",
+    "entry": "from_independent_runs",
+    "requires": "Prespecify the design and error level, then count complete misses in independent equilibrium runs of one finite reversible chain with justified nonconstant spectrum in [0, c], 0 < c < 1.",
+    "avoid": "Do not count overlapping windows as independent runs."
+  }
+}
