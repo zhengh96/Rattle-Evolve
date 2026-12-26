@@ -2,16 +2,26 @@
 
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
-## First capability · exact distance bounds
+## Try the portable preview
 
-Use this Python 3.12 package when a decision depends on a sum of Euclidean lengths of rational displacement vectors. It uses integer arithmetic to enclose the sum. It can abstain at a specified precision limit. The runtime uses only the standard library.
+This preview combines the public candidates in [one Python 3.12 distribution](research/preview.md). It uses only the standard library at runtime and requires no particular model, API key or agent host. The scientific functions are available directly in Python. A command-line catalog exposes their assumptions and signatures to other clients.
 
 From a reviewed checkout, run `python3.12 -B -m unittest discover -s tests`. To install into a separate environment, run
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install .
+.venv/bin/python -I -m rattle_evolve
+.venv/bin/python -I -m rattle_evolve --check
+.venv/bin/python -I -m rattle_evolve --show roster
+.venv/bin/python -I -m rattle_evolve --json
 ```
+
+Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The checks test the installation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
+
+## Example · exact distance bounds
+
+Use integer arithmetic to enclose the sum of Euclidean lengths of rational displacement vectors. The comparison can abstain at a specified precision limit.
 
 ```python
 from fractions import Fraction
