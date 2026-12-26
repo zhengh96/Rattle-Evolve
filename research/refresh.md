@@ -71,7 +71,7 @@ Then $u=(1,-1,0,0)$, $Tu=(0,0,1/2,-1/2)$ and $T^2u=u/2$. At every positive even 
 
 ## Is every other label jointly independent?
 
-Lag three gives a sufficient condition, yet a process can fail it and still give independent labels at every other draw. Use this exact test on **small** models. The first two lines below convert the four-state example above.
+Lag three gives a sufficient condition, yet a process can fail it and still give independent labels at every other draw. Use this exact test on **small** models. The first two lines below convert the earlier four-state Python tables with total mass 16.
 
 ~~~python
 a = [[Q(x,16) for x in row] for row in a]
