@@ -49,27 +49,35 @@ def _coordinates(rows):
     return [[(int(a*base), w) for a, w in row] for row in out], base
 
 
+def _translated(table, v):
+    """Translate moments by v/(1-v*z) on the triangle k + power <= degree."""
+    result = [row.copy() for row in table]
+    if not v:
+        return result
+    for step in range(1, len(result)):
+        for k in range(len(result)-1, step-1, -1):
+            previous, target = result[k-1], result[k]
+            carry = 0
+            for j in range(len(target)):
+                carry = v * (previous[j] + carry)
+                target[j] += carry
+    return result
+
+
 def _coefficients(rows, base, degree):
-    # table[d][k] is the coefficient at y^k z^(d-k) of the product
-    # of row generating functions, scaled by k! * W * base^d.
-    choose = [[comb(k,j) for j in range(k+1)] for k in range(degree+1)]
-    table = [[1]]
+    # table[k][j] is the coefficient of z^j in the raw moment of
+    # (sum_i v_i/(1-v_i*z))^k, scaled by the product of row weight sums.
+    table = [[0]*(degree+1-k) for k in range(degree+1)]
+    table[0][0] = 1
     for row in rows:
-        moment = [sum(w*v**d for v,w in row) for d in range(degree+1)]
-        new = [[0]*(d+1) for d in range(degree+1)]
-        for d, line in enumerate(table):
-            new[d] = [val*moment[0] for val in line]
-        for s in range(1, degree+1):
-            if not moment[s]:
-                continue
-            for j in range(1, s+1):
-                factor = choose[s-1][j-1] * moment[s]
-                scaled = [factor*choose[k+j][j] for k in range(degree-s+1)]
-                for d in range(min(len(table), degree-s+1)):
-                    target = new[d+s]
-                    for k, val in enumerate(table[d]):
-                        target[k+j] += val * scaled[k]
+        new = [[0]*len(line) for line in table]
+        for v, weight in row:
+            for out, line in zip(new, _translated(table, v), strict=True):
+                for j, val in enumerate(line):
+                    out[j] += val * weight
         table = new
+
+    choose = [[comb(k,j) for j in range(k+1)] for k in range(degree+1)]
 
     # Lagrange inversion for log(x) and log(x)^2. The latter uses
     # d/du (2 atanh u)^2 = 8 atanh(u)/(1-u^2).
@@ -79,7 +87,7 @@ def _coefficients(rows, base, degree):
     n = len(rows)
     for d in range(1, degree+1):
         for k in range(d//2+1, d+1):
-            term = Fraction(table[d][k], weights * base**d * n**k * k)
+            term = Fraction(table[k][d-k], weights * base**d * n**k * k)
             j = k-1-d//2
             if d%2:
                 first[d] += 2*(-1)**j*choose[k-1][j]*term

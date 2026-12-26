@@ -66,6 +66,22 @@ class Conditional(TestCase):
         b = moments([[(3,2), (3,4)], [(1,1)]], degree=4)
         self.assertEqual(b.draws(Q(1,10**30)), (1,1))
 
+    def test_rare_extremes(self):
+        # Worst-case radius 49/51 alone is too weak here. Both the
+        # realized maximum and the paired maximum must be weighted.
+        n = 10**12
+        stats = moments([[(1, n-1), (50, 1)]], degree=12)
+        self.assertLess(stats.variance[1], Q(1, 10**8))
+        # 3 < log(50) < 4. The actual positive variance must be covered.
+        self.assertGreaterEqual(stats.variance[1], Q(9*(n-1), n*n))
+        self.assertLessEqual(stats.variance[0], Q(16*(n-1), n*n))
+        self.assertLess(stats.mean[1]-stats.mean[0], Q(1, 10**8))
+
+    def test_duplicate_outcomes_are_not_duplicate_mass(self):
+        rows = [[(Q(4,3), 3), (1, 2)], [(1, 1), (Q(5,4), 4)]]
+        split = [[(Q(4,3), 1), (1, 2), (Q(4,3), 2)], rows[1]]
+        self.assertEqual(moments(rows, degree=10), moments(split, degree=10))
+
     def test_equal_odds_example(self):
         # With two rows the log root is the average of their log costs.
         # Giving each row its own draw halves the one-row variance.

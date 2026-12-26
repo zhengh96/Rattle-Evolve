@@ -32,7 +32,13 @@ For degree d in t, only k≤d can enter. Set y=1 after truncation. If A(0)=0 the
 
     ∏ᵢ E exp(y aᵢ/(1−z aᵢ)).
 
-Take the yᵏ z^(d−k) coefficient and multiply by k!/nᵏ. In a single row, the coefficient of yʲ z^(s−j) for 1≤j≤s is binom(s−1,j−1) E aᵢ^s / j!. Choosing a common denominator B for aᵢ, scaling each table entry by k!, B^d and the product of the row weight sums lets the whole convolution use integers. Appending a row contributing j of k powers adds a binomial factor binom(k,j). The constant term of that row multiplies the previous entry by the row weight sum.
+Take the yᵏ z^(d−k) coefficient and multiply by k!/nᵏ. In a single row, the coefficient of yʲ z^(s−j) for 1≤j≤s is binom(s−1,j−1) E aᵢ^s / j!. Choosing a common denominator B for aᵢ, scaling each table entry by k!, B^d and the product of the row weight sums lets the whole convolution use integers.
+
+### An improvement returned by an independent solver
+
+The initial table used a two-dimensional convolution. Another investigator independently found a faster translation for finite rows while solving a variance problem. The implementation here uses its Pascal identity, truncated by **total degree**. The analytic tail still applies to powers of t.
+
+Put vᵢ=B aᵢ. For a processed prefix let Tₖ be the unnormalized kth moment of Σ vᵢ/(1−zvᵢ). Its zʲ coefficient equals the scaled entry above at d=k+j. For a single possible v in the next row, translate powers by X=v/(1−vz). The result is Σ binom(k,j) Xʲ Tₖ₋ⱼ. Compute this without generating each power separately. For sweep s from 1 to D, visit k from D down to s, adding X times the preceding polynomial to Tₖ. After sweep s, the coefficient of Xʲ times the original Tₖ₋ⱼ is binom(min(s,k),j) by Pascal's identity. Descending order preserves the required previous values. For any P, the coefficients of X P obey qⱼ=v(pⱼ+qⱼ₋₁), starting with zero carry. The prefix keeps only powers through D−k in Tₖ. Higher powers cannot feed back into the triangle. Sum the translated tables using the new row weights.
 
 For h=2 atanh u the derivative is 2/(1−u²). For h=(2 atanh u)² it is 8 atanh(u)/(1−u²). In the first case only odd d contribute. In the second only even d contribute. After extracting z^(d−k) from A, the remaining exponent is 2k−d−1. This gives the signed binomial terms and odd reciprocals in the code. To form the **variance series**, subtract the square of the mean series keeping only powers through D. Squaring the numerical value of the truncated series would retain unaccounted terms of higher order.
 
@@ -46,4 +52,4 @@ Here the analytic series uses E F(t)²−(E F(t))², with the ordinary variance 
 
 ## Limits
 
-For bounded row support the moment table takes O(n D⁴) arithmetic operations and O(D²) integers. The radius calculation scans all row entries once per distinct absolute value. Bit complexity depends on B, degrees and input weights. Large coprime denominators, costs far from one or high precision can make this approach impractical. Large positive and negative work values may give R extremely close to one. Dividing all costs by a fixed common scale rescales x by the same factor and preserves variance. Account for the log of that scale separately in the mean. These results exclude correlated row draws and unequal target mass. No production sampling speedup follows from avoiding enumeration.
+With S support entries in total, the translated moment table takes O(S D³) arithmetic operations and O(D²) live table entries. The radius calculation scans all row entries once per distinct absolute value. Bit complexity depends on B, degrees and input weights. Large coprime denominators, costs far from one or high precision can make this approach impractical. Large positive and negative work values may give R extremely close to one. Dividing all costs by a fixed common scale rescales x by the same factor and preserves variance. Account for the log of that scale separately in the mean. These results exclude correlated row draws and unequal target mass. No production sampling speedup follows from avoiding enumeration.
