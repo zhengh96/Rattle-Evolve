@@ -2,7 +2,25 @@
 
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
-## First capability · exact distance bounds
+## Which measurements should you repeat?
+
+Use [repeat allocation](research/repeat-value.md) to audit a frozen rule on historical triplicates. It separates the benefit of choosing difficult items from the effect of choosing particular first measurements. All role assignments are integrated exactly, including decisions at ties.
+
+```python
+from fractions import Fraction
+from rattle_evolve.repeat import evaluate
+
+# Rows are items. Scores must come from the matching single trial alone.
+values = [(-1, 0, 1), (7, 7, 7)]
+priority = [(0, 2, 0), (1, 1, 1)]
+out = evaluate(values, priority, budget=1)
+assert out.baseline == 1
+assert out.loss == Fraction(29, 24)  # buying according to this rule hurts
+```
+
+Use three completed trials per item, one common nominal repeat price, and a predeclared row order. This evaluates prediction of another trial. It cannot determine whether all three trials share a bias. The example is synthetic. See [how to return a change](research/transfer.md) for evidence and rollback requirements.
+
+## Exact distance bounds
 
 Use this Python 3.12 package when a decision depends on a sum of Euclidean lengths of rational displacement vectors. It uses integer arithmetic to enclose the sum. It can abstain at a specified precision limit. The runtime uses only the standard library.
 
