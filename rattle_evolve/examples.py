@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, pairing, paths
+from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, pairing, paths
 from . import pooling, profile_box, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
@@ -143,6 +143,16 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _inspection() -> None:
+    first, second, last = (36, 0), (44, 2), (53, 53)
+    for early in (first, second):
+        _expect(inspection.assess(55, 2, [early, last]).worst_risk <= Q(1, 20), True)
+    joint = inspection.assess(55, 2, [first, second, last])
+    _expect(joint.risk[5], Q(19442, 386529))
+    _expect(inspection.assess(55, 2).worst_risk <= Q(1, 20), True)
+    _expect(inspection.severe_floor(7, 51), Q(1109, 20))
+
+
 def _retention() -> None:
     design = retention.plan([(1,)] * 4, 2, max_size=2)
     _expect((design.lower, design.worst), (2, 2))
@@ -176,6 +186,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "distance": _distance,
     "group_risk": _group_risk,
     "growth": _growth,
+    "inspection": _inspection,
     "pairing": _pairing,
     "paths": _paths,
     "pooling": _pooling,
