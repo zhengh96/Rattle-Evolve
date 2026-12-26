@@ -34,6 +34,32 @@ assert row.missing == 0
 
 For **any** subset of columns, sum their lower numerators, then divide by `row.scale` to obtain a lower probability bound. Add `row.missing` to the numerator before division for an upper bound. The missing mass is shared by the whole row. Do not renormalize the lower bounds or interpret a zero numerator as exact zero. Retain the scale with the numerators across versions. Counts use the same convention as the full fit even when checking just one row.
 
+### Reweight a proposal and check it separately
+
+For a proposed change in offsets, the common normalizer of the exponential multipliers cancels in each normalized row. Equal counts and zero energies give a convenient approximation to these relative multipliers. Multiplying and normalizing **lower bounds** can lose the bound. Use that step only for proposing a fit. Certify the proposed offsets again from the original rows.
+
+```python
+from fractions import Fraction as F
+from rattle_evolve.contrast import bound, lower_row
+
+rows = [(0, 1), (0, -1)]
+old = [0, 0]
+step = [0, F(1, 64)]
+gains = lower_row([1, 1], step, [0, 0]).lower
+weights = lower_row([1, 1], old, rows[0]).lower
+trial = [a*b for a, b in zip(weights, gains)]
+if not sum(trial):
+    raise ArithmeticError("insufficient resolution for the proposal")
+estimate = [F(x, sum(trial)) for x in trial]
+
+candidate = [a+b for a, b in zip(old, step)]
+check = bound([1, 1], candidate, rows)
+if not check.within(F(1, 1000)):
+    print("Do not accept this proposal at the requested tolerance.")
+```
+
+Here the rows are complementary and the exact fitted contrast is zero. The proposal exceeds the tolerance. Keep acceptance conditions in explicit branches. Python can remove assertions in optimized mode.
+
 ## Why it works
 
 Write n for counts, k for the number of states, u for reduced potentials and f for the candidate. Each row p has probabilities proportional to nᵢ exp(fᵢ − uᵣᵢ). At the exact root each column sums to nᵢ. The objective is the sum of log row normalizers minus n·f. Its gradient is the column residual. Its Hessian is the sum of categorical covariance matrices, positive in every nonconstant direction because every weight is positive. Fix max f = 0. Then the log normalizers are bounded below, and −n·f grows without bound if any coordinate escapes to −∞. A minimizer exists and all its contrasts are unique. This applies also to each perturbed finite matrix.
