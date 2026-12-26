@@ -22,8 +22,7 @@ def _precision(bits):
         raise ValueError("precision must be a positive integer")
 
 
-def _squares(vectors):
-    dimension = None
+def _path(vectors, dimension=None):
     result = []
     for vector in vectors:
         row = tuple(map(_rational, vector))
@@ -32,7 +31,7 @@ def _squares(vectors):
         if not dimension or len(row) != dimension:
             raise ValueError("vectors must have one common positive dimension")
         result.append(sum(x*x for x in row))
-    return result
+    return result, dimension
 
 
 def _bounds(squares, bits):
@@ -53,7 +52,7 @@ def _bounds(squares, bits):
 def enclose(vectors, bits=32):
     """Return a closed interval for the sum, with width at most len(vectors)/2**bits."""
     _precision(bits)
-    return _bounds(_squares(vectors), bits)
+    return _bounds(_path(vectors)[0], bits)
 
 
 def refine(vectors, threshold, *, start=8, limit=256):
@@ -63,7 +62,7 @@ def refine(vectors, threshold, *, start=8, limit=256):
     if limit < start:
         raise ValueError("limit must be at least start")
     target = _rational(threshold)
-    squares = _squares(vectors)
+    squares = _path(vectors)[0]
     bits = start
     while True:
         lo, hi = _bounds(squares, bits)
