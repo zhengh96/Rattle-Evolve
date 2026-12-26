@@ -57,6 +57,18 @@ b = [[0,0,3,0], [0,0,0,1], [3,0,0,1], [0,1,1,6]]
 
 Lag two passes for every prior, since $u$ is zero on the last two states. At $p=1/2$ direct propagation gives lag-four correlation $7/8192$. Even the equal-mass capacity test passes, but these particular kernels fail at lag three. The tests include direct propagation from both initial laws.
 
+## Why checking all pairwise correlations can still fail
+
+Here are two other flows, each scaled by 12. Use equal prior weights.
+
+$$
+12F=\begin{pmatrix}0&0&1&0\\0&0&0&3\\1&0&2&1\\0&3&1&0\end{pmatrix},
+\qquad
+12G=\begin{pmatrix}0&0&3&0\\0&0&0&1\\3&0&0&1\\0&1&1&2\end{pmatrix}.
+$$
+
+Then $u=(1,-1,0,0)$, $Tu=(0,0,1/2,-1/2)$ and $T^2u=u/2$. At every positive even lag the correlation is zero because $u$ and $Tu$ have disjoint supports. Any two retained labels are independent. Direct propagation even gives probability $1/8$ for every three consecutive retained labels. Yet four consecutive retained A labels have probability $255/4096$ instead of $256/4096$. Thus a fourth symbol can be necessary in the four-state test below.
+
 ## Is every other label jointly independent?
 
 Lag three gives a sufficient condition, yet a process can fail it and still give independent labels at every other draw. Use this exact test on **small** models. The first two lines below convert the four-state example above.

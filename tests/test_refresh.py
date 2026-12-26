@@ -57,6 +57,22 @@ def word_probability(a, b, p, word):
 
 
 class Refresh(TestCase):
+    def test_pairwise_is_insufficient_at_every_retained_lag(self):
+        from rattle_evolve.refresh import stride_two
+
+        a = normalized([[0, 0, 1, 0], [0, 0, 0, 3], [1, 0, 2, 1], [0, 3, 1, 0]])
+        b = normalized([[0, 0, 3, 0], [0, 0, 0, 1], [3, 0, 0, 1], [0, 1, 1, 2]])
+        p = Q(1, 2)
+        for lag in range(2, 18, 2):
+            self.assertEqual(difference(a, b, p, lag), 0)
+        for word in product("AB", repeat=3):
+            self.assertEqual(word_probability(a, b, p, word), Q(1, 8))
+        self.assertEqual(word_probability(a, b, p, "AAAA"), Q(255, 4096))
+        bad = stride_two(a, b, p)
+        self.assertEqual(len(bad.word), 4)
+        self.assertEqual(bad.actual, word_probability(a, b, p, bad.word))
+        self.assertNotEqual(bad.actual, bad.expected)
+
     def test_fourth_symbol_is_needed(self):
         from rattle_evolve.refresh import stride_two
 
