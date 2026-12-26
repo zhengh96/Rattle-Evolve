@@ -4,7 +4,7 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 ## Which measurements should you repeat?
 
-Use [repeat allocation](research/repeat-value.md) to audit a frozen rule on historical triplicates. It separates the benefit of choosing difficult items from the effect of choosing particular first measurements. All role assignments are integrated exactly, including decisions at ties.
+Use [repeat allocation](research/repeat-value.md) to audit a frozen rule on historical triplicates. It separates the benefit of buying repeats on selected items from the effect of choosing particular first measurements. All role assignments are integrated exactly, including decisions at ties. To measure the extra gain from choosing difficult items over buying uniformly, subtract `out.baseline * budget / (4 * len(values))` from `out.between`.
 
 ```python
 from fractions import Fraction
@@ -13,7 +13,8 @@ from rattle_evolve.repeat import evaluate
 # Rows are items. Scores must come from the matching single trial alone.
 values = [(-1, 0, 1), (7, 7, 7)]
 priority = [(0, 2, 0), (1, 1, 1)]
-out = evaluate(values, priority, budget=1)
+budget = 1
+out = evaluate(values, priority, budget)
 assert out.baseline == 1
 assert out.loss == Fraction(29, 24)  # buying according to this rule hurts
 ```
