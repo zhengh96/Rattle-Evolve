@@ -26,6 +26,8 @@ The [refresh example](research/refresh.md) shows why a single successful lag can
 
 ## Choosing a measurement question
 
+For direct importance sampling in both directions, [budget](research/budget.md) checks if one pair of populations can meet both second-moment caps. Two separate checks can miss a conflict. The guide includes a sharp lower bound when only two population means are available.
+
 Use [tilt](research/tilt.md) to check whether two forward and two reverse work averages could arise from the same pair of equilibrium populations. It can reject a joint explanation even when both directions separately have positive variance. Run `python -I -m rattle_evolve --check tilt` after installation. The accompanying guide explains why a pass alone cannot validate a simulation.
 
 In the JSON catalog, `capabilities` lists primary calls. Inspect `related` when present. For example, `related.pooling` exposes the full callable path, signature, assumptions and loss direction for users who have two readings per trial.

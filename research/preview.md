@@ -11,6 +11,7 @@ Start from the question and the type of evidence you already have. Run `python -
 | What long-run growth follows from a grid update? | [growth](growth.md) | Check the rule at exact powers |
 | Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
 | Are the forward and reverse averages compatible? | [tilt](tilt.md) | Requires simultaneous bounds on four population moments |
+| Can the same pair satisfy both sampling budgets? | [budget](budget.md) | Exact population moments and caps on the two weight second moments |
 | What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |

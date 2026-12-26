@@ -11,6 +11,12 @@
     "requires": "Supply nonempty rational forward and reverse work samples in dimensionless units, using the reverse process sign for reverse work.",
     "avoid": "Do not interpret numerical bracket width as sampling uncertainty."
   },
+  "budget": {
+    "question": "Can one pair of populations meet both importance sampling budgets?",
+    "entry": "assess",
+    "requires": "Four exact population means in tilt order and two normalized second-moment caps. For a symmetric floor using only b,d see the guide.",
+    "avoid": "Do not substitute sample averages for population means or infer actual precision from existence."
+  },
   "conditional": {
     "question": "What are the mean and variance of log x when each draw refits sum(x/(x+c_i)) = n/2?",
     "entry": "moments",
