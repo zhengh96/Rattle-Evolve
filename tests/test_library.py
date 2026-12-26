@@ -14,6 +14,12 @@ def invoke(*args):
 
 
 class Library(unittest.TestCase):
+    def test_recipients_can_find_the_entry_and_result(self):
+        self.assertIn("python -m rattle_evolve", rattle_evolve.__doc__)
+        result = json.loads(invoke("--show", "roster", "--json").stdout)
+        self.assertIn("counts.fractions", result["guide"])
+        self.assertIn("first_window(", result["signature"])
+
     def test_catalog(self):
         p = invoke("--json")
         self.assertEqual(p.returncode, 0, p.stderr)
