@@ -19,6 +19,8 @@ assert weak.radius is None
 
 The second table is symmetric and its true contrast is zero. The candidate is wrong by one reduced unit even though the residual is tiny. A missing bound means the check abstains. This tool cannot assess sampling bias or validate the physical model. All examples are synthetic. See [returning a change](research/transfer.md) for independent verification and rollback.
 
+To build a custom analysis from certified per-row probabilities, use [lower_row and the missing mass](research/contrast.md#reuse-one-row). It uses the same arithmetic as the full checker.
+
 ## Exact distance bounds
 
 Use this Python 3.12 package when a decision depends on a sum of Euclidean lengths of rational displacement vectors. It uses integer arithmetic to enclose the sum. It can abstain at a specified precision limit. The runtime uses only the standard library.

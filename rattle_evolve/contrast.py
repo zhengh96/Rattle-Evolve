@@ -45,6 +45,48 @@ def _vector(xs, k):
     return tuple(map(_rational, xs))
 
 
+def _inputs(counts, candidate):
+    if (not isinstance(counts, (list, tuple)) or len(counts) < 2 or
+            any(type(n) is not int or n <= 0 for n in counts)):
+        raise ValueError("need at least two positive integer counts")
+    counts = tuple(counts)
+    offsets = _vector(candidate, len(counts))
+    return counts, offsets
+
+
+class ProbabilityRow(NamedTuple):
+    """Nominal probabilities are at least lower[i] / scale, simultaneously."""
+    lower: tuple[int, ...]
+    scale: int
+
+    @property
+    def missing(self) -> int:
+        """Shared missing probability mass, in units of 1 / scale."""
+        return self.scale - sum(self.lower)
+
+
+def _lower(counts, offsets, row):
+    logits = [v-u for v, u in zip(offsets, _vector(row, len(counts)))]
+    peak = max(logits)
+    numerators = []
+    upper = 0
+    for n, v in zip(counts, logits):
+        value = n * _exp_lower(peak-v)
+        numerators.append(value)
+        upper += value + (n * _SLACK if v != peak else 0)
+    return tuple((num << _BITS) // upper for num in numerators)
+
+
+def lower_row(counts, candidate, reduced_row):
+    """Enclose one row at the supplied candidate, excluding input uncertainty.
+
+    The denominator is common to all rows in this release. Preserve it
+    with the lower numerators. Never renormalize the lower bounds.
+    """
+    n, offsets = _inputs(counts, candidate)
+    return ProbabilityRow(_lower(n, offsets, reduced_row), _SCALE)
+
+
 def _overlaps(counts, offsets, rows):
     k = len(counts)
     expected = sum(counts)
@@ -55,15 +97,7 @@ def _overlaps(counts, offsets, rows):
         seen += 1
         if seen > expected:
             raise ValueError("too many rows for the supplied counts")
-        logits = [v-u for v, u in zip(offsets, _vector(row, k))]
-        peak = max(logits)
-        numerators = []
-        upper = 0
-        for n, v in zip(counts, logits):
-            value = n * _exp_lower(peak-v)
-            numerators.append(value)
-            upper += value + (n * _SLACK if v != peak else 0)
-        lower = [(num << _BITS) // upper for num in numerators]
+        lower = _lower(counts, offsets, row)
         for i, p in enumerate(lower):
             remaining[i] -= p
             for j in range(i):
@@ -108,11 +142,7 @@ def bound(counts, candidate, reduced_work, error=0):
     Use exact int or Fraction values and strictly positive int counts.
     See research/contrast.md for conventions, proof and failure modes.
     """
-    if (not isinstance(counts, (list, tuple)) or len(counts) < 2 or
-            any(type(n) is not int or n <= 0 for n in counts)):
-        raise ValueError("need at least two positive integer counts")
-    counts = tuple(counts)
-    offsets = _vector(candidate, len(counts))
+    counts, offsets = _inputs(counts, candidate)
     uncertainty = _rational(error)
     if uncertainty < 0:
         raise ValueError("negative error allowance")

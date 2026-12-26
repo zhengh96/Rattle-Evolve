@@ -2,10 +2,31 @@ from fractions import Fraction as F
 import itertools
 import unittest
 
-from rattle_evolve.contrast import bound, _exp_lower, _SCALE, _SLACK, _links, _tree
+from rattle_evolve.contrast import bound, lower_row, _exp_lower, _SCALE, _SLACK, _links, _tree
 
 
 class ContrastTests(unittest.TestCase):
+    def test_public_row(self):
+        flat = lower_row([1, 3], [0, 0], [1, 1])
+        self.assertEqual(flat.missing, 0)
+        self.assertEqual(flat.lower, (flat.scale//4, 3*flat.scale//4))
+        out = lower_row([1, 3], [1, -2], [0, -2])
+        self.assertEqual(out.scale, flat.scale)
+        self.assertEqual(out.missing, out.scale - sum(out.lower))
+        # First probability is e/(e+3). Enclose it independently.
+        term = total = F(1)
+        for j in range(1, 51):
+            term /= j
+            total += term
+        high = total + term/50
+        self.assertLessEqual(F(out.lower[0], out.scale), total/(total+3))
+        self.assertGreaterEqual(F(out.lower[0]+out.missing, out.scale), high/(high+3))
+        self.assertLess(F(out.missing, out.scale), F(1,10**25))
+        for bad in [([1, 0], [0, 0], [0, 0]), ([1, 1], [0], [0, 0]),
+                    ([1, 1], [0, 0], [0, 0.0])]:
+            with self.assertRaises((TypeError, ValueError)):
+                lower_row(*bad)
+
     def test_exact_unequal_counts_and_gauges(self):
         out = bound([1, 3], [0, 0], [[0, 0]]*4)
         self.assertEqual((out.deficit, out.radius), (0, 0))

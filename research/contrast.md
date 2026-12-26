@@ -19,6 +19,21 @@ Input vectors and individual rows must be lists or tuples. All counts must be po
 
 `radius` is an inclusive upper bound, or `None` when the certificate fails. `within(t)` tests a strict tolerance and returns false if unresolved. A failed test alone never disproves a fit. `deficit` and `edges` expose the residual allowance and tree of separating-cut lower bounds, respectively. Edge labels are zero based.
 
+## Reuse one row
+
+Call `lower_row` for nominal probabilities at a fixed candidate. This lets a second method accumulate selected overlaps or check a different residual without depending on internal exponential routines. It does not apply a perturbation allowance or prove that the candidate solves any equations.
+
+```python
+from fractions import Fraction as F
+from rattle_evolve.contrast import lower_row
+
+row = lower_row([1, 3], [0, 0], [0, 0])
+assert F(row.lower[0], row.scale) == F(1, 4)
+assert row.missing == 0
+```
+
+For **any** subset of columns, sum their lower numerators, then divide by `row.scale` to obtain a lower probability bound. Add `row.missing` to the numerator before division for an upper bound. The missing mass is shared by the whole row. Do not renormalize the lower bounds or interpret a zero numerator as exact zero. Retain the scale with the numerators across versions. Counts use the same convention as the full fit even when checking just one row.
+
 ## Why it works
 
 Write n for counts, k for the number of states, u for reduced potentials and f for the candidate. Each row p has probabilities proportional to nᵢ exp(fᵢ − uᵣᵢ). At the exact root each column sums to nᵢ. The objective is the sum of log row normalizers minus n·f. Its gradient is the column residual. Its Hessian is the sum of categorical covariance matrices, positive in every nonconstant direction because every weight is positive. Fix max f = 0. Then the log normalizers are bounded below, and −n·f grows without bound if any coordinate escapes to −∞. A minimizer exists and all its contrasts are unique. This applies also to each perturbed finite matrix.
