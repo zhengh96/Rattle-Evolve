@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 40)
+        self.assertEqual(len(entries), 41)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -89,6 +89,7 @@ class Library(unittest.TestCase):
             "joint": ["Can one linear readout work across all conditions?"],
             "discount": ["Which costs should get the same proportional reduction?"],
             "retarget": ["Can an old sampler meet a second-moment limit after the target changes?"],
+            "strata": ["Can old totals rule out a stratified sampling budget?"],
             "enclosure": ["Can archived pair distances rule out a common open ball?"],
             "rare": ["Can the audit detect a rare failure?"],
             "return_bound": ["Can a different score extract more from the same binary records?"],
