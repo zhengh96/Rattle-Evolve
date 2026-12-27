@@ -22,6 +22,7 @@ class CleanTests(unittest.TestCase):
         self.assertEqual(plan(6, 6, 2, risk=F(1, 5)).mixture, ((3, 3, F(1)),))
 
     def test_extremes(self):
+        self.assertEqual(plan(2, 0, 1, risk=F(1, 10)).budget, 2)
         self.assertEqual(plan(4, 3, 5).budget, 0)
         self.assertEqual(plan(0, 9, 3, risk=0).mixture, ((0, 7, F(1)),))
         self.assertEqual(plan(11, 1, 1, risk=0).budget, 12)

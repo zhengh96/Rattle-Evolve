@@ -42,8 +42,9 @@ def _required(n: int, gap: int, risk: Fraction) -> Fraction:
 def plan(zeros: int, ones: int, gap: int, *, risk: int | Fraction = Fraction(1, 20)) -> Plan:
     """Minimize the hard check budget when all matching panels must be accepted.
 
-    A false acceptance retains a binary count wrong by at least gap. All
-    current labelings are possible. Each check reveals exactly one label.
+    A false acceptance retains a binary count wrong by at least gap.
+    For each fixed value of the free information, require the risk limit
+    for every current labeling. Each check reveals exactly one label.
     Draw one atom at its exact probability and sample uniformly without
     replacement within each class. Accept only if every sampled label
     matches. The guarantee averages over both steps of randomization.

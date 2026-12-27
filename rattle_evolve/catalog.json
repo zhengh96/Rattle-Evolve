@@ -74,7 +74,7 @@
   "clean": {
     "question": "How many checks must I reserve to accept a matching binary total?",
     "entry": "plan",
-    "requires": "A fixed binary reference. Every current labeling is possible. One query reveals one label. Always accept when all checked labels agree. You may abstain on a discrepancy.",
+    "requires": "Fix the binary reference and all free information. For each fixed input require the risk bound on every current labeling. One query reveals one label. Always accept when all checked labels agree. You may abstain on a discrepancy.",
     "avoid": "Use the whole randomized mixture, then uniform draws within each reference class. The false acceptance limit is unconditional. It does not bound the number of wrong rows."
   },
   "inspection": {

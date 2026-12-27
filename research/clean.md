@@ -24,9 +24,11 @@ For a general plan, use exact weights. One way is to scale by the least common m
 ## Contract and limits
 
 * Fix the reference, population and first unacceptable absolute count change `gap` in advance. For an allowed absolute mean error of at most e on N rows, use floor(N e) + 1 with exact arithmetic. If this exceeds N, no checks are needed.
-* A query returns exactly one correct, stable label at unit cost. Any current table is possible. Side information may influence the policy, but cannot rule out any labeling. Physical constraints can reduce the minimum.
+* Fix all free information before the audit. For each such fixed input, require the risk limit for **every** current table. Only the auditor's independent randomization is averaged over. A query returns exactly one correct, stable label at unit cost. Physical constraints that exclude some tables can reduce the minimum.
 * The risk is the probability of a false acceptance under any fixed current table. It is not a conditional probability of being wrong given acceptance. Opposite changes can cancel. To limit individual errors after corrections see [inspection](inspection.md). If you must produce an estimate even after a discrepancy, see [recheck](recheck.md).
 * The hard budget counts checks. The expectation is for a perfectly matching table. Neither includes the cost of resolving an abstention. Use Python integer counts and an integer or Fraction risk in [0, 1). Exact binomial coefficients can be expensive for large gaps.
+
+Why fix the free information? Suppose two historical labels are zero, the first unacceptable change is one and the risk limit is 1/10. Both rows must be checked in the worst case. Now suppose a free random signal points to the changed row with probability 9/10 when exactly one changes, and is uniform otherwise. Every table remains possible for either signal value. Checking just the indicated row works if risk is averaged over that signal, but can fail with certainty for a particular signal and table. That is a different guarantee.
 
 ## Why the budget is sharp
 
