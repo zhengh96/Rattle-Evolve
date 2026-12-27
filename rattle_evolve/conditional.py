@@ -3,14 +3,18 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import ceil, comb, lcm, prod
 
+from ._exact import _fraction
+
 Number = int | Fraction
 Interval = tuple[Fraction, Fraction]
 
 
 def _positive(x):
-    if type(x) not in (int, Fraction) or x <= 0:
-        raise ValueError("expected a positive integer or Fraction")
-    return Fraction(x)
+    if type(x) in (int, Fraction):
+        value = _fraction(x)
+        if value > 0:
+            return value
+    raise ValueError("expected a positive integer or Fraction")
 
 
 @dataclass(frozen=True)

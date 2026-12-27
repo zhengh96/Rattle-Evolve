@@ -7,6 +7,8 @@ from itertools import pairwise
 from math import isqrt, lcm
 from random import Random
 
+from ._exact import _fraction
+
 _SCALE = 1 << 72
 
 
@@ -53,15 +55,21 @@ class Plan:
     def _check(self, observed):
         if not isinstance(observed, Mapping) or len(observed) != len(self.ends):
             raise ValueError("A mapping with one index per block is required")
-        if any(type(i) is not int or type(y) not in (int, Q) or not 0 <= y <= 1
-               for i, y in observed.items()):
-            raise ValueError("Use integer indices and exact labels in [0,1]")
-        if any(not lo <= i < hi for i, (lo, hi) in zip(sorted(observed), self._blocks())):
+        labels = {}
+        message = "Use integer indices and exact labels in [0,1]"
+        for i, y in observed.items():
+            if type(i) is not int or type(y) not in (int, Q):
+                raise ValueError(message)
+            labels[i] = _fraction(y)
+            if not 0 <= labels[i] <= 1:
+                raise ValueError(message)
+        if any(not lo <= i < hi for i, (lo, hi) in zip(sorted(labels), self._blocks())):
             raise ValueError("Expected one zero-based index per block")
+        return labels
 
     def estimate(self, observed: Mapping[int, int | Q]) -> tuple[Q, ...]:
         """Midpoint estimator. The labels must be independent of the draw."""
-        self._check(observed)
+        observed = self._check(observed)
         result = [Q(sum(col), 2) for col in zip(*self.rows)]
         for i, y in observed.items():
             delta = (y - Q(1, 2)) / self.probabilities[i]
@@ -71,7 +79,7 @@ class Plan:
 
     def bounds(self, observed: Mapping[int, int | Q]) -> tuple[tuple[Q, Q], ...]:
         """Sharp separate ranges, including for labels chosen after seeing the draw."""
-        self._check(observed)
+        observed = self._check(observed)
         answer = []
         for col in zip(*self.rows):
             low = high = Q(0)

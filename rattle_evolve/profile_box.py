@@ -4,6 +4,8 @@ from fractions import Fraction
 from itertools import product
 from collections.abc import Sequence
 
+from ._exact import _fraction
+
 Number = int | Fraction
 
 
@@ -18,7 +20,7 @@ class Bounds:
 def _rational(x):
     if type(x) not in (int, Fraction):
         raise ValueError("use int or Fraction for exact inputs")
-    return Fraction(x)
+    return _fraction(x)
 
 
 def _probabilities(costs, k, unit):

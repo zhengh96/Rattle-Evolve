@@ -5,11 +5,16 @@ justified separately. A fitted lag correlation is not a spectral upper bound.
 """
 from fractions import Fraction as Q
 
+from ._exact import _fraction
+
 
 def _validate(duration, horizon, cap):
-    if not (type(duration) is type(horizon) is int and 1 <= duration <= horizon
-            and type(cap) is Q and 0 < cap < 1):
-        raise ValueError("expected integer durations 1 <= duration <= horizon and fractional 0 < cap < 1")
+    if (type(duration) is type(horizon) is int and 1 <= duration <= horizon
+            and type(cap) is Q):
+        cap = _fraction(cap)
+        if 0 < cap < 1:
+            return cap
+    raise ValueError("expected integer durations 1 <= duration <= horizon and fractional 0 < cap < 1")
 
 
 def _below_root(below, steps):
@@ -29,10 +34,12 @@ def from_interval(duration: int, horizon: int, cap: Q,
     The two limits are sharp over all compatible chains. Each is rounded
     outward by at most 2**-32. Use the same event and stationary law throughout.
     """
-    _validate(duration,horizon,cap)
-    if not (type(lower) in (Q,int) and type(upper) in (Q,int) and 0 <= lower <= upper <= 1):
+    cap = _validate(duration, horizon, cap)
+    if type(lower) not in (Q, int) or type(upper) not in (Q, int):
         raise ValueError("use ordered rational endpoints in [0,1]")
-    lower, upper = Q(lower), Q(upper)
+    lower, upper = _fraction(lower), _fraction(upper)
+    if not 0 <= lower <= upper <= 1:
+        raise ValueError("use ordered rational endpoints in [0,1]")
     if duration == horizon:
         return lower, upper
     if duration == 1:
@@ -92,10 +99,14 @@ def from_independent_runs(duration: int, horizon: int, cap: Q, *, starts: int,
     The limits include at most 2**-32 outward numerical slack relative to
     the propagated equal-tail Clopper-Pearson limits.
     """
-    _validate(duration,horizon,cap)
+    cap = _validate(duration, horizon, cap)
+    message = "expected 0 <= misses <= starts, positive starts and fractional 0 < alpha < 1"
     if not (type(starts) is type(misses) is int and starts > 0 and 0 <= misses <= starts
-            and type(alpha) is Q and 0 < alpha < 1):
-        raise ValueError("expected 0 <= misses <= starts, positive starts and fractional 0 < alpha < 1")
+            and type(alpha) is Q):
+        raise ValueError(message)
+    alpha = _fraction(alpha)
+    if not 0 < alpha < 1:
+        raise ValueError(message)
     steps = 34+horizon.bit_length()
     lo = _lower_success(starts,misses,alpha/2,steps)
     hi = 1-_lower_success(starts,starts-misses,alpha/2,steps)

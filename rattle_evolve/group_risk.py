@@ -2,13 +2,15 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ._exact import _fraction
+
 Scalar = int | Fraction
 
 
 def _rational(x: Scalar) -> Fraction:
     if type(x) not in (int, Fraction):
         raise TypeError("supply an int or Fraction")
-    return Fraction(x)
+    return _fraction(x)
 
 
 def _unit(x: Scalar) -> Fraction:
@@ -47,9 +49,10 @@ class Risk:
 
     def bounds(self, low: Scalar, high: Scalar) -> tuple[Fraction, Fraction]:
         """Range of normalized MSE across a closed interval of shares."""
-        first, last = self.loss(low), self.loss(high)
+        low, high = _unit(low), _unit(high)
         if low > high:
             raise ValueError("reversed interval")
+        first, last = self.loss(low), self.loss(high)
         return min(first, last), max(first, last)
 
 

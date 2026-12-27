@@ -1,0 +1,78 @@
+"""Rational inputs must use Python integers before arithmetic or comparison."""
+from fractions import Fraction as F
+import unittest
+
+from rattle_evolve import (
+    avoidance, budget, conditional, distance, group_risk, growth, inspection,
+    judge, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
+)
+
+
+class Component(int):
+    """Trap multiplication, including the cross-products in Fraction comparisons."""
+
+    def __mul__(self, other):
+        raise OverflowError("arithmetic on a caller's integer component")
+
+    __rmul__ = __mul__
+
+
+class Source(int):
+    # Fraction reduces both integers with // after combining their ratios.
+    @property
+    def numerator(self):
+        return self
+
+    def __mul__(self, other):
+        return Source(int(self) * other)
+
+    def __floordiv__(self, other):
+        return Component(int(self) // other)
+
+
+def supplied(n, d=1):
+    return F(Source(n), Source(d))
+
+
+class ExactInputs(unittest.TestCase):
+    def test_large_square_and_power(self):
+        self.assertEqual(distance.enclose([[supplied(2**32)]]), (2**32, 2**32))
+        half = supplied(1, 2)
+        self.assertEqual(window.from_interval(1, 64, half, half, 1), (F(1, 2**64), 1))
+
+    def test_order_before_arithmetic(self):
+        a, b = supplied(2**32-1, 2**32), supplied(2**32, 2**32+1)
+        with self.assertRaises(ValueError):
+            window.from_interval(1, 1, F(1, 2), b, a)
+        with self.assertRaises(ValueError):
+            tilt.assess([(b, a)] * 4)
+        risk = group_risk.audit(2, 2, 0, 1, (group_risk.Plan(1, (1,), (1,)),))
+        with self.assertRaises(ValueError):
+            risk.bounds(b, a)
+        self.assertEqual(growth.invariant_rate(2, 1, supplied(1, 2), 1, 1), 1)
+
+    def test_same_answers_as_builtin_integers(self):
+        plan = retention.plan([(2**32,)], 1)
+        cases = {
+            "avoidance": lambda q: avoidance.bounds([q], q, 4),
+            "budget": lambda q: budget.symmetric_floor(q, q),
+            "conditional": lambda q: conditional.moments([[(q, 1), (1, 1)]], degree=4).draws(q),
+            "group_risk": lambda q: group_risk.audit(
+                2, 2, 0, 2, (group_risk.Plan(1, (1, 1), (q, q)),)).loss(q),
+            "inspection": lambda q: inspection.severe_floor(1, 2**64, q),
+            "judge": lambda q: judge.audit(
+                judge.Run(key, {0: q, 1: 1}, {q: 1}, {1: 1}) for key in ("a", "b")),
+            "pairing": lambda q: pairing.capture([[[q, 0], [0, 1]]], [0, 1]),
+            "pooling": lambda q: pooling.excess([q, 1], q, q),
+            "profile_box": lambda q: profile_box.minimize_fractional([(q, 1), (1, 1)], q),
+            "refresh": lambda q: refresh.audit([[q, 0], [0, q]], [[q, 0], [0, q]], q),
+            "repeat": lambda q: repeat.evaluate(
+                [(q, 1, 0)], [(0, q, 1)], 1).expected_cost([(q, 1, 1)]),
+            "estimate": lambda q: plan.estimate({0: q}),
+            "bounds": lambda q: plan.bounds({0: q}),
+            "tilt": lambda q: tilt.verify_square([(1, 1)] * 4, (q, q)),
+            "window": lambda q: window.from_independent_runs(1, 3, q, starts=6, misses=2, alpha=q),
+        }
+        for name, check in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(check(supplied(1, 2)), check(F(1, 2)))

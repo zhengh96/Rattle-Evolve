@@ -5,6 +5,7 @@ from fractions import Fraction
 from itertools import pairwise
 
 from . import tilt
+from ._exact import _fraction
 
 Number = int | Fraction
 type Points = list[Number] | tuple[Number, Number, Number, Number]
@@ -17,9 +18,11 @@ class Assessment:
 
 
 def _positive(x: Number) -> Fraction:
-    if type(x) not in (int, Fraction) or x <= 0:
-        raise ValueError("Use positive integers or Fractions")
-    return Fraction(x)
+    if type(x) in (int, Fraction):
+        value = _fraction(x)
+        if value > 0:
+            return value
+    raise ValueError("Use positive integers or Fractions")
 
 
 def symmetric_floor(b: Number, d: Number) -> Fraction:

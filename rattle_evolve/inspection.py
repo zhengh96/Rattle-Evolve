@@ -3,6 +3,8 @@ from fractions import Fraction
 from math import comb
 from typing import NamedTuple
 
+from ._exact import _fraction
+
 
 class Report(NamedTuple):
     stops: tuple[tuple[int, int], ...]
@@ -94,6 +96,8 @@ def severe_floor(required: int, mutable: int, alpha=Fraction(1, 20)) -> Fraction
     """
     if any(type(x) is not int or x < 0 for x in (required, mutable)):
         raise ValueError("counts must be nonnegative integers")
-    if type(alpha) not in (int, Fraction) or not 0 <= alpha < 1:
-        raise ValueError("use an exact risk in [0, 1)")
-    return required + (1 - Fraction(alpha)) * mutable
+    if type(alpha) in (int, Fraction):
+        alpha = _fraction(alpha)
+        if 0 <= alpha < 1:
+            return required + (1 - alpha) * mutable
+    raise ValueError("use an exact risk in [0, 1)")

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import comb, isfinite
 
+from ._exact import _fraction
+
 Triple = tuple[Fraction, Fraction, Fraction]
 
 
@@ -37,7 +39,9 @@ class Evaluation:
 
 
 def _number(x):
-    if type(x) in (int, Fraction) or (type(x) is float and isfinite(x)):
+    if type(x) in (int, Fraction):
+        return _fraction(x)
+    if type(x) is float and isfinite(x):
         return Fraction(x)
     raise ValueError("expected a finite float, int or Fraction")
 
