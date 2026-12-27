@@ -5,6 +5,8 @@ description: Audit small importance samples, incomplete runs, stationary miss pr
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
 
+For a finite target given by positive pair factors, check a candidate sampler with `python -m rattle_evolve --show proposal`. Record the actual conditional tables in sampling order. Check the whole target after dropping inputs. If the bounds straddle the limit, increase precision or leave the decision unresolved. Record the cost of fitting the tables separately from verification and sampling.
+
 For a scalar prediction with one measurement per row and a uniform error requirement, try `rattle_evolve.recheck.minimum_checks` before allocating a new budget. Justify the allowed changes for every subset in each group first. Compare the exact expected cost lower bound to the budget. Keep looking for a solver if the lower bound alone is inconclusive. Decline this check if a query can reveal other rows or the alternatives change free information.
 
 When selecting what to report before a later funding decision, use rattle_evolve.reporting.audit only for distinct observable signals with known integer relative frequencies. Each signal receives one label. Check that funding costs one unit, randomization is allowed under an expected budget and conditional rewards lie in [0,1]. Return the maximum loss and synthetic witness. Keep the original observations if the bound exceeds the acceptable loss or if the subset limit was reached.
