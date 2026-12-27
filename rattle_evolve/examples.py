@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import count_gap, grouped, mixed, proposal, rare, return_bound
+from . import count_gap, enclosure, grouped, mixed, proposal, rare, return_bound
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -62,6 +62,14 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _enclosure() -> None:
+    bounds = [[0,16,10],[16,0,18],[10,18,0]]
+    weights = enclosure.obstruction(bounds, 5)
+    _expect(weights, (Q(1,4), Q(5,12), Q(1,3)))
+    _expect(enclosure.verify(bounds, 5, weights), True)
+    _expect(enclosure.verify(bounds, 5, [1,1,1]), False)
 
 
 def _rare() -> None:
@@ -278,6 +286,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "budget": _budget,
     "conditional": _conditional,
     "proposal": _proposal,
+    "enclosure": _enclosure,
     "rare": _rare,
     "count_gap": _count_gap,
     "continuation": _continuation,
