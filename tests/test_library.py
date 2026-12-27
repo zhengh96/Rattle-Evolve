@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 23)
+        self.assertEqual(len(entries), 24)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -83,6 +83,7 @@ class Library(unittest.TestCase):
 
     def test_research_guides(self):
         titles = {
+            "recheck": ["How much of a historical prediction must we recheck?"],
             "judge": ["Does a revised distribution predict independent observations better?"],
             "inspection": ["Can we stop verifying predictions early?"],
             "retention": ["What can a fixed-size archive answer later?"],

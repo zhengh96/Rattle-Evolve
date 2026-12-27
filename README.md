@@ -20,6 +20,10 @@ python3.12 -m venv .venv
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
 
+## Can an accurate historical prediction eliminate new measurements?
+
+[Recheck](research/recheck.md) bounds the expected number of rows any adaptive estimator must inspect even when the old table is correct. A synthetic example rules out a budget of 26 checks for 40 records. Try `python -m rattle_evolve --check recheck`.
+
 ## Do new measurements improve a distribution estimate?
 
 [Judge](research/judge.md) compares two forecasts made within each run against the other runs' observations. It also measures how much choosing a random pairing can change the score. Try `python -I -m rattle_evolve --check judge` for a case where judging a revision on its own data reverses the conclusion.
