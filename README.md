@@ -4,6 +4,8 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 ## Try the portable preview
 
+**New in 0.3.0rc16.** [Finishing several runs](research/mixed.md) can require two different kinds of evidence. Check whether separate archives already contain both. The guide includes a pair of populations where observing every pilot and even all complete pairs still gives opposite decisions.
+
 **New in 0.3.0rc15.** [Pilots from one preparation](research/grouped.md) can tell a different story from independent starts. Compute how many records must stay linked to compare a selection rule with uniform choice. Generate two populations with identical shorter records and opposite decisions, then check both directly.
 
 **New in 0.3.0rc14.** [Simultaneous visits](research/visits.md) gives exact count ranges when only the number of visits by each carrier to each window survives. Verify both extremes with integer sums. The guide shows why even all pair counts can lose the evidence for repeated round trips.

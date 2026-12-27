@@ -1,5 +1,7 @@
 # Which pilot records must stay linked?
 
+For two or more completions, see [the separate archive test](mixed.md).
+
 Three runs start from the same random preparation. Each has a short reading X
 and would have a final reading Y if completed. You can finish one run.
 Replace its pilot by its final value and report the mean of the three readings.
