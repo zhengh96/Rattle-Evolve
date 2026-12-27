@@ -11,6 +11,10 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 Both questions remain open. The examples establish what can be checked under stated assumptions. Follow the [comparison and return procedure](research/transfer.md) to test a new use, report a failed transfer or contribute a correction.
 
+## Try the OpenMM example
+
+When several states share a control value, [reuse their energies while keeping the native active force](examples/openmm_panel/README.md). The optional example includes a synthetic check and explains when to fall back to full calls. It runs from a checkout and leaves the portable package dependencies unchanged.
+
 ## Try the portable preview
 
 **New in 0.3.0rc30.** [Can a cheaper label move lose on a combination of states?](research/flow.md) Run `python -m rattle_evolve --check flow`. With exact finite inputs, `rattle_evolve.flow.witness` can identify a slow combination even when every individual state looks efficient.
