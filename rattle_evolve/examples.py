@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import clean, count_gap, enclosure, grouped, mixed, proposal, rare, return_bound
+from . import clean, count_gap, enclosure, grouped, mixed, proposal, rare, return_bound, shared_seeds
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -62,6 +62,13 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _shared_seeds() -> None:
+    args = dict(costs=(4, 4, 5), risk=Q(1, 8))
+    result = shared_seeds.plan(Q(1, 10), Q(2, 5), 2, max_seeds=40, **args)
+    _expect(result, (2, 2, 10, 66, 12, 14))
+    _expect(shared_seeds.plan(Q(1, 10), Q(2, 5), 2, max_seeds=13, **args), None)
 
 
 def _clean() -> None:
@@ -294,6 +301,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "conditional": _conditional,
     "proposal": _proposal,
     "clean": _clean,
+    "shared_seeds": _shared_seeds,
     "enclosure": _enclosure,
     "rare": _rare,
     "count_gap": _count_gap,
