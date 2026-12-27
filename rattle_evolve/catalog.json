@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "flow": {
+    "question": "Can a cheaper label move lose on a combination of states?",
+    "entry": "witness",
+    "requires": "Give positive masses at one configuration, a square row-stochastic proposal and total positive costs for a corrected move and an independent redraw. Use integers or fractions.",
+    "avoid": "None certifies strict Dirichlet improvement per cost for this finite conditional distribution only. Do not infer a speedup for joint dynamics or accuracy on unseen inputs."
+  },
   "common_step": {
     "question": "Can one correction improve predictions on two targets?",
     "entry": "decide",

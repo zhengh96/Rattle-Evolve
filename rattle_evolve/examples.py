@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import clean, common_step, count_gap, discount, enclosure, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
+from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retarget, retention, risk, roster, strata, tilt, visits, window
@@ -62,6 +62,12 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _flow() -> None:
+    flip = [[0, 1], [1, 0]]
+    _expect(flow.witness([1, 1], flip, 2, 1), (Q(1), Q(0)))
+    _expect(flow.witness([1, 1], flip, 1, 1), None)
 
 
 def _common_step() -> None:
@@ -346,6 +352,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "joint": _joint,
     "discount": _discount,
     "retarget": _retarget,
+    "flow": _flow,
     "common_step": _common_step,
     "strata": _strata,
     "enclosure": _enclosure,
