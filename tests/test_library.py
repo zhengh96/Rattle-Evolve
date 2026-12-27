@@ -84,7 +84,7 @@ class Library(unittest.TestCase):
     def test_research_guides(self):
         titles = {
             "return_bound": ["Can a different score extract more from the same binary records?"],
-            "count_gap": ["Can later running means identify a missing count?"]
+            "count_gap": ["Can later running means identify a missing count?"],
             "grouped": ["Which pilot records must stay linked?"],
             "mixed": ["Can separate archives answer a new selection question?"],
             "visits": ["Which simultaneous visits can a table still identify?"],
