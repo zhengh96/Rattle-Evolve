@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, pairing, paths
+from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
@@ -143,6 +143,13 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _judge() -> None:
+    runs = [judge.Run(str(i), {0: 1, 1: 1}, {z: 1}, {z: 1})
+            for i, z in enumerate([0, 0, 1, 1])]
+    out = judge.audit(runs)
+    _expect((out.mean, out.pairing_variance), (Q(-5, 12), Q(2, 9)))
+
+
 def _inspection() -> None:
     first, second, last = (36, 0), (44, 2), (53, 53)
     for early in (first, second):
@@ -187,6 +194,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "group_risk": _group_risk,
     "growth": _growth,
     "inspection": _inspection,
+    "judge": _judge,
     "pairing": _pairing,
     "paths": _paths,
     "pooling": _pooling,

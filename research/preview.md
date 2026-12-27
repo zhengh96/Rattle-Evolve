@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
 | Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
 | Does a length cross a threshold? | [distance](distance.md) | Exact displacement vectors, not rounded norms |
 | Does an interval contain an analytic reference? | [reference](reference.md) | Inner and outer square roots both matter |
