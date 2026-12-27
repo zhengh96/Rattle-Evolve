@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "strata": {
+    "question": "Can old totals rule out a stratified sampling budget?",
+    "entry": "bounds",
+    "requires": "Equal positive population totals at two endpoints, stratum counts and binary event totals. Use independent conditional draws, a signed contrast and continuous allocation.",
+    "avoid": "The upper bound is for the easiest compatible pairing. It cannot confirm the original pairing, a finite-sample error target or the cost of obtaining a draw."
+  },
   "retarget": {
     "question": "Can an old sampler meet a second-moment limit after the target changes?",
     "entry": "guarantees",
