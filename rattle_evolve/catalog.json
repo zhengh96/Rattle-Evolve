@@ -29,6 +29,12 @@
     "requires": "Draw independently from each finite row of (positive rational cost, positive integer weight) pairs. Choose an integer degree of at least two.",
     "avoid": "Do not substitute a root computed from averaged scores for the mean of the refitted log roots."
   },
+  "continuation": {
+    "question": "Does choosing which of three pilots to finish improve prediction of a fresh final reading?",
+    "entry": "compare",
+    "requires": "Four iid origins with exact pilot readings. Finish at least two origins designated before observing any data. Average the chosen final with the two other pilots.",
+    "avoid": "Do not select the audit completions using pilots. A single signed estimate cannot establish a win or physical accuracy."
+  },
   "contrast": {
     "question": "How far can any pairwise difference in my multistate Bennett acceptance ratio (MBAR) fit be from the finite-sample solution?",
     "entry": "bound",

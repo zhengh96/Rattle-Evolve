@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import archive, avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
+from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
@@ -37,6 +37,13 @@ def _conditional() -> None:
     if not result.mean[0] <= 0 <= result.mean[1]:
         raise AssertionError(f"Expected a mean interval containing zero, got {result.mean!r}")
     _expect(result.draws(Q(1, 4)), (2, 2))
+
+
+def _continuation() -> None:
+    run = continuation.Run
+    data = [run("a", 0, 3), run("b", 1), run("c", 2), run("d", 4, 1)]
+    _expect(continuation.compare(data), Q(31, 12))
+    _expect(continuation.compare(data, lambda x: [Q(1, 3)] * 3), Q(0))
 
 
 def _contrast() -> None:
@@ -201,6 +208,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "bar": _bar,
     "budget": _budget,
     "conditional": _conditional,
+    "continuation": _continuation,
     "contrast": _contrast,
     "distance": _distance,
     "group_risk": _group_risk,
