@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |
 | Can we rule out a remeasurement budget before choosing a solver? | [recheck](recheck.md) | Prove that every subset of the specified size can hide a change beyond tolerance. Count unique rows. |
 | Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
 | Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
