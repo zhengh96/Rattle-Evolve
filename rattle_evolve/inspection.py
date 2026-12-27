@@ -13,7 +13,7 @@ class Report(NamedTuple):
 
     @property
     def worst_risk(self) -> Fraction:
-        return max(self.risk)
+        return max(map(_fraction, self.risk))
 
 
 def _fixed(stops, last):

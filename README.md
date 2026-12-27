@@ -4,7 +4,7 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 ## Try the portable preview
 
-**Numerical correction in 0.3.0rc11.** Earlier modules could overflow when a Python `Fraction` retained fixed-width integer components. If you used these inputs, recompute the affected results with this version and check that your source values were intact. For example, a one-dimensional length of 2³² could be reported as zero. Convert both components to Python integers before creating a fraction or performing arithmetic. Install the package with its internal helpers. The package cannot recover values that overflowed before input.
+**Numerical correction in 0.3.0rc11.** Earlier modules could overflow when a Python `Fraction` retained fixed-width integer components. For example, a one-dimensional length of 2³² could be reported as zero. If you used these inputs, regenerate all affected result objects from intact sources, including any saved plans or certificates. Convert both components to Python integers before creating a fraction or performing arithmetic. Install the package with its internal helpers. The package cannot recover values that overflowed before input.
 
 This preview combines the public candidates in [one Python 3.12 distribution](research/preview.md). It uses only the standard library at runtime and requires no particular model, API key or agent host. The scientific functions are available directly in Python. A command-line catalog exposes their assumptions and signatures to other clients.
 

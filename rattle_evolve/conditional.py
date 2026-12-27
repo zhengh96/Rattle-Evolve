@@ -26,7 +26,7 @@ class Moments:
     def draws(self, rms: Number) -> tuple[int, int]:
         """Enclose the minimum positive count for the RMS of an iid average."""
         threshold = _positive(rms)**2
-        a, b = self.variance
+        a, b = map(_fraction, self.variance)
         return max(1, ceil(a/threshold)), max(1, ceil(b/threshold))
 
 

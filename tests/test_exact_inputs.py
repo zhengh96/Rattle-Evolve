@@ -3,7 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
-    avoidance, budget, conditional, distance, group_risk, growth, inspection,
+    avoidance, budget, conditional, contrast, distance, group_risk, growth, inspection,
     judge, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
 )
 
@@ -35,6 +35,29 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_saved_coefficients(self):
+        q = supplied(1, 2**32)
+        exact = F(1, 2**32)
+        risk = group_risk.Risk(q, F(0), 4, F(4))
+        with self.subTest(method="loss"):
+            self.assertEqual(risk.loss(exact), exact**2)
+        with self.subTest(method="worst"):
+            self.assertEqual(risk.worst, exact)
+        with self.subTest(method="restore"):
+            plan = pairing.Plan((0,), (F(0),), ((q,),))
+            self.assertEqual(plan.restore([exact]), (exact**2,))
+        with self.subTest(method="within"):
+            self.assertTrue(contrast.Certificate(q, F(0), ()).within(2 * exact))
+        with self.subTest(method="draws"):
+            m = conditional.Moments((F(0), F(0)), (q, q))
+            self.assertEqual(m.draws(exact), (2**32, 2**32))
+        with self.subTest(method="worst_risk"):
+            report = inspection.Report((), (), (F(0), q))
+            self.assertEqual(report.worst_risk, exact)
+        with self.subTest(method="expected_cost"):
+            e = repeat.Evaluation(F(0), F(0), F(0), F(0), ((q, F(0), F(0)),))
+            self.assertEqual(e.expected_cost([(1, exact, exact)]), exact**2 / 3)
+
     def test_large_square_and_power(self):
         self.assertEqual(distance.enclose([[supplied(2**32)]]), (2**32, 2**32))
         half = supplied(1, 2)

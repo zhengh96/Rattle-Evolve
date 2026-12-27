@@ -41,11 +41,12 @@ class Risk:
     @property
     def worst(self) -> Fraction:
         """Sharp uniform bound for design MSE divided by total variance."""
-        return max(self.between, self.within)
+        return max(_rational(self.between), _rational(self.within))
 
     def loss(self, share: Scalar) -> Fraction:
         """Normalized MSE given the between-group share of nonzero variance."""
-        return self.within + _unit(share) * (self.between - self.within)
+        within = _rational(self.within)
+        return within + _unit(share) * (_rational(self.between) - within)
 
     def bounds(self, low: Scalar, high: Scalar) -> tuple[Fraction, Fraction]:
         """Range of normalized MSE across a closed interval of shares."""

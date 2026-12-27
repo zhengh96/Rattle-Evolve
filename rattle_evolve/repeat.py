@@ -34,7 +34,7 @@ class Evaluation:
             if min(t) <= 0:
                 raise ValueError("trial costs must be positive")
             for j, probability in enumerate(probs):
-                bill += probability * (t[j-1] + t[j-2]) / 6
+                bill += _fraction(probability) * (t[j-1] + t[j-2]) / 6
         return bill
 
 

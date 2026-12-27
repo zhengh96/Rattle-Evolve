@@ -29,7 +29,7 @@ class Plan:
         kept = tuple(map(_exact, values))
         if len(kept) != len(self.keep):
             raise ValueError("expected one mean for every retained score")
-        return tuple(b + sum(c * v for c, v in zip(row, kept, strict=True))
+        return tuple(_exact(b) + sum(_exact(c) * v for c, v in zip(row, kept, strict=True))
                      for b, row in zip(self.offsets, self.weights, strict=True))
 
 
