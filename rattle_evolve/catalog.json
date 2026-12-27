@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "discount": {
+    "question": "Which costs should get the same proportional reduction?",
+    "entry": "select",
+    "requires": "Nonnegative costs, one discount factor in (0,1], an integer budget and freely chosen probability weights with a minimum inverse sum of squares. Use integers or fractions. See the guide for supported fractional thresholds.",
+    "avoid": "Do not use the interval argument for different discounts, additional restrictions on the weights or unsupported count thresholds. An allocation for a relaxed model may be physically impossible."
+  },
   "joint": {
     "question": "Can one linear readout work across all conditions?",
     "entry": "excludes",
