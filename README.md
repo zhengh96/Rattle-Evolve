@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc20.** [Can the audit detect a rare failure?](research/rare.md) If an inherited method can fail at one site and every other observation is silent, find the smallest check budget under explicit detection assumptions. Run `python -m rattle_evolve --check rare` for a two-site example and `--show rare` for the decision rule.
+
 **New in 0.3.0rc19.** [How many conditional inputs can we drop?](research/proposal.md) A sampling shortcut can pass each local check and still fail a joint requirement. Run `python -m rattle_evolve --check proposal` to verify both the failure and a smaller change that works.
 
 **New in 0.3.0rc18.** [Can later running means identify a missing count?](research/count_gap.md) Check the recording convention before filling a gap. In the example, rounding down forces the answer 2 even though rounding to nearest can give the same displays with a missing count of 0. Run `python -m rattle_evolve --check count_gap`.

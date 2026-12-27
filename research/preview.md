@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Can the audit detect a rare failure? | [rare](rare.md) | If the good law is silent, check the required effort at each possible failure site before paying for trials. |
 | Can a stationary return score reach a target on existing binary records? | [return_bound](return_bound.md) | An upper bound can rule out further tuning. Fitting to each record separately can give a spurious gain. |
 | Can separate archives assess a rule that completes several runs? | [mixed](mixed.md) | Check which pilots and final readings must remain linked within each archive. |
 | Which pilot records from a shared preparation must stay linked? | [grouped](grouped.md) | Compile the selection rule and check a pair of opposite decisions. |
