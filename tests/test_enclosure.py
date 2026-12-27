@@ -10,23 +10,6 @@ def regular(n, side2):
 
 
 class EnclosureTest(unittest.TestCase):
-    def test_fraction_components_are_widened_before_use(self):
-        class Narrow(int):
-            @property
-            def numerator(self):
-                return self
-
-            def __mul__(self, other):
-                raise ArithmeticError("fixed-width arithmetic")
-
-            __rmul__ = __mul__
-
-        one = F(Narrow(1))
-        table = regular(2, one)
-        self.assertIsNone(obstruction(table, one))
-        self.assertFalse(verify(table, one, [one, one]))
-        self.assertTrue(verify(table, F(1, 4), [one, one]))
-
     def test_joint_failure(self):
         # Every face fits strictly. All four vertices touch the boundary.
         for n in (1, 2, 3):

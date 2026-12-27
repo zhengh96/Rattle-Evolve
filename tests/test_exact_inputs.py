@@ -3,7 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
-    avoidance, budget, conditional, contrast, distance, group_risk, growth, inspection,
+    avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
     judge, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
 )
 
@@ -35,6 +35,14 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_enclosure_weights_and_bounds(self):
+        one = supplied(1)
+        radius2 = supplied(2**61+1, 2**61+3)
+        table = [[0, one], [one, 0]]
+        self.assertIsNone(enclosure.obstruction(table, radius2))
+        self.assertFalse(enclosure.verify(table, radius2, [one, one]))
+        self.assertTrue(enclosure.verify(table, supplied(1, 4), [one, one]))
+
     def test_saved_coefficients(self):
         q = supplied(1, 2**32)
         exact = F(1, 2**32)
