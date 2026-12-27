@@ -3,13 +3,19 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
+from . import archive, avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
 def _expect(actual: object, expected: object) -> None:
     if actual != expected:
         raise AssertionError(f"Expected {expected!r}, got {actual!r}")
+
+
+def _archive() -> None:
+    rows = [(17, 17, 17), (0, Q(2, 5), Q(11, 20))]
+    codes = [archive.ticks(row, 1) for row in rows]
+    _expect(archive.audit(rows, codes).radius, Q(11, 10))
 
 
 def _avoidance() -> None:
@@ -190,6 +196,7 @@ def _tilt() -> None:
 
 
 EXAMPLES: dict[str, Callable[[], None]] = {
+    "archive": _archive,
     "avoidance": _avoidance,
     "bar": _bar,
     "budget": _budget,

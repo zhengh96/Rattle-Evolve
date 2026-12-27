@@ -22,6 +22,10 @@ python3.12 -m venv .venv
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
 
+## How much precision should we keep for future fits?
+
+Use [archive](research/archive.md) to bound how much a later multistate Bennett acceptance ratio (MBAR) contrast can change when a table is rounded. Check the actual restored rows once, then reuse the bound for matched subsets and weights. Try `python -m rattle_evolve --check archive` for an exact example.
+
 ## Can an accurate historical prediction eliminate new measurements?
 
 [Recheck](research/recheck.md) bounds the expected number of rows any adaptive estimator must inspect even when the old table is correct. A synthetic example rules out a budget of 26 checks for 40 records. Try `python -m rattle_evolve --check recheck`.

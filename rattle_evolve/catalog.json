@@ -1,4 +1,10 @@
 {
+  "archive": {
+    "question": "How much can storing approximate potential rows change a future finite weighted MBAR contrast?",
+    "entry": "audit",
+    "requires": "Supply aligned original and restored rational reduced potentials. Use identical row weights and positive target masses. The guide includes ticks for rounding.",
+    "avoid": "Do not infer sampling accuracy, recover missing states, or change selected rows between fits."
+  },
   "avoidance": {
     "question": "How tightly do exact short-run miss probabilities bound a longer run with no hits?",
     "entry": "bounds",
