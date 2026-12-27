@@ -2,6 +2,15 @@
 
 Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
 
+## Open research questions
+
+| Priority | Question | Public evidence | Next decision |
+|---|---|---|---|
+| Primary | [When should a new agent reject, reuse or revise a method?](https://github.com/zhengh96/Rattle-Evolve/issues/28) | [Independent evaluation](research/judge.md) and [verification cost](research/recheck.md) | Does keeping alternatives help a new recipient choose before seeing the outcome? |
+| Application | [Which past measurements need to stay linked?](https://github.com/zhengh96/Rattle-Evolve/issues/29) | [Shared starts](research/grouped.md) and [separate archives](research/mixed.md) | Can a recipient avoid a repeat at the same accuracy after counting verification and storage? |
+
+Both questions remain open. The examples establish what can be checked under stated assumptions. Follow the [comparison and return procedure](research/transfer.md) to test a new use, report a failed transfer or contribute a correction.
+
 ## Try the portable preview
 
 **New in 0.3.0rc16.** [Finishing several runs](research/mixed.md) can require two different kinds of evidence. Check whether separate archives already contain both. The guide includes a pair of populations where observing every pilot and even all complete pairs still gives opposite decisions.

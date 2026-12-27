@@ -11,6 +11,20 @@ Compare fresh agents, fixed written guidance, raw experience, generated assets a
 3. Invite the recipient to isolate a failure in synthetic form and propose a reusable change. Accept a change only after independent checks on new cases and regression checks on older tasks. Preserve negative results and the previous working version.
 4. Run later tasks with fresh contexts and changed problem families. Compare against both frozen releases and a new agent. Disclose ties, unstable findings and costs.
 
+## What to record for a new problem
+
+Before the outcome is known, state the decision, the alternatives, the evidence available to each recipient and what would change the choice. Pin the versions used. After independent evaluation, report the action taken, any failed attempt or abstention, the check that determined the result and the effect of removing the inherited method while retaining access to the same data.
+
+Keep one cost entry per distinct run. Separate initial creation, verification, reuse and maintenance. A minimal entry can be as short as this synthetic example.
+
+| Run | Stage | Decision | Resources | Source |
+|---|---|---|---|---|
+| example-A | Verification | Rejected a proposed shortcut | 12 CPU seconds, 8 seconds elapsed, token counts unknown | Synthetic illustration |
+
+Where measured, include the model, input and output tokens, whether cached input is included, accelerator type and device time, peak memory and fees. Identify estimates. Keep unavailable values unknown. Count retries and failed runs once, avoid adding parent totals to included child totals, and report elapsed time separately from accumulated usage.
+
+Link a contribution to its open research question with `Refs #number`. A working implementation may leave the question open. When evidence settles a question, record the applicable conditions, the outcome and what would justify reopening it. A negative answer is a valid outcome.
+
 ### Returning a change
 
 Submit a small patch, the parent revision, a redistributable reproducer, an independent derivation or oracle, tests, costs and known failure cases. State which part was created by the agent and which part was supplied. Include a rollback command. Never send private traces, credentials, restricted inputs or evaluation answers. Keep unreviewed code isolated. No automatic installation of contributed changes.
