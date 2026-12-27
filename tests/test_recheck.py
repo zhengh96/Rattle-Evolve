@@ -28,6 +28,32 @@ def reference(up, down, error):
 
 
 class Recheck(unittest.TestCase):
+    def test_fraction_components_use_unbounded_arithmetic(self):
+        class Limited(int):
+            @property
+            def numerator(self):
+                return self
+
+            @property
+            def denominator(self):
+                return Limited(1)
+
+            def __floordiv__(self, other):
+                return Limited(int(self) // int(other))
+
+            def __mul__(self, other):
+                value = int(self) * int(other)
+                if abs(value) >= 2**63:
+                    raise OverflowError("fixed-width multiplication")
+                return Limited(value)
+
+            __rmul__ = __mul__
+
+        prob = F(Limited(1), Limited(20))
+        groups = [(range(114), 14)]
+        self.assertEqual(minimum_checks(groups, groups, error=prob),
+                         F(587769372790607, 36075767736100))
+
     def test_single_record_can_change_the_decision(self):
         groups = [(range(20), 1)]
         self.assertEqual(minimum_checks(groups, groups), 18)
