@@ -77,6 +77,12 @@
     "requires": "Freeze the predictions, binary error criterion and complete schedule before drawing a uniform permutation without replacement. Correct every inspected item. Up to 512 items.",
     "avoid": "Compare worst_risk with your limit even for a supplied plan. The count guarantee does not bound the largest error or risk conditional on early release. See severe_floor for a separate feasibility check."
   },
+  "proposal": {
+    "question": "Can a cheaper sequential sampler keep the weight second moment within budget?",
+    "entry": "moment_bounds",
+    "requires": "Use a positive integer pair-factor target and a fixed sequence of positive integer conditional tables. Provide every site in sampling order. Specify the population limit before checking the proposal.",
+    "avoid": "A bound applies to this particular table law. It cannot certify a fitted model, the random number generator or the error of a particular finite sample."
+  },
   "count_gap": {
     "question": "Can later running means identify a missing count?",
     "entry": "bounds",

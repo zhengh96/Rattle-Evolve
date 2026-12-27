@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import count_gap, grouped, mixed, return_bound
+from . import count_gap, grouped, mixed, proposal, return_bound
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -62,6 +62,16 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _proposal() -> None:
+    u = ([], [1, 1])
+    t = [3, 1, 1, 3]
+    edges = [(0, 1, t), (2, 3, t)]
+    _expect(proposal.moment_bounds(2, edges, [u]*4), (Q(25, 16),)*2)
+    kept = [u, ([0], t), u, u]
+    lo, hi = proposal.moment_bounds(2, edges, kept)
+    _expect(1 <= lo <= Q(5, 4) <= hi < Q(3, 2), True)
 
 
 def _count_gap() -> None:
@@ -261,6 +271,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "bar": _bar,
     "budget": _budget,
     "conditional": _conditional,
+    "proposal": _proposal,
     "count_gap": _count_gap,
     "continuation": _continuation,
     "contrast": _contrast,
