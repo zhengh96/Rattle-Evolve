@@ -29,7 +29,7 @@ The result is in kJ/mol for each row in input order and kJ/mol/nm for the active
 
 ## Decision before using it
 
-Only use disjoint force groups with explicit, complete parameter declarations. The code accepts a small set of standard forces plus CustomBondForce and CustomNonbondedForce. It accounts for a separate reciprocal group. It rejects unknown force classes, overlapping controls, empty tables, negative zero and parameters outside [0,1]. Use only if every evaluated group is well-defined, including when the other parameter is held at its active value. Avoid this optimization when there are few repeated expensive observations.
+Only use disjoint force groups with explicit, complete parameter declarations. The code accepts a small set of standard forces plus CustomBondForce and CustomNonbondedForce. It conservatively counts a declared reciprocal group even for methods that do not use it. It rejects unknown force classes, overlapping controls, empty tables, negative zero and parameters outside [0,1]. Use only if every evaluated group is well-defined, including when the other parameter is held at its active value. Avoid this optimization when there are few repeated expensive observations.
 
 For disjoint groups, write the real energy as A(e) + B(s). Put all groups outside the steric block into A, including any constant groups. Call the native all-group force and energy calculation at the current pair. Evaluate B for each distinct s, then recover the current A by subtraction. Evaluate the other A values directly. The active pair and its duplicates retain the complete native total. With d distinct electrostatic values and h distinct steric values, this takes one full call, d−1 electrostatic-block calls and h steric-block calls.
 

@@ -136,6 +136,7 @@ class PanelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(model, PAIRS)
         model = system()
+        model.getForce(0).setNonbondedMethod(mm.NonbondedForce.PME)
         model.getForce(0).setReciprocalSpaceForceGroup(SG)
         with self.assertRaises(ValueError):
             build(model, PAIRS)
@@ -144,6 +145,25 @@ class PanelTests(unittest.TestCase):
         self.model.addForce(extra)
         with self.assertRaises(ValueError):
             build(self.model, PAIRS)
+
+    def test_cpu_split_pme(self):
+        model = system()
+        charge = model.getForce(0)
+        charge.setNonbondedMethod(mm.NonbondedForce.PME)
+        charge.setCutoffDistance(.8)
+        charge.setReciprocalSpaceForceGroup(31)
+        ctx = mm.Context(model, mm.VerletIntegrator(.001),
+                         mm.Platform.getPlatformByName("CPU"), {"Threads": "1"})
+        ctx.setPositions(XYZ)
+        expected = []
+        for pair in PAIRS:
+            select(ctx, pair)
+            expected.append(ctx.getState(energy=True).getPotentialEnergy().value_in_unit(ENERGY))
+        select(ctx, PAIRS[5])
+        ref = ctx.getState(energy=True, forces=True).getForces(asNumpy=True)
+        energies, force = build(model, PAIRS)(ctx, 5)
+        np.testing.assert_allclose(energies, expected, rtol=0, atol=1e-6)
+        np.testing.assert_allclose(force, ref.value_in_unit(ENERGY/unit.nanometer), rtol=0, atol=1e-6)
 
 
 if __name__ == "__main__":
