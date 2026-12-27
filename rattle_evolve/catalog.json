@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "common_step": {
+    "question": "Can one correction improve predictions on two targets?",
+    "entry": "decide",
+    "requires": "Two known target vectors, one or more base predictions and a shared library of additive directions. Use integers or fractions, common coefficients and unweighted squared error.",
+    "avoid": "The comparison holds the base fixed. It does not choose a policy for unseen targets. Do not mix incompatible directions or allow the coefficients to change across coordinates."
+  },
   "strata": {
     "question": "Can old totals rule out a stratified sampling budget?",
     "entry": "bounds",
