@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import clean, count_gap, enclosure, grouped, headroom, mixed, proposal, rare, return_bound, shared_seeds
+from . import clean, count_gap, enclosure, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -62,6 +62,13 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _joint() -> None:
+    _, cov = joint.moments([(-1, -1), (-1, 1), (1, -1), (1, 1)])
+    terms = [(1, (1, 0), cov), (1, (0, 1), cov)]
+    _expect(joint.excludes(terms, threshold=Q(1, 2)), True)
+    _expect(joint.excludes(terms[:1], threshold=Q(1, 2)), False)
 
 
 def _headroom() -> None:
@@ -311,6 +318,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "clean": _clean,
     "shared_seeds": _shared_seeds,
     "headroom": _headroom,
+    "joint": _joint,
     "enclosure": _enclosure,
     "rare": _rare,
     "count_gap": _count_gap,

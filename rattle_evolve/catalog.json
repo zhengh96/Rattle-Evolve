@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "joint": {
+    "question": "Can one linear readout work across all conditions?",
+    "entry": "excludes",
+    "requires": "For each constraint provide a positive multiplier, a mean difference vector and a population covariance in one common coordinate system. Values must be integers or exact fractions.",
+    "avoid": "False leaves the question open. A certificate for common coefficients allows different coefficients to succeed separately. Empirical covariances only establish statements about the supplied records."
+  },
   "headroom": {
     "question": "Could an earlier decision have saved enough work?",
     "entry": "audit",
