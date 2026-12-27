@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from . import clean, count_gap, discount, enclosure, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
-from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
+from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retarget, retention, risk, roster, tilt, visits, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -62,6 +62,11 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _retarget() -> None:
+    _expect(retarget.guarantees(Q(17,16), 4, limit=Q(425,169)), True)
+    _expect(retarget.guarantees(Q(17,16), 4, limit=Q(5,2)), False)
 
 
 def _discount() -> None:
@@ -326,6 +331,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "headroom": _headroom,
     "joint": _joint,
     "discount": _discount,
+    "retarget": _retarget,
     "enclosure": _enclosure,
     "rare": _rare,
     "count_gap": _count_gap,
