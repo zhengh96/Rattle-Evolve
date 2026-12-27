@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 36)
+        self.assertEqual(len(entries), 37)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -85,6 +85,7 @@ class Library(unittest.TestCase):
         titles = {
             "clean": ["How much must I check before accepting a binary total?"],
             "shared_seeds": ["How many independent seeds do I need before ruling out a two-way signal?"],
+            "headroom": ["Could an earlier decision have saved enough work?"],
             "enclosure": ["Can archived pair distances rule out a common open ball?"],
             "rare": ["Can the audit detect a rare failure?"],
             "return_bound": ["Can a different score extract more from the same binary records?"],
