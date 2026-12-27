@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Which pilot records from a shared preparation must stay linked? | [grouped](grouped.md) | Compile the selection rule and check a pair of opposite decisions. |
 | Can cumulative visits recover simultaneous group counts? | [visits](visits.md) | Check both extreme pairings. Save the ordered assignments for round trips. |
 | Can three completed runs validate an adaptive extension? | [continuation](continuation.md) | A fourth independent pilot can supply missing information. Two of the four runs need final readings. |
 | How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |

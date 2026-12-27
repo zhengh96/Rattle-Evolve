@@ -3,6 +3,8 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
+from . import grouped
+
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
 
@@ -37,6 +39,17 @@ def _conditional() -> None:
     if not result.mean[0] <= 0 <= result.mean[1]:
         raise AssertionError(f"Expected a mean interval containing zero, got {result.mean!r}")
     _expect(result.draws(Q(1, 4)), (2, 2))
+
+
+def _grouped() -> None:
+    def largest(xs):
+        high = max(xs)
+        return tuple(Q(int(x == high), xs.count(high)) for x in xs)
+
+    plan = grouped.Policy([0, 1], 3, largest)
+    _expect(plan.width, 3)
+    a, b = grouped.verify(3, largest, *plan.witness(), plan.width)
+    _expect(a * b < 0, True)
 
 
 def _continuation() -> None:
@@ -220,6 +233,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "contrast": _contrast,
     "distance": _distance,
     "group_risk": _group_risk,
+    "grouped": _grouped,
     "growth": _growth,
     "inspection": _inspection,
     "recheck": _recheck,

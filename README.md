@@ -4,6 +4,8 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 ## Try the portable preview
 
+**New in 0.3.0rc15.** [Pilots from one preparation](research/grouped.md) can tell a different story from independent starts. Compute how many records must stay linked to compare a selection rule with uniform choice. Generate two populations with identical shorter records and opposite decisions, then check both directly.
+
 **New in 0.3.0rc14.** [Simultaneous visits](research/visits.md) gives exact count ranges when only the number of visits by each carrier to each window survives. Verify both extremes with integer sums. The guide shows why even all pair counts can lose the evidence for repeated round trips.
 
 **New in 0.3.0rc13.** [Choosing which pilot to finish](research/continuation.md) can look helpful or harmful depending on which runs serve as the reference. Compare a frozen policy with uniform choice using four independent starts. Only two need final readings. The guide shows when three complete records alone are insufficient.
