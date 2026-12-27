@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "shared_seeds": {
+    "question": "How many independent seeds do I need before ruling out a two-way signal?",
+    "entry": "plan",
+    "requires": "Fix an exception limit and common weight ceiling before sampling. Draw independent identically distributed pairs of finite nonnegative weights. The two weights within a pair may depend on each other.",
+    "avoid": "Count each shared seed once. The guarantee controls false vetoes under the stated scaling model. It does not certify that a veto is likely or that a physical model is valid."
+  },
   "pairing": {
     "question": "Which paired means must I save to recover all planned score means?",
     "entry": "capture",

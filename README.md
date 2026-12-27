@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc23.** [How many independent seeds do I need before ruling out a two-way signal?](research/shared_seeds.md) Compare separate and shared measurements under a fixed cap on fresh seeds. Run `python -m rattle_evolve --check shared_seeds` and `--show shared_seeds` for the decision rule, proof and limits.
+
 **New in 0.3.0rc22.** [How much must I check before accepting a binary total?](research/clean.md) Find the minimum budget for an audit that accepts a matching table and can abstain after a discrepancy. Run `python -m rattle_evolve --check clean` for a synthetic example and `--show clean` for the proof and limits.
 
 [Can archived pair distances rule out a common open ball?](research/enclosure.md) Check up to six squared distance bounds without retrieving the original coordinates. Run `python -m rattle_evolve --check enclosure` for a synthetic example and `--show enclosure` for the proof and limits.
