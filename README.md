@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc17.** [When can we stop tuning a score?](research/return_bound.md) For a sequence of binary observations after a zero, certify the best total any one eligible rule could achieve on the archive. Run `python -m rattle_evolve --check return_bound` to see why choosing a separate rule after each observation can inflate the result even for fair independent bits.
+
 **New in 0.3.0rc16.** [Finishing several runs](research/mixed.md) can require two different kinds of evidence. Check whether separate archives already contain both. The guide includes a pair of populations where observing every pilot and even all complete pairs still gives opposite decisions.
 
 **New in 0.3.0rc15.** [Pilots from one preparation](research/grouped.md) can tell a different story from independent starts. Compute how many records must stay linked to compare a selection rule with uniform choice. Generate two populations with identical shorter records and opposite decisions, then check both directly.

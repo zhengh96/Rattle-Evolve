@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import grouped, mixed
+from . import grouped, mixed, return_bound
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -62,6 +62,19 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _return_bound() -> None:
+    counts = {"001": 1, "011": 1}
+    witness = return_bound.solve(counts)
+    return_bound.verify(counts, witness)
+    _expect(witness.total, 2)
+    words = [format(i, "03b") for i in range(8)]
+    _expect(return_bound.solve(dict.fromkeys(words, 1)).total, 7)
+    _expect(sum(return_bound.solve({w: 1}).total for w in words), 11)
+    sparse = return_bound.solve({"111": 1})
+    _expect(sparse.total, 3)
+    _expect(sparse.scores.get("100", 0), 0)
 
 
 def _continuation() -> None:
@@ -248,6 +261,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "grouped": _grouped,
     "growth": _growth,
     "mixed": _mixed,
+    "return_bound": _return_bound,
     "inspection": _inspection,
     "recheck": _recheck,
     "judge": _judge,
