@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as F
-from itertools import product
+from itertools import islice, product
 from math import factorial, prod
 from operator import index
 
@@ -26,16 +26,20 @@ def _world(world):
     for weight, law in world:
         weight = _prob(weight)
         total += weight
-        joint, marginal = {}, Counter()
+        atoms = {}
         for (x, y), p in law.items():
-            x, y, p = _exact(x), _exact(y), _prob(p)
-            if p:
-                joint[x, y] = p
-                marginal[x] += p
-                target[y] += weight * p
-        if sum(joint.values()) != 1:
+            atom = _exact(x), _exact(y)
+            if atom in atoms:
+                raise ValueError("duplicate normalized observation")
+            atoms[atom] = _prob(p)
+        if sum(atoms.values()) != 1:
             raise ValueError("unnormalized component law")
         if weight:
+            joint = {atom: p for atom, p in atoms.items() if p}
+            marginal = Counter()
+            for (x, y), p in joint.items():
+                marginal[x] += p
+                target[y] += weight * p
             x_mixture[frozenset(marginal.items())] += weight
             components.append((weight, joint, marginal))
     if total != 1:
@@ -66,7 +70,7 @@ def _strategies(k, policy, components):
             if xs in seen:
                 continue
             seen.add(xs)
-            ps = tuple(map(_prob, policy(xs)))
+            ps = tuple(map(_prob, islice(policy(xs), k + 1)))
             if len(ps) != k or sum(ps) != 1:
                 raise ValueError("invalid policy vector")
             bag = tuple(sorted(xs))

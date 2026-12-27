@@ -138,7 +138,8 @@ The remaining differences are opposites and nonzero by the t-th difference
 of F. This constructs the two populations returned by `witness`.
 
 Each population is a sequence of (mixture weight, joint law) pairs. The
-joint law maps (pilot, final) to probability. `verify` compares pilot mixtures,
+joint law maps (pilot, final) to probability. Each coordinate pair must be
+unique after exact conversion. `verify` compares pilot mixtures,
 checks the squared Euclidean distance between the two complete tuple laws
 at width minus one by products of inner products, and computes both expected
 losses directly. It verifies a lower-bound witness. The upper bound uses

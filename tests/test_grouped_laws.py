@@ -35,6 +35,14 @@ def predict(rule, world):
 
 
 class TestLaws(unittest.TestCase):
+    def test_coordinate_aliases(self):
+        law = {(0, -1): F(1, 4), (0, 1): F(1, 4), (1, 0): F(1, 2)}
+        a = ((1, {range(0, -2, -1): F(1, 2), **law}),)
+        b = ((1, {range(2): F(1, 2), **law}),)
+        for first, second in [(a, b), (b, a)]:
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                verify(2, contest(2), first, second, 2)
+
     def test_changing_arity(self):
         for k in range(2, 7):
             for m in range(2, k + 1):
