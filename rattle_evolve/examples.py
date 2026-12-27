@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
-from . import grouped
+from . import grouped, mixed
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
 from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
@@ -50,6 +50,18 @@ def _grouped() -> None:
     _expect(plan.width, 3)
     a, b = grouped.verify(3, largest, *plan.witness(), plan.width)
     _expect(a * b < 0, True)
+
+
+def _mixed() -> None:
+    def drop_lowest(xs):
+        return {tuple(j for j in range(3) if i != j): Q(1, xs.count(x))
+                for i, x in enumerate(xs) if x == min(xs)}
+
+    plan = mixed.Plan([0, 1], 3, 2, drop_lowest)
+    _expect(plan.widths, (3, 3))
+    _expect(plan.covers([(3, 1), (2, 2)]), False)
+    _expect(plan.covers([(3, 2)]), True)
+    _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
 
 
 def _continuation() -> None:
@@ -235,6 +247,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "group_risk": _group_risk,
     "grouped": _grouped,
     "growth": _growth,
+    "mixed": _mixed,
     "inspection": _inspection,
     "recheck": _recheck,
     "judge": _judge,
