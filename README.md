@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc26.** [Which costs should get the same proportional reduction?](research/discount.md) Return a feasible subset and exact weights, or exclude every subset by scanning consecutive ranks under a concentration constraint. Run `python -m rattle_evolve --check discount` or `--show discount`.
+
 **New in 0.3.0rc25.** [Can one linear readout work across all conditions?](research/joint.md) Keep the cross products of paired measurements and check whether a proposed certificate rules out every shared set of coefficients. Run `python -m rattle_evolve --check joint` or `--show joint`.
 
 **New in 0.3.0rc24.** [Could an earlier decision have saved enough work?](research/headroom.md) Replay an experiment with out-of-order results. Compare a fixed rule with the earliest decision any allowed rule could have made on the same log. Use this limit to decide whether another round of optimization is worth its cost. Run `python -m rattle_evolve --check headroom` or `--show headroom`.
