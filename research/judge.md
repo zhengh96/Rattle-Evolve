@@ -45,8 +45,11 @@ This follows by subtracting the two squared deviations from a common observed
 step function, then averaging. The implementation sums over the intervals
 between distinct support points using rational arithmetic. If an independent
 pilot's expected CDF equals the target CDF, the expected reduction conditional
-on the two forecasts equals the decrease in integrated squared CDF error to the
-target. See [Gneiting and Raftery, §4.2](https://doi.org/10.1198/016214506000001437).
+on the two forecasts equals the integral of the difference of their squared CDF
+errors to the target. This difference vanishes outside the combined forecast
+range. To interpret the result as a difference of two separately integrated
+errors, both must be finite, as they are for a target with finite first moment.
+See [Gneiting and Raftery, §4.2](https://doi.org/10.1198/016214506000001437).
 This objective differs from reconstructing a specific future record or minimizing
 absolute CDF distance. See [Thorarinsdottir et al., §3.4](https://arxiv.org/abs/1301.5927).
 
