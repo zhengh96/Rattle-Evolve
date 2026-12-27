@@ -3,6 +3,8 @@ from fractions import Fraction as Q
 from math import comb
 from typing import Sequence
 
+from ._exact import _fraction
+
 
 def _lift(prefix, cap):
     # Invert the refresh decomposition, then map x to cos(theta)=2x-1.
@@ -57,10 +59,14 @@ def bounds(prefix: Sequence[int | Q], cap: Q, horizon: int) -> tuple[Q, Q]:
     cost in horizon, with additional cost for large integer numerators.
     """
     prefix = tuple(prefix)
+    message = "use nonempty exact probabilities, fractional cap and valid horizon"
     if (type(horizon) is not int or not 1 <= len(prefix) <= horizon
-            or type(cap) is not Q or not 0 < cap < 1
-            or any(type(v) not in (int, Q) or not 0 <= v <= 1 for v in prefix)):
-        raise ValueError("use nonempty exact probabilities, fractional cap and valid horizon")
+            or type(cap) is not Q or any(type(v) not in (int, Q) for v in prefix)):
+        raise ValueError(message)
+    cap = _fraction(cap)
+    prefix = tuple(map(_fraction, prefix))
+    if not 0 < cap < 1 or any(not 0 <= v <= 1 for v in prefix):
+        raise ValueError(message)
     cos = _lift(prefix, cap)
     lower = _evaluate(_extend(cos, horizon, -1), cap)
     upper = _evaluate(_extend(cos, horizon, 1), cap)

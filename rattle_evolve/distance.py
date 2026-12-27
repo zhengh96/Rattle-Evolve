@@ -3,6 +3,8 @@ from fractions import Fraction
 from math import isqrt
 from typing import NamedTuple
 
+from ._exact import _fraction
+
 
 class Report(NamedTuple):
     lower: Fraction
@@ -14,7 +16,7 @@ class Report(NamedTuple):
 def _rational(value):
     if type(value) not in (int, Fraction):
         raise TypeError("supply integers or fractions.Fraction values")
-    return Fraction(value)
+    return _fraction(value)
 
 
 def _precision(bits):

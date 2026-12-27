@@ -3,6 +3,8 @@
 from collections.abc import Iterable
 from fractions import Fraction
 
+from ._exact import _fraction
+
 Scalar = int | Fraction
 Pair = tuple[Scalar, Scalar] | list[Scalar]
 
@@ -10,7 +12,7 @@ Pair = tuple[Scalar, Scalar] | list[Scalar]
 def _value(x: Scalar) -> Fraction:
     if type(x) not in (int, Fraction):
         raise TypeError("expected an int or fractions.Fraction")
-    return Fraction(x)
+    return _fraction(x)
 
 
 def _weight(x: Scalar) -> Fraction:

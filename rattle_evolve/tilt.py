@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import product
 
+from ._exact import _fraction
+
 Number = int | Fraction
 type Pair = list[Number] | tuple[Number, Number]
 type Reports = list[Pair] | tuple[Pair, Pair, Pair, Pair]
@@ -19,11 +21,12 @@ class Assessment:
 
 
 def _read(bounds: Pair) -> tuple[Fraction, Fraction]:
-    if (not isinstance(bounds, (tuple, list)) or len(bounds) != 2
-            or any(type(v) not in (int, Fraction) for v in bounds)
-            or not 0 < bounds[0] <= bounds[1]):
-        raise ValueError("Each interval must be a list or tuple of two ordered positive ints or Fractions")
-    return Fraction(bounds[0]), Fraction(bounds[1])
+    if (isinstance(bounds, (tuple, list)) and len(bounds) == 2
+            and all(type(v) in (int, Fraction) for v in bounds)):
+        lo, hi = map(_fraction, bounds)
+        if 0 < lo <= hi:
+            return lo, hi
+    raise ValueError("Each interval must be a list or tuple of two ordered positive ints or Fractions")
 
 
 def assess(reports: Reports, *, ratio: Pair | None = None) -> Assessment:
@@ -85,7 +88,7 @@ def verify_square(reports: Reports, square: Pair, *, ratio: Pair | None = None) 
     if (not isinstance(square, (tuple, list)) or len(square) != 2
             or any(type(x) not in (int, Fraction) for x in square)):
         raise ValueError("Supply two integer or Fraction coefficients")
-    u, v = map(Fraction, square)
+    u, v = map(_fraction, square)
     first, (b, B), third, (d, D) = map(_read, reports)
     if ratio is not None:
         low, high = _read(ratio)

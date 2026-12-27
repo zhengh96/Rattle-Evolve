@@ -2,11 +2,13 @@
 
 from fractions import Fraction
 
+from ._exact import _fraction
+
 
 def _rational(x):
     if type(x) not in (int, Fraction):
         raise ValueError("use exact integers or fractions.Fraction")
-    return Fraction(x)
+    return _fraction(x)
 
 
 def _parameters(base, gain):
@@ -65,7 +67,8 @@ def invariant_rate(base, gain, lower, upper, steps):
     The normalized state need never repeat. None leaves the rate unresolved.
     """
     b, g = _parameters(base, gain)
-    lo, hi = _rational(lower), _rational(upper)
+    lower, upper = _rational(lower), _rational(upper)
+    lo, hi = lower, upper
     if not 1/b <= lo < hi <= 1:
         raise ValueError("expected 1/base <= lower < upper <= 1")
     if type(steps) is not int or steps <= 0:

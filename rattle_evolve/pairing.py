@@ -7,11 +7,13 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ._exact import _fraction
+
 
 def _exact(x):
     if type(x) not in (int, Fraction):
         raise TypeError("expected int or Fraction")
-    return Fraction(x)
+    return _fraction(x)
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +29,7 @@ class Plan:
         kept = tuple(map(_exact, values))
         if len(kept) != len(self.keep):
             raise ValueError("expected one mean for every retained score")
-        return tuple(b + sum(c * v for c, v in zip(row, kept, strict=True))
+        return tuple(_exact(b) + sum(_exact(c) * v for c, v in zip(row, kept, strict=True))
                      for b, row in zip(self.offsets, self.weights, strict=True))
 
 
@@ -94,7 +96,7 @@ def capture(matrices: Iterable[Iterable[Iterable[int | Fraction]]],
             if len(a) != n:
                 raise ValueError("matrix and link counts disagree")
             yield a  # plan validates the shape and elements before advancing
-            readings.append(sum(Fraction(a[i][j]) for i, j in enumerate(order)) / n)
+            readings.append(sum(_fraction(a[i][j]) for i, j in enumerate(order)) / n)
 
     decoder = plan(collect())
     return decoder, tuple(readings[k] for k in decoder.keep)

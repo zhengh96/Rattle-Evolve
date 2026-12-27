@@ -4,6 +4,8 @@ from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction as Q
 
+from ._exact import _fraction
+
 Scalar = int | Q
 
 
@@ -19,7 +21,7 @@ class Report:
 def _exact(x):
     if type(x) not in (int, Q):
         raise TypeError("expected int or Fraction")
-    return Q(x)
+    return _fraction(x)
 
 
 def _flow(values):

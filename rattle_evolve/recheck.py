@@ -1,7 +1,8 @@
 """Necessary expected row checks for a uniformly accurate scalar estimate."""
 from collections.abc import Sequence
 from fractions import Fraction
-from operator import index
+
+from ._exact import _fraction
 
 Group = tuple[Sequence[int], int]
 
@@ -60,8 +61,7 @@ def minimum_checks(up: Sequence[Group], down: Sequence[Group], *,
     """
     if type(error) not in (int, Fraction):
         raise TypeError("use an exact rational error probability")
-    # A Fraction can retain fixed-width integer components from its caller.
-    error = Fraction(index(error.numerator), index(error.denominator))
+    error = _fraction(error)
     if not 0 <= error <= 1:
         raise ValueError("error probability must be in [0, 1]")
     rising = [term for n, k in _sizes(up) for term in _hinges(n, k, error)]

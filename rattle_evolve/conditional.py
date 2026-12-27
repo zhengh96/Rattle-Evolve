@@ -3,14 +3,18 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import ceil, comb, lcm, prod
 
+from ._exact import _fraction
+
 Number = int | Fraction
 Interval = tuple[Fraction, Fraction]
 
 
 def _positive(x):
-    if type(x) not in (int, Fraction) or x <= 0:
-        raise ValueError("expected a positive integer or Fraction")
-    return Fraction(x)
+    if type(x) in (int, Fraction):
+        value = _fraction(x)
+        if value > 0:
+            return value
+    raise ValueError("expected a positive integer or Fraction")
 
 
 @dataclass(frozen=True)
@@ -22,7 +26,7 @@ class Moments:
     def draws(self, rms: Number) -> tuple[int, int]:
         """Enclose the minimum positive count for the RMS of an iid average."""
         threshold = _positive(rms)**2
-        a, b = self.variance
+        a, b = map(_fraction, self.variance)
         return max(1, ceil(a/threshold)), max(1, ceil(b/threshold))
 
 

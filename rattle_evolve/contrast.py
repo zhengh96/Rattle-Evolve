@@ -20,7 +20,7 @@ class Certificate(NamedTuple):
     def within(self, tolerance):
         """True only for a strict guarantee. False may be inconclusive."""
         limit = _rational(tolerance)
-        return self.radius is not None and self.radius < limit
+        return self.radius is not None and _rational(self.radius) < limit
 
 
 def _exp_lower(gap):

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import comb, isfinite
 
+from ._exact import _fraction
+
 Triple = tuple[Fraction, Fraction, Fraction]
 
 
@@ -32,12 +34,14 @@ class Evaluation:
             if min(t) <= 0:
                 raise ValueError("trial costs must be positive")
             for j, probability in enumerate(probs):
-                bill += probability * (t[j-1] + t[j-2]) / 6
+                bill += _fraction(probability) * (t[j-1] + t[j-2]) / 6
         return bill
 
 
 def _number(x):
-    if type(x) in (int, Fraction) or (type(x) is float and isfinite(x)):
+    if type(x) in (int, Fraction):
+        return _fraction(x)
+    if type(x) is float and isfinite(x):
         return Fraction(x)
     raise ValueError("expected a finite float, int or Fraction")
 

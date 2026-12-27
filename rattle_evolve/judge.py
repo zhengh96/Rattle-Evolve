@@ -3,6 +3,8 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ._exact import _fraction
+
 Histogram = Mapping[int | Fraction, int | Fraction]
 
 
@@ -28,15 +30,19 @@ class Audit:
 def _normalize(hist: Histogram) -> dict[Fraction, Fraction]:
     if not isinstance(hist, Mapping):
         raise TypeError("expected location-to-mass mapping")
+    masses = {}
     for x, w in hist.items():
         if type(x) not in (int, Fraction) or type(w) not in (int, Fraction):
             raise TypeError("use integer or Fraction locations and masses")
+        x, w = _fraction(x), _fraction(w)
         if w < 0:
             raise ValueError("negative mass")
-    total = sum(hist.values(), Fraction())
+        if w:
+            masses[x] = w
+    total = sum(masses.values(), Fraction())
     if not total:
         raise ValueError("positive total mass required")
-    return {Fraction(x): w/total for x, w in hist.items() if w}
+    return {x: w/total for x, w in masses.items()}
 
 
 def _gain(a, b, p) -> Fraction:
