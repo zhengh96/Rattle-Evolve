@@ -5,6 +5,8 @@ description: Audit small importance samples, incomplete runs, stationary miss pr
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
 
+If you must accept a perfectly matching binary table and can abstain on a discrepancy, run `python -m rattle_evolve --show clean`. Fix the smallest unacceptable change in the total and the allowed probability of a false acceptance. Use the randomized plan exactly. A check must reveal just one current label. If known constraints rule out some changes, the minimum can fall. For a limit on remaining individual errors after corrections, see `inspection`.
+
 For a finite target given by positive pair factors, check a candidate sampler with `python -m rattle_evolve --show proposal`. Record the actual conditional tables in sampling order. Check the whole target after dropping inputs. If the bounds straddle the limit, increase precision or leave the decision unresolved. Record the cost of fitting the tables separately from verification and sampling.
 
 For a scalar prediction with one measurement per row and a uniform error requirement, try `rattle_evolve.recheck.minimum_checks` before allocating a new budget. Justify the allowed changes for every subset in each group first. Compare the exact expected cost lower bound to the budget. Keep looking for a solver if the lower bound alone is inconclusive. Decline this check if a query can reveal other rows or the alternatives change free information.

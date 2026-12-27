@@ -14,6 +14,7 @@ Start from the question and the type of evidence you already have. Run `python -
 | Can we rule out a remeasurement budget before choosing a solver? | [recheck](recheck.md) | Prove that every subset of the specified size can hide a change beyond tolerance. Count unique rows. |
 | Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
 | Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
+| How many checks must I reserve to retain an unchanged binary total? | [clean](clean.md) | Fix free information. Accept on complete agreement and abstain on any discrepancy. Randomizing the allocation can reduce the required budget. |
 | Does a length cross a threshold? | [distance](distance.md) | Exact displacement vectors, not rounded norms |
 | Does an interval contain an analytic reference? | [reference](reference.md) | Inner and outer square roots both matter |
 | Can two paths be ordered? | [paths](paths.md) | An unresolved comparison is a possible outcome |
