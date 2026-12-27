@@ -149,6 +149,12 @@
     "requires": "Four simultaneous positive rational intervals for population moments at quarter and half work in both directions. Common support and an exact fourth-power density tilt.",
     "avoid": "Empirical averages alone give no coverage guarantee. Do not infer equilibration from a pass or failed sampling from a rejection."
   },
+  "visits": {
+    "question": "How many times could two windows have held different groups simultaneously?",
+    "entry": "bounds",
+    "requires": "Full nonnegative integer table of visits by carrier and window. Each tick is a permutation. One fixed group of carriers. The two endpoints are ordered by increasing joint count and decreasing opposite count.",
+    "avoid": "These are attainable counts without transition constraints. They do not identify the observed order, changing physical labels, equilibrium or independent samples."
+  },
   "window": {
     "question": "What confidence interval for a longer run's miss probability follows from independent runs of one duration?",
     "entry": "from_independent_runs",

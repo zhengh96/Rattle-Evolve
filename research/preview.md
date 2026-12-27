@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Can cumulative visits recover simultaneous group counts? | [visits](visits.md) | Check both extreme pairings. Save the ordered assignments for round trips. |
 | Can three completed runs validate an adaptive extension? | [continuation](continuation.md) | A fourth independent pilot can supply missing information. Two of the four runs need final readings. |
 | How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |
 | Can we rule out a remeasurement budget before choosing a solver? | [recheck](recheck.md) | Prove that every subset of the specified size can hide a change beyond tolerance. Count unique rows. |
