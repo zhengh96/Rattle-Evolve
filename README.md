@@ -20,6 +20,10 @@ python3.12 -m venv .venv
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
 
+## Do new measurements improve a distribution estimate?
+
+[Judge](research/judge.md) compares two forecasts made within each run against the other runs' observations. It also measures how much choosing a random pairing can change the score. Try `python -I -m rattle_evolve --check judge` for a case where judging a revision on its own data reverses the conclusion.
+
 ## Can I stop verifying a batch of predictions early?
 
 [Inspection](research/inspection.md) computes the chance of leaving too many errors after replacing every checked prediction. Two stopping rules can each pass a 5% limit and fail together. Run `python -I -m rattle_evolve --check inspection` after installation to reproduce this example. If a single large error matters, first use `severe_floor` to test whether the proposed budget is even possible.

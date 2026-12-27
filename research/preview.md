@@ -4,6 +4,7 @@ Start from the question and the type of evidence you already have. Run `python -
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
 | Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
 | Does a length cross a threshold? | [distance](distance.md) | Exact displacement vectors, not rounded norms |
 | Does an interval contain an analytic reference? | [reference](reference.md) | Inner and outer square roots both matter |
@@ -41,6 +42,7 @@ The preview combines the public revisions listed below. The installer uses the p
 
 | Source | Content |
 |---|---|
+| [f9ad609](https://github.com/zhengh96/Rattle-Evolve/commit/f9ad609608e46da44d066dbe6a77bf2320b85856) | Disjoint assessment of distribution revisions |
 | [b3388ea](https://github.com/zhengh96/Rattle-Evolve/commit/b3388ea491d81ff59c2344bdfc96afe2e0b914a9) | Geometry, including reference checks from the earlier candidate |
 | [743e749](https://github.com/zhengh96/Rattle-Evolve/commit/743e749d6487d27c630c142a88d57f13c7ca32b3) | Grid growth |
 | [720f7df](https://github.com/zhengh96/Rattle-Evolve/commit/720f7df4fc6a40d90f68bb29320d35a46433c733) | Bennett root |
