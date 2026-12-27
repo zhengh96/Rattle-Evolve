@@ -64,6 +64,14 @@ class Continuation(unittest.TestCase):
         self.assertEqual(mean(frozen), -Q(1, 18))
         self.assertEqual(mean(extra), -Q(5, 54))
 
+    def test_oversized_policy_stops_at_fourth_probability(self):
+        def too_many(_):
+            yield from (1, 0, 0, 0)
+            raise AssertionError("consumed a fifth probability")
+
+        with self.assertRaises(ValueError):
+            compare([Run(str(i), i, i) for i in range(4)], too_many)
+
     def test_malformed_input(self):
         runs = [Run("a", 1, -1), Run("b", 1, 0), Run("c", 3), Run("d", 4)]
         for bad in (runs[:3], runs + [Run("e", 0)], runs[1:] + [Run("e", 4)],

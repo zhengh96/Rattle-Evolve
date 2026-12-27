@@ -2,7 +2,7 @@
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from fractions import Fraction
-from itertools import permutations
+from itertools import islice, permutations
 from statistics import mean
 
 from ._exact import _fraction
@@ -62,8 +62,11 @@ def compare(records: Iterable[Run], policy: Policy | None = None) -> Fraction:
     for ref in complete:
         for triple in permutations(r for r in rows if r is not ref):
             pilots = tuple(r.pilot for r in triple)
-            probabilities = tuple(_number(p) for p in choose(pilots))
-            if len(probabilities) != 3 or min(probabilities) < 0 or sum(probabilities) != 1:
+            weights = tuple(islice(choose(pilots), 4))
+            if len(weights) != 3:
+                raise ValueError("policy must supply exactly three probabilities")
+            probabilities = tuple(map(_number, weights))
+            if min(probabilities) < 0 or sum(probabilities) != 1:
                 raise ValueError("policy must supply three nonnegative probabilities summing to one")
             # Subtract the all-pilot squared loss. Its coefficient sums to zero.
             residual = mean(pilots) - ref.final
