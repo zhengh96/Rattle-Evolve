@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc18.** [Can later running means identify a missing count?](research/count_gap.md) Check the recording convention before filling a gap. In the example, rounding down forces the answer 2 even though rounding to nearest can give the same displays with a missing count of 0. Run `python -m rattle_evolve --check count_gap`.
+
 **New in 0.3.0rc17.** [When can we stop tuning a score?](research/return_bound.md) For a sequence of binary observations after a zero, certify the best total any one eligible rule could achieve on the archive. Run `python -m rattle_evolve --check return_bound` to see why choosing a separate rule after each observation can inflate the result even for fair independent bits.
 
 **New in 0.3.0rc16.** [Finishing several runs](research/mixed.md) can require two different kinds of evidence. Check whether separate archives already contain both. The guide includes a pair of populations where observing every pilot and even all complete pairs still gives opposite decisions.

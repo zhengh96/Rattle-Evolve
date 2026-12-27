@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 30)
+        self.assertEqual(len(entries), 31)
         from rattle_evolve.examples import EXAMPLES
         self.assertEqual(set(entries), set(EXAMPLES))
         for name, item in entries.items():
@@ -84,6 +84,7 @@ class Library(unittest.TestCase):
     def test_research_guides(self):
         titles = {
             "return_bound": ["Can a different score extract more from the same binary records?"],
+            "count_gap": ["Can later running means identify a missing count?"]
             "grouped": ["Which pilot records must stay linked?"],
             "mixed": ["Can separate archives answer a new selection question?"],
             "visits": ["Which simultaneous visits can a table still identify?"],
