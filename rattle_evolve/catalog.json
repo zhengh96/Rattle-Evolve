@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "retarget": {
+    "question": "Can an old sampler meet a second-moment limit after the target changes?",
+    "entry": "guarantees",
+    "requires": "A positive finite target and proposal, an upper bound on the old population second moment and a bound on the ratio of largest to smallest positive target multiplier. Use integers or fractions.",
+    "avoid": "Do not substitute empirical moments or ranges without a coverage argument. False means insufficient evidence from these summaries. It does not condemn a particular sampler."
+  },
   "discount": {
     "question": "Which costs should get the same proportional reduction?",
     "entry": "select",

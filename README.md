@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc27.** [Can an old sampler meet a second-moment limit after the target changes?](research/retarget.md) Check a guarantee using the old population moment and the spread of the target correction. Run `python -m rattle_evolve --check retarget` or `--show retarget`.
+
 **New in 0.3.0rc26.** [Which costs should get the same proportional reduction?](research/discount.md) Return a feasible subset and exact weights, or exclude every subset by scanning consecutive ranks under a concentration constraint. Run `python -m rattle_evolve --check discount` or `--show discount`.
 
 **New in 0.3.0rc25.** [Can one linear readout work across all conditions?](research/joint.md) Keep the cross products of paired measurements and check whether a proposed certificate rules out every shared set of coefficients. Run `python -m rattle_evolve --check joint` or `--show joint`.
