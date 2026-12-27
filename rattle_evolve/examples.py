@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from . import avoidance, bar, budget, conditional, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
-from . import pooling, profile_box, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
+from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -143,6 +143,11 @@ def _refresh() -> None:
     _expect(refresh.stride_two(a, b, Q(1,4)), None)
 
 
+def _recheck() -> None:
+    groups = [(range(20), 2), (range(20, 40), 2)]
+    _expect(recheck.minimum_checks(groups, groups), Q(80, 3))
+
+
 def _judge() -> None:
     runs = [judge.Run(str(i), {0: 1, 1: 1}, {z: 1}, {z: 1})
             for i, z in enumerate([0, 0, 1, 1])]
@@ -194,6 +199,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "group_risk": _group_risk,
     "growth": _growth,
     "inspection": _inspection,
+    "recheck": _recheck,
     "judge": _judge,
     "pairing": _pairing,
     "paths": _paths,
