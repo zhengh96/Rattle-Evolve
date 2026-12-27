@@ -19,7 +19,7 @@ On one history, assignments by carrier are (0,1,2,3) followed by (3,2,1,0). On a
 
 ## Contract
 
-Use a square list or tuple of rows of nonnegative Python integers. All row and column sums must equal the same number of ticks. The indices start at zero. The group lists distinct carriers and stays fixed. Each tick assigns exactly one carrier to each window. Adjacent ticks may use any two permutations. Initial state, allowed swaps, timestamps and continuity constraints can narrow the feasible set. Each pair is considered separately.
+Use a square list or tuple of rows of nonnegative Python integers. All row and column sums must equal the same number of ticks. The indices start at zero. Pass a reusable sequence or set of distinct carriers as the group. Keep it unchanged between solving and checking. Each tick assigns exactly one carrier to each window. Adjacent ticks may use any two permutations. Initial state, allowed swaps, timestamps and continuity constraints can narrow the feasible set. Each pair is considered separately.
 
 Let x and y be the group's counts at windows i and j. Each integer z from `low.joint` through `high.joint` is attainable. Counts for the two ordered disagreements are x−z and y−z. Their sum is x+y−2z, so opposite counts decrease by **two**. A bound on possible histories has no sampling confidence level. An origin label need not agree with a physical conformation.
 

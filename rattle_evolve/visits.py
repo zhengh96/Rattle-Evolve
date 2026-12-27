@@ -1,6 +1,6 @@
 """Certified simultaneous counts from a table of permutation visits."""
 from collections import deque
-from collections.abc import Sequence
+from collections.abc import Sequence, Set
 from dataclasses import dataclass
 
 Matrix = tuple[tuple[int, ...], ...]
@@ -32,6 +32,8 @@ def _matrix(table):
 
 
 def _indices(values, n):
+    if not isinstance(values, (Sequence, Set)):
+        raise ValueError("use a reusable sequence or set of indices")
     values = tuple(values)
     if any(type(v) is not int or not 0 <= v < n for v in values) or len(set(values)) != len(values):
         raise ValueError("expected distinct, zero-based indices")

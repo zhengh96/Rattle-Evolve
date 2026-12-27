@@ -51,6 +51,19 @@ class Visits(unittest.TestCase):
         self.assertFalse(verify(m, h, 3, 2, (object(), hi)))
         self.assertEqual(bounds([[0, 0], [0, 0]], [], 0, 1)[1].joint, 0)
 
+    def test_rechecking_cannot_consume_the_group(self):
+        m = ((1, 0), (0, 1))
+        empty = bounds(m, (), 0, 1)
+        h = iter([0])
+        with self.assertRaises(ValueError):
+            bounds(m, h, 0, 1)
+        with self.assertRaises(ValueError):
+            verify(m, h, 0, 1, empty)
+        self.assertEqual(list(h), [0])
+        self.assertFalse(verify(m, (0,), 0, 1, empty))
+        with self.assertRaises(ValueError):
+            bounds(m, {0: 1}, 0, 1)
+
     def test_bad_inputs(self):
         m = ((1, 0), (0, 1))
         for table in ((), ((1,),), ((0,), (0,)), ((1, 0), (1, 0)),
