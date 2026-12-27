@@ -71,6 +71,12 @@
     "requires": "Preassign complete rows. Use the same mixture of conditionally iid runs in every archive, a fresh independent reference and a fixed symmetric selection rule with nonuniform inclusion probabilities. Small finite rational pilots only.",
     "avoid": "The result concerns expected squared error of the replaced mean. It gives no precision guarantee. Equal marginal inclusion probabilities, informative missingness and changing preparations across sources need separate analysis."
   },
+  "clean": {
+    "question": "How many checks must I reserve to accept a matching binary total?",
+    "entry": "plan",
+    "requires": "A fixed binary reference. Every current labeling is possible. One query reveals one label. Always accept when all checked labels agree. You may abstain on a discrepancy.",
+    "avoid": "Use the whole randomized mixture, then uniform draws within each reference class. The false acceptance limit is unconditional. It does not bound the number of wrong rows."
+  },
   "inspection": {
     "question": "How many predictions need checking to limit the risk of leaving too many errors?",
     "entry": "assess",
