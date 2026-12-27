@@ -13,7 +13,7 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
-**New in 0.3.0rc29.** [Can one correction improve predictions on two targets?](research/common_step.md) Try `python -m rattle_evolve --check common_step` or `--show common_step` to find an improving combination or rule out every allowed step before tuning weights.
+**New in 0.3.0rc29.** [Can one correction improve predictions on two targets?](research/common_step.md) Run `python -m rattle_evolve --check common_step` for synthetic examples. Use `rattle_evolve.common_step.decide` on your own vectors to find an improving combination or rule out every allowed step before tuning weights.
 
 **New in 0.3.0rc28.** [Can old totals rule out a stratified sampling budget?](research/strata.md) Use unlinked counts to check whether even the easiest binary pairing would be too expensive. Run `python -m rattle_evolve --check strata` or `--show strata`.
 

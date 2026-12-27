@@ -12,6 +12,10 @@ class CommonStepTests(unittest.TestCase):
         for v in directions:
             self.assertIsInstance(decide([[0, 0]], [v], y), Exclusion)
         self.assertEqual(decide([[0, 0]], directions, y), Improvement(0, (Q(1, 2), Q(1, 2))))
+        # Both active bounds change before the intersection becomes empty.
+        more = [[-3, 1], [1, -3], [-1, 2], [2, -1]]
+        self.assertEqual(decide([[0, 0]], more, y),
+                         Improvement(0, (0, 0, Q(1, 2), Q(1, 2))))
 
     def test_separate_witnesses_at_different_bases(self):
         result = decide([[-1], [1]], [[1], [-1]], [[-1], [1]])
