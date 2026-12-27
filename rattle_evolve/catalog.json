@@ -125,6 +125,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "headroom": {
+    "question": "Could an earlier decision have saved enough work?",
+    "entry": "audit",
+    "requires": "Supply all binary outcomes in fixed launch order, a permutation giving receipt order and a preselected union of prefix count thresholds. The null assumes independent Bernoulli draws with a common probability at most the stated limit.",
+    "avoid": "The earliest possible receipt can use a different rule on every log. Never deploy this retrospective bound as a test. A different rule may give a different answer."
+  },
   "shared_seeds": {
     "question": "How many independent seeds do I need before ruling out a two-way signal?",
     "entry": "plan",
