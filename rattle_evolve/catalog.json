@@ -77,6 +77,12 @@
     "requires": "Freeze the predictions, binary error criterion and complete schedule before drawing a uniform permutation without replacement. Correct every inspected item. Up to 512 items.",
     "avoid": "Compare worst_risk with your limit even for a supplied plan. The count guarantee does not bound the largest error or risk conditional on early release. See severe_floor for a separate feasibility check."
   },
+  "count_gap": {
+    "question": "Can later running means identify a missing count?",
+    "entry": "bounds",
+    "requires": "One missing interior row, nonnegative integer counts, exact step numbers from the start and a fixed display rule. Supply integer ticks and a scale. Include a known display before and after the gap.",
+    "avoid": "A unique contribution depends on the display rule. A reset, a change of precision or a copied value can invalidate the interpretation. Never infer a physical state from a counter alone."
+  },
   "return_bound": {
     "question": "Could any one stationary return score reach a target on these binary records?",
     "entry": "solve",
