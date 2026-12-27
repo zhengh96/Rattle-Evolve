@@ -4,7 +4,7 @@ Suppose a colleague hands you a cheaper sampler for a finite model. A useful fir
 
 ## A local check can mislead
 
-Take four binary sites. Each of two independent pairs has three times more mass on equal states than on unequal states. A fully independent proposal for either pair gives C = 5/4. Both pass a limit of 3/2 in isolation. Applied together, these shortcuts give C = 25/16, over the same limit. Keeping a single dependency fixes the problem.
+Take four binary sites. Each of two independent pairs has three times more mass on equal states than on unequal states. Independent uniform draws for either pair give C = 5/4. Both pass a limit of 3/2 in isolation. Applied together, these shortcuts give C = 25/16, over the same limit. Keeping a single dependency fixes the problem.
 
 ```python
 from fractions import Fraction
