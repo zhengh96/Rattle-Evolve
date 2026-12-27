@@ -52,8 +52,8 @@ def audit(original, restored) -> Drift:
         raise ValueError("need separate row streams")
     rows = states = 0
     spread = Fraction()
-    for x,y in zip(left, right, strict=True):
-        a, b = _row(x), _row(y)
+    # Freeze each row before the other stream can overwrite a shared buffer.
+    for a, b in zip(map(_row, left), map(_row, right), strict=True):
         if not rows:
             states = len(a)
         if len(a) != states or len(b) != states:

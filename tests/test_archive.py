@@ -38,6 +38,15 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(audit([(a,-a)], [(a+F(1,2),-a-F(1,4))]).radius, F(3,4))
         self.assertEqual(ticks([a,a+F(1,9),a-1],F(1,9)), (0,1,-9))
 
+    def test_reused_row_buffer(self):
+        buffer = [0, 0]
+
+        def stream(last):
+            buffer[1] = last
+            yield buffer
+
+        self.assertEqual(audit(stream(1), stream(2)).radius, 1)
+
     def test_refuse(self):
         for a,b in [([],[]), ([(1,)],[(1,)]), ([(1,2)],[]),
                     ([],[(1,2)]), ([(1,2)],[(1,2,3)]),
