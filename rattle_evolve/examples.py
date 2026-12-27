@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
-from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, window
+from . import pooling, profile_box, recheck, reference, refresh, repeat, reporting, retention, risk, roster, tilt, visits, window
 
 
 def _expect(actual: object, expected: object) -> None:
@@ -202,6 +202,14 @@ def _tilt() -> None:
     _expect(tilt.assess(wider, ratio=(1, 1)).feasible, True)
 
 
+def _visits() -> None:
+    matrix = ((1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1))
+    args = matrix, (0, 2), 0, 1
+    ends = visits.bounds(*args)
+    _expect([(e.joint, e.opposite) for e in ends], [(0, 2), (0, 2)])
+    _expect(visits.verify(*args, ends), True)
+
+
 EXAMPLES: dict[str, Callable[[], None]] = {
     "archive": _archive,
     "avoidance": _avoidance,
@@ -228,5 +236,6 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "risk": _risk,
     "roster": _roster,
     "tilt": _tilt,
+    "visits": _visits,
     "window": _window,
 }
