@@ -3,14 +3,19 @@ from collections.abc import Iterable
 from fractions import Fraction
 from itertools import combinations
 
+from ._exact import _fraction
+
 Scalar = int | Fraction
 Table = Iterable[Iterable[Scalar]]
 
 
 def _number(x: Scalar) -> Fraction:
-    if type(x) not in (int, Fraction) or x < 0:
+    if type(x) not in (int, Fraction):
         raise ValueError("Expected a nonnegative Python integer or Fraction")
-    return Fraction(x)
+    value = _fraction(x)
+    if value < 0:
+        raise ValueError("Expected a nonnegative Python integer or Fraction")
+    return value
 
 
 def _read(lower: Table, radius2: Scalar) -> tuple[list[list[Fraction]], Fraction]:
