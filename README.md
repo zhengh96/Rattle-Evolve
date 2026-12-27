@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Try the portable preview
 
+**New in 0.3.0rc21.** [Can archived pair distances rule out a common open ball?](research/enclosure.md) Check up to six squared distance bounds without retrieving the original coordinates. Run `python -m rattle_evolve --check enclosure` for a synthetic example and `--show enclosure` for the proof and limits.
+
 **New in 0.3.0rc20.** [Can the audit detect a rare failure?](research/rare.md) If an inherited method can fail at one site and every other observation is silent, find the smallest check budget under explicit detection assumptions. Run `python -m rattle_evolve --check rare` for a two-site example and `--show rare` for the decision rule.
 
 **New in 0.3.0rc19.** [How many conditional inputs can we drop?](research/proposal.md) A sampling shortcut can pass each local check and still fail a joint requirement. Run `python -m rattle_evolve --check proposal` to verify both the failure and a smaller change that works.
