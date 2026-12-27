@@ -7,7 +7,9 @@ with finishing a uniformly random run? Both policies pay for one continuation.
 
 To evaluate this decision, use **four independent starts from the same law**.
 Record each pilot and finish at least two starts designated before seeing any
-readings. If you already have three complete pairs, adding one independent pilot
+readings. Fix the **entire set of final readings used** in advance. If you
+subsequently finish extra runs based on their pilots, pass those rows with
+`final=None`. If you already have three complete pairs, adding one independent pilot
 is sufficient for an unbiased estimate. It need not be precise.
 
 ## Try it
@@ -62,7 +64,9 @@ of m completed identities recovers the full four-row score exactly.
 If T is the same three runs' final mean, the expected difference shifts by
 −2 Cov(T, sum_i q_i r_i) relative to an independent target. For fair binary X and
 Y = 2X the default's expected change is +1/18 against the reused mean but −1/18
-against an independent reading. The test suite enumerates the complete law.
+against an independent reading. Even if two finals are fixed in advance,
+including a third final only when its pilot equals one changes the latter
+expectation to −5/54. The test suite enumerates the complete law.
 
 ## When three pairs suffice
 

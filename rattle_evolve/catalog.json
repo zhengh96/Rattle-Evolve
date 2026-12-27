@@ -32,7 +32,7 @@
   "continuation": {
     "question": "Does choosing which of three pilots to finish improve prediction of a fresh final reading?",
     "entry": "compare",
-    "requires": "Four iid origins with exact pilot readings. Finish at least two origins designated before observing any data. Average the chosen final with the two other pilots.",
+    "requires": "Four iid origins with exact pilot readings. Predetermine the entire set of final readings used (at least two). Omit any adaptive extras. Average the chosen final with the two other pilots.",
     "avoid": "Do not select the audit completions using pilots. A single signed estimate cannot establish a win or physical accuracy."
   },
   "contrast": {

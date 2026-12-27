@@ -53,6 +53,17 @@ class Continuation(unittest.TestCase):
         self.assertEqual(mean(fresh), -Q(1, 18))
         self.assertEqual(mean(reused), Q(1, 18))
 
+    def test_adding_a_pilot_selected_final_changes_the_expectation(self):
+        frozen, extra = [], []
+        for x in product((0, 1), repeat=4):
+            a, b, c, d = (Run(str(i), v, 2 * v) for i, v in enumerate(x))
+            last = Run(d.origin, d.pilot)
+            hidden = Run(c.origin, c.pilot)
+            frozen.append(compare([a, b, hidden, last]))
+            extra.append(compare([a, b, c if c.pilot else hidden, last]))
+        self.assertEqual(mean(frozen), -Q(1, 18))
+        self.assertEqual(mean(extra), -Q(5, 54))
+
     def test_malformed_input(self):
         runs = [Run("a", 1, -1), Run("b", 1, 0), Run("c", 3), Run("d", 4)]
         for bad in (runs[:3], runs + [Run("e", 0)], runs[1:] + [Run("e", 4)],
