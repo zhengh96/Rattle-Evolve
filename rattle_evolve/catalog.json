@@ -53,6 +53,12 @@
     "requires": "Equal group sizes, unit charge per observation, fixed setup fee per group. Randomly permute groups and independently sample without replacement inside each one. Use int or Fraction entries.",
     "avoid": "Do not use for unequal group sizes, adaptive plans, missing records, or extrapolation to an external population."
   },
+  "grouped": {
+    "question": "How many pilots from one shared preparation must stay linked to evaluate which run to finish?",
+    "entry": "Policy",
+    "requires": "Use a small finite rational pilot alphabet, k candidates and a fixed permutation-equivariant rule. Use conditionally iid runs within a preparation and an independent reference from a new preparation.",
+    "avoid": "This gives a population identification threshold for squared loss. Limited samples, pooled starts or missing group identity can give the wrong decision."
+  },
   "growth": {
     "question": "How many geometric grid levels does the process gain per update in the long run?",
     "entry": "bounds",

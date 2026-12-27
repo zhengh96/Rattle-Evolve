@@ -1,5 +1,7 @@
 # Which of three runs should we finish?
 
+If the three pilots share a random preparation, see [linked pilots](grouped.md) before pooling runs. The independent-start requirement below matters even when every trajectory has its own identifier.
+
 Suppose you will start three runs, inspect their pilot values and finish one.
 Report the mean of that final reading and the other two pilots.
 Does choosing the pilot farthest from their mean reduce squared error compared
