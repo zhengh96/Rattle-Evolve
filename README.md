@@ -11,6 +11,10 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 Both questions remain open. The examples establish what can be checked under stated assumptions. Follow the [comparison and return procedure](research/transfer.md) to test a new use, report a failed transfer or contribute a correction.
 
+## Should I reuse a sampling plan?
+
+[Check the effect of one or two bad predictions](examples/pair_risk/README.md) before ordering new measurements. Even a plan that gives every item the same chance can triple the error variance. The check returns a safe mixing probability and a counterexample at the next grid point.
+
 ## Can two panels share measurements?
 
 [Price a shared launch schedule](examples/shared_launches/README.md) for an action required whenever every score reaches a fixed target. The exact minimum can depend on whether the error limit applies before drawing a schedule or separately to every schedule. The example uses independent synthetic observations and the Python standard library.
