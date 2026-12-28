@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 44)
+        self.assertEqual(len(entries), 45)
         self.assertEqual(entries["allocation"]["entry"], "fit")
         self.assertEqual(entries["flow"]["entry"], "witness")
         from rattle_evolve.examples import EXAMPLES
@@ -104,6 +104,7 @@ class Library(unittest.TestCase):
             "visits": ["Which simultaneous visits can a table still identify?"],
             "continuation": ["Which of three runs should we finish?"],
             "archive": ["How much can archiving change a future MBAR fit?"],
+            "frame_support": ["Could these frames yield the reported free energies?"],
             "recheck": ["How much of a historical prediction must we recheck?"],
             "judge": ["Does a revised distribution predict independent observations better?"],
             "inspection": ["Can we stop verifying predictions early?"],

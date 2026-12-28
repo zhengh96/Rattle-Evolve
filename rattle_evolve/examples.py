@@ -4,6 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
+from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
@@ -72,6 +73,15 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _frame_support() -> None:
+    rows = [[0, -1, 3], [0, 3, -1]]
+    result = obstruction([0, 0, 0], rows, max_rt=1)
+    if result is None:
+        raise AssertionError("Expected a shared-weight obstruction")
+    _expect((result.state, result.frame, result.gap, result.terms), (0, 0, Q(1), 2))
+    _expect(obstruction([0, 0, 0], rows, max_rt=1, error=Q(1, 5)), None)
 
 
 def _flow() -> None:
@@ -364,6 +374,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "discount": _discount,
     "retarget": _retarget,
     "flow": _flow,
+    "frame_support": _frame_support,
     "common_step": _common_step,
     "strata": _strata,
     "enclosure": _enclosure,
