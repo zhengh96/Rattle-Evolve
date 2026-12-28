@@ -51,6 +51,16 @@ class Prefix(unittest.TestCase):
             p = [(boundary+offset,0)]*2
             self.assertEqual(witness(p, **CFG) is not None, stop)
 
+    def test_small_required_means(self):
+        for power in (12, 100, 320):
+            p = [(3*power+4, -3*power-4)] * 2
+            cfg = dict(CFG, mean=Q(1,10**power))
+            self.assertIsNotNone(witness(p, **cfg))
+            self.assertTrue(verifies(p, 0, **cfg))
+            self.assertIsNone(witness([(power,-power)]*2, **cfg))
+        # There is still a finite numerical budget. This check abstains.
+        self.assertIsNone(witness([(2000,-2000)]*2, **dict(CFG,mean=Q(1,10**800))))
+
     def test_fail_closed_on_malformed(self):
         p = [(100,-100)]*2
         for update in [dict(rt=0),dict(rt=math.inf),dict(delete_one=1),dict(mean=0),

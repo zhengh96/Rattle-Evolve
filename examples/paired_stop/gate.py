@@ -47,11 +47,18 @@ def _upper(distance):
     if distance < 0:
         raise ValueError("negative distance")
     scale = 1 << 76
-    z = Q(min(24*scale, int(distance*scale)), scale)
+    z = Q(int(min(distance, 1024)*scale), scale)
+    squarings = 0
+    while z > 16:
+        z /= 2
+        squarings += 1
     total = Q(1)
     for j in range(48,0,-1):
         total = 1 + z*total/j
-    return 1/(1+total)
+    lower = int(total*scale)
+    for _ in range(squarings):
+        lower = lower*lower // scale
+    return Q(scale, scale+lower)
 
 
 def _short(side, rt, s, kish):
