@@ -20,6 +20,8 @@ jobs:
         run: python examples/test_example_inputs.py
       - name: Check pilot choices against separate reference runs
         run: python examples/matching/test_matching.py
+      - name: Check pair-trained corrections against exhaustive sampling
+        run: python examples/split_audit/test_split.py
       - name: Check exact reuse and residual draws
         run: python examples/reuse/test_reuse.py
       - name: Check partial measurement prices

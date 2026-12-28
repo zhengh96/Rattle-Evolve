@@ -10,6 +10,7 @@ from reference_check.compare import Pair, compare
 from shared_launches.launches import budget, pair_risk, risk
 from reuse.reuse import select, retry
 from matching.matching import audit as audit_matching
+from split_audit.split import estimate, risks
 
 
 class Component(int):
@@ -57,6 +58,13 @@ class ExactInputs(unittest.TestCase):
         row = Pair("a", 0, 1, 0, 1)
         result = compare([row], {"a": supplied(1, 2**32)})
         self.assertEqual(result.high, F(1, 2**31) - 1)
+
+    def test_split(self):
+        y = [supplied(1, 2), 1, 0, 2]
+        def constant(i, j, a, b):
+            return [supplied(2, 3)]*4
+        self.assertEqual(estimate(4, dict(enumerate(y)), constant), F(7, 8))
+        self.assertEqual(risks(y, constant)[3], F(35, 576))
 
     def test_laws(self):
         p = [supplied(1, 4), supplied(3, 4)]
