@@ -28,7 +28,7 @@ The candidate picks either 01 or 23 with equal probability. Uniform sampling pic
 
 ## Apply the decision
 
-Supply n ≥ 3, an integer or Fraction weight for every unordered pair in itertools.combinations order, a variance multiplier of at least one and a positive integer grid denominator. Include zeros for impossible pairs. Every item must have positive total weight. Weights are relative and need no normalization. For an exactly specified floating-point weight use Q.from_float explicitly.
+Supply n ≥ 3, an integer or Fraction weight for every unordered pair in itertools.combinations order, a variance multiplier of at least one and a positive integer grid denominator. Use zero for pairs the candidate never draws. The uniform alternative requires **all pairs to be measurable**. Every item must have positive total weight. Weights are relative and need no normalization. For an exactly specified floating-point weight use Q.from_float explicitly.
 
 Flip a coin **once per list** before drawing a pair. With the returned probability use the candidate, otherwise use uniform sampling. Record which design ran. In the correction below use the inclusion probabilities **of the selected design**. Averaging the probabilities first and using those for correction changes the estimator.
 
