@@ -11,7 +11,10 @@ import subprocess
 
 LOW = Context(prec=48, rounding=ROUND_FLOOR)
 HIGH = Context(prec=48, rounding=ROUND_CEILING)
-LN10 = HIGH.ln(D(10))
+# Keep at least 24 guard digits at unit scale when two large terms cancel.
+ARG_LOW = Context(prec=96, rounding=ROUND_FLOOR)
+ARG_HIGH = Context(prec=96, rounding=ROUND_CEILING)
+LN10 = ARG_HIGH.ln(D(10))
 
 
 def require(condition, reason):
@@ -33,7 +36,7 @@ def row(values, size):
     result = []
     for x in values:
         require(type(x) in (D, int), "use JSON numbers or exact decimals")
-        v = D(x)
+        v = D(0) if D(x).is_zero() else D(x)
         require(v.is_finite() and v.as_tuple().exponent >= -70 and v.adjusted() <= 70,
                 "number outside the supported range")
         result.append(v)
@@ -102,11 +105,11 @@ def choose(sizes, g, bias, edges, queries):
 def encode_factor(e, shift=D(0)):
     if e == shift == 0:
         return struct.pack("<dd", 1, 1)
-    a, b = LOW.next_minus(LN10), HIGH.next_plus(LN10)
+    a, b = ARG_LOW.next_minus(LN10), ARG_HIGH.next_plus(LN10)
     if shift < 0:
         a, b = b, a
-    low = LOW.add(e, LOW.multiply(shift, a))
-    high = HIGH.add(e, HIGH.multiply(shift, b))
+    low = ARG_LOW.add(e, ARG_LOW.multiply(shift, a))
+    high = ARG_HIGH.add(e, ARG_HIGH.multiply(shift, b))
     require(-710 <= low <= high <= 710, "unrepresentable log weight")
     l = math.nextafter(float(LOW.next_minus(LOW.exp(low))), -math.inf)
     h = math.nextafter(float(HIGH.next_plus(HIGH.exp(high))), math.inf)

@@ -64,6 +64,17 @@ class Check(unittest.TestCase):
         lo, hi = evaluate(SOLVER, tied)["answers"][0]["log10_odds"]
         self.assertTrue(D(lo) <= 0 <= D(hi))
 
+    def test_cancelling_log_scales(self):
+        # The large terms cancel before exponentiation.
+        e = 2302585092994045684017991454684364207601101488628772976033328
+        model = dict(unary=[[D("0e71"), e]], log10_bias=[[0,D("1e60")]],
+                     pairs=[], queries=[[0,0]])
+        with localcontext() as ctx:
+            ctx.prec = 120
+            exact = D(e)/D(10).ln()-D("1e60")
+        lo,hi = map(D,evaluate(SOLVER,model)["answers"][0]["log10_odds"])
+        self.assertTrue(lo <= exact <= hi and hi-lo < D("1e-10"))
+
     def test_exhaustive(self):
         rng = random.Random(93)
         for _ in range(6):
