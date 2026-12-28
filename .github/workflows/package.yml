@@ -18,6 +18,10 @@ jobs:
           python-version: '3.12'
       - name: Check rational inputs across source examples
         run: python examples/test_example_inputs.py
+      - name: Check completion witnesses and rational bounds
+        run: |
+          python examples/completion/test_completion.py
+          python examples/completion/check_bound.py
       - name: Check pilot choices against separate reference runs
         run: python examples/matching/test_matching.py
       - name: Check pair-trained corrections against exhaustive sampling
