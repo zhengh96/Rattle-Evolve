@@ -131,6 +131,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "frame_support": {
+    "question": "Can aligned state energies rule out a reported single-reference free-energy vector under every common weighting?",
+    "entry": "obstruction",
+    "requires": "Give exact state minus reference free energies, complete aligned frames of state energies, an upper bound on RT and a residual error budget in one energy unit.",
+    "avoid": "A missing obstruction is inconclusive. Check state order, offsets, signs and masks first. Separate weights by state fall outside the model."
+  },
   "flow": {
     "question": "Can a cheaper label move lose on a combination of states?",
     "entry": "witness",
