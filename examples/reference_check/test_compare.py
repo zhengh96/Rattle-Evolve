@@ -60,6 +60,7 @@ class Audit(unittest.TestCase):
                 result = compare(rows, fixed)
                 self.assertEqual((result.low, result.high), brute(rows, fixed))
                 if result.high < 0 or result.low > 0:
+                    self.assertEqual(result.winner, "left" if result.high < 0 else "right")
                     def sufficient(keys):
                         lo, hi = brute(rows, {k: fixed[k] for k in keys})
                         return hi < 0 if result.high < 0 else lo > 0

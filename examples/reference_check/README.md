@@ -19,7 +19,7 @@ retained = {k: checked[k] for k in result.certificate}
 assert compare(rows, retained).winner == result.winner
 ~~~
 
-Each `Pair(key, left, right, low, high, weight=1)` has a unique nonblank string key, two **fixed** predictions, a closed reference interval and a positive weight. The reference is shared within each row. Every combination across rows must be possible for the bounds to be sharp. A common additive correction subtracted from both predictions can instead be added to the reference. Retain the original intervals, both predictions, weights and provenance along with checked values. Refit neither method during this check.
+Each `Pair(key, left, right, low, high, weight=1)` has a unique nonblank string key, two **fixed** predictions, a closed reference interval and a positive weight. The reference is shared within each row. The bounds are sharp if every combination across rows is feasible. A common additive correction subtracted from both predictions can instead be added to the reference. Retain the original intervals, both predictions, weights and provenance along with checked values. Refit neither method during this check.
 
 `low` and `high` bound **left minus right** mean loss after all supplied checks. A negative upper bound favors left. A positive lower bound favors right. A possible tie yields no strict winner and `certificate=None`. An empty tuple means no exact checks are needed. A certificate preserves the winner, possibly with a wider interval. If an interval cannot be justified, refrain from making a claim with that interval.
 
