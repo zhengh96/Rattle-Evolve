@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[How much can an incomplete audit prove?](examples/completion/README.md) Check a fixed prediction before paying for all the new measurements. Get a pair of completions that explain an undecided result, and see why a bounded response alone can fail to resolve it.
+
 [Can a few new measurements improve a historical correction?](examples/split_audit/README.md) Estimate the mean from a uniform sample, then use a complete validation table to compare budgets. A predictor trained on two measurements can help at one budget and hurt at another.
 
 [Did the pilot help choose which work to continue?](examples/matching/README.md) Compare the actual plan to borrowing one from a run separate from both the prediction and its reference. A random shuffle can reverse the conclusion.

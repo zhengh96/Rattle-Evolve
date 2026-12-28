@@ -10,6 +10,7 @@ from reference_check.compare import Pair, compare
 from shared_launches.launches import budget, pair_risk, risk
 from reuse.reuse import select, retry
 from matching.matching import audit as audit_matching
+from completion.completion import audit as audit_completion
 from split_audit.split import estimate, risks
 
 
@@ -40,6 +41,13 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_completion(self):
+        result = audit_completion([supplied(1, 2),0,1], {0:supplied(1, 3)},
+                                  1, 2, domain="unit")
+        self.assertEqual(result.decision, "open")
+        self.assertEqual(result.best[0], F(1,3))
+        self.assertEqual(result.adverse[0], F(1,3))
+
     def test_matching(self):
         big = supplied(2**64)
         out = audit_matching([big]*3, [[supplied(1)]*3]*3)
