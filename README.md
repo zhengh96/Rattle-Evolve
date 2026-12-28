@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**New in 0.3.0rc36.** [Can you remix independent rejection runs without new proposals?](research/stopped.md) Keep each source's final trial number with its fixed success count, ordered marks and envelope mass. Learn the sharp limit on how many draws this supports and why querying a fixed archive twice does not double the evidence. Try `python -m rattle_evolve --check stopped`.
+
 **New in 0.3.0rc35.** [Can missing links reverse a repeat decision?](research/linkage.md) Compare two ways of buying repeat measurements against external references. One confirmed link can settle the choice even if both policies always report the same value for that row. Try `python -m rattle_evolve --check linkage`.
 
 **New in 0.3.0rc34.** [Which gaps in a record matter for this decision?](research/cut_queries.md) When timestamps are missing, find the smallest fixed set of rank comparisons needed to decide if a threshold was crossed at any time cut. The example uses two ordered streams and a fully specified event table.
