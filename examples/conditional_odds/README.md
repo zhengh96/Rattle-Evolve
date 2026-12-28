@@ -23,7 +23,7 @@ For each joint assignment, its weight is the exponential of minus the sum of sel
 - `pairs` contains entries `[i,j,matrix]` for i < j. Rows index states of i and columns index states of j. Include an edge once. An omitted pair has zero interaction.
 - Optional `log10_bias` has the same shape as `unary`. It defaults to zero. A bias of −2 multiplies that state's weight by 0.01.
 - `queries` contains one or more zero-based `[i,s]` pairs with distinct sites. Results follow that order. For the complementary event, negate both endpoints and exchange them.
-- Each energy and bias must be in [−200,200] with decimal exponent between −70 and 70. Extreme products can still exceed the supported floating-point range. Such runs fail. Do not clip factors to obtain an answer.
+- Supply at most 70 fractional places and magnitudes below 10⁷¹. Large common offsets can cancel exactly. Individual factors or intermediate products outside the supported binary64 range cause an error. Do not clip factors to obtain an answer.
 
 Try `--depth 0` for a conditional range using all neighbors. Larger depths refine selected branches. Default depth is 16 capped at the number of sites minus one. The heuristic `--cutoff` defaults to 0.0001 and controls effort, with no guaranteed output width. Zero requests every path to the chosen depth. Full depth at zero cutoff can grow factorially. The driver stops the solver after 60 seconds and gives no result on timeout. Visits include preliminary bounds and subsequent refinements. Pivots are the reference state indexes used internally.
 

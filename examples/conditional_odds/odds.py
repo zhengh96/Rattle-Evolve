@@ -34,7 +34,7 @@ def row(values, size):
     for x in values:
         require(type(x) in (D, int), "use JSON numbers or exact decimals")
         v = D(x)
-        require(v.is_finite() and -200 <= v <= 200 and -70 <= v.as_tuple().exponent <= 70,
+        require(v.is_finite() and v.as_tuple().exponent >= -70 and v.adjusted() <= 70,
                 "number outside the supported range")
         result.append(v)
     return result
@@ -107,6 +107,7 @@ def encode_factor(e, shift=D(0)):
         a, b = b, a
     low = LOW.add(e, LOW.multiply(shift, a))
     high = HIGH.add(e, HIGH.multiply(shift, b))
+    require(-710 <= low <= high <= 710, "unrepresentable log weight")
     l = math.nextafter(float(LOW.next_minus(LOW.exp(low))), -math.inf)
     h = math.nextafter(float(HIGH.next_plus(HIGH.exp(high))), math.inf)
     require(2.0**-1022 <= l <= h < math.inf, "unrepresentable weight")
@@ -116,7 +117,8 @@ def encode_factor(e, shift=D(0)):
 def encode(sizes, g, bias, edges, order):
     data = bytearray([len(sizes), *sizes])
     with localcontext() as ctx:
-        ctx.prec = 96
+        # Decimal places -70 through 70, plus one possible carry.
+        ctx.prec = 142
         ctx.traps[Inexact] = True
         for i, states in enumerate(order):
             r = states[-1]

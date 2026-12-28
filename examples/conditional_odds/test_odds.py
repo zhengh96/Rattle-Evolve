@@ -8,10 +8,13 @@ import subprocess
 import sys
 import unittest
 
-from odds import evaluate, read
+if __package__:
+    from .odds import evaluate, read
+else:
+    from odds import evaluate, read
 
 HERE = Path(__file__).resolve().parent
-SOLVER = Path(sys.argv.pop(1)).resolve()
+SOLVER = None
 
 
 def direct(model):
@@ -31,6 +34,11 @@ def direct(model):
 
 
 class Check(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if SOLVER is None:
+            raise RuntimeError("run test_odds.py with the path of the compiled solver")
+
     def check(self, model, depth, cutoff):
         result = evaluate(SOLVER, model, depth=depth, cutoff=cutoff)
         for entry,exact in zip(result["answers"],direct(model),strict=True):
@@ -42,6 +50,19 @@ class Check(unittest.TestCase):
     def test_single_rare_state(self):
         self.check(dict(unary=[[0,90,175]],pairs=[],queries=[[0,2]]),0,0)
         self.check(dict(unary=[[0,0]],pairs=[],queries=[[0,0]]),0,0)
+
+    def test_energy_origin_and_overflow(self):
+        self.check(dict(unary=[[-250, -235, 0]], pairs=[], queries=[[0, 2]]), 0, 0)
+        self.check(dict(unary=[[10000, 10001]], pairs=[], queries=[[0, 0]]), 0, 0)
+        with self.assertRaises(ValueError):
+            evaluate(SOLVER, dict(unary=[[0, 10000]], pairs=[], queries=[[0, 0]]))
+        for v in (D("1e500"), D("1e-71")):
+            with self.assertRaises(ValueError):
+                evaluate(SOLVER, dict(unary=[[v, v]], pairs=[], queries=[[0, 0]]))
+        # Equal common shifts cancel exactly even at the input precision limit.
+        tied = dict(unary=[[D("1e70")]*2], pairs=[], queries=[[0,1]])
+        lo, hi = evaluate(SOLVER, tied)["answers"][0]["log10_odds"]
+        self.assertTrue(D(lo) <= 0 <= D(hi))
 
     def test_exhaustive(self):
         rng = random.Random(93)
@@ -75,4 +96,8 @@ class Check(unittest.TestCase):
 
 
 if __name__=="__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: python test_odds.py /path/to/odds-check")
+    SOLVER = Path(sys.argv[1]).resolve()
+    del sys.argv[1]
     unittest.main()
