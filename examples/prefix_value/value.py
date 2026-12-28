@@ -1,12 +1,14 @@
 """Exact break-even test for linear estimation on a finite joint law."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from operator import index
 
 
 def _number(x):
     if type(x) not in (int, F):
         raise ValueError("use integers or fractions")
-    return F(x)
+    # F(x) can preserve fixed-width components, including in comparisons.
+    return F(index(x.numerator),index(x.denominator))
 
 
 @dataclass(frozen=True)

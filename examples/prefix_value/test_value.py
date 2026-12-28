@@ -10,6 +10,28 @@ ROWS = [(x+y, x-y, x, y, 2*x, 1) for x,y in product((-1,1),repeat=2)]
 
 
 class TestScreen(unittest.TestCase):
+    def test_foreign_fraction_components(self):
+        class Fixed(int):
+            @property
+            def numerator(self):
+                return self
+
+            def __mul__(self, other):
+                value = int(self)*int(other)
+                if abs(value) >= 2**63:
+                    raise OverflowError("fixed width product")
+                return Fixed(value)
+
+            __rmul__ = __mul__
+
+            def __floordiv__(self, other):
+                return Fixed(int(self)//other)
+
+        price = F(Fixed(2),Fixed(1))
+        result, = screen([(2**32,0,1),(-2**32,0,-1)],[(1,[0])],price)
+        self.assertEqual(result.gap,(-2**64,0,0))
+        self.assertEqual(result.helps_at,0)
+
     def test_same_margins_different_links(self):
         useful, useless = screen([(x,0,x,y) for x,y in product((-1,1),repeat=2)],
                                  [(1,[0]),(1,[1])],2)
