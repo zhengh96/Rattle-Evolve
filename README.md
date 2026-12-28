@@ -29,6 +29,8 @@ When several states share a control value, [reuse their energies while keeping t
 
 ## Try the portable preview
 
+**New in 0.3.0rc31.** [Fit a positive unbiased total from one measurement per row](research/allocation.md). Learn how one row's selected index can change the weight of another row. Run `python -m rattle_evolve --check allocation` to see both exact calibration and an adverse transfer. Each row must be drawn independently and uniformly.
+
 **New in 0.3.0rc30.** [Can a cheaper label move lose on a combination of states?](research/flow.md) Run `python -m rattle_evolve --check flow`. With exact finite inputs, `rattle_evolve.flow.witness` can identify a slow combination even when every individual state looks efficient.
 
 **New in 0.3.0rc29.** [Can one correction improve predictions on two targets?](research/common_step.md) Run `python -m rattle_evolve --check common_step` for synthetic examples. Use `rattle_evolve.common_step.decide` on your own vectors to find an improving combination or rule out every allowed step before tuning weights.

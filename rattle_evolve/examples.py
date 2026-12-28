@@ -3,6 +3,8 @@
 from collections.abc import Callable
 from fractions import Fraction as Q
 
+from .allocation import fit
+
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
 from . import archive, avoidance, bar, budget, conditional, continuation, contrast, distance, group_risk, growth, inspection, judge, pairing, paths
@@ -12,6 +14,14 @@ from . import pooling, profile_box, recheck, reference, refresh, repeat, reporti
 def _expect(actual: object, expected: object) -> None:
     if actual != expected:
         raise AssertionError(f"Expected {expected!r}, got {actual!r}")
+
+
+def _allocation() -> None:
+    plan = fit([[1, 3], [2]])
+    _expect(plan.variance, Q(0))
+    _expect(plan.estimate([0, 0], [1, 2]), Q(6))
+    _expect(plan.estimate([1, 0], [3, 2]), Q(6))
+    _expect([plan.estimate([i, 0], [1, 1]) for i in (0, 1)], [Q(4), Q(2)])
 
 
 def _archive() -> None:
@@ -340,6 +350,7 @@ def _visits() -> None:
 
 
 EXAMPLES: dict[str, Callable[[], None]] = {
+    "allocation": _allocation,
     "archive": _archive,
     "avoidance": _avoidance,
     "bar": _bar,

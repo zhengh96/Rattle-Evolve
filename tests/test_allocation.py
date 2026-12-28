@@ -90,6 +90,20 @@ class TestAllocation(unittest.TestCase):
         self.assertEqual(plan.variance, 0)
         self.assertEqual(plan.estimate([0, 1, 2, 3] * 6, [2] * 24), 192)
 
+    def test_binding_first_cell_forces_a_loss(self):
+        a = [[6, 1, 1, 1], [3] * 4]
+        b = [a[0], [100, 1, 1, 1]]
+        plan = fit(a)
+        risk = F(0)
+        for i, j in product(range(4), repeat=2):
+            self.assertEqual(plan.estimate([i, j], [a[0][i], 3]), 24 if i == 0 else 20)
+            if i == 0:
+                self.assertEqual(plan.weights([i, j])[1], 0)
+            x = plan.estimate([i, j], [b[0][i], b[1][j]])
+            risk += (x - 112)**2 / 16
+        self.assertGreaterEqual(risk, F(1597696, 39))
+        self.assertGreater(risk, 29478)
+
     def test_invalid_inputs(self):
         for table in ((), ((1,), ()), ((1,) * 5,)):
             with self.assertRaises(ValueError):

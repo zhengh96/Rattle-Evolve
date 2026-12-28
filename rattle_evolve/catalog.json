@@ -1,4 +1,10 @@
 {
+  "allocation": {
+    "question": "Can I estimate a strictly positive total from one independent uniform measurement per row?",
+    "entry": "fit",
+    "requires": "A complete positive rational calibration table, one to four entries per row. Freeze the rule before drawing. Observe one positive response and its index per row.",
+    "avoid": "The minimum variance applies only to the calibration table. New values can make variance worse. Do not use for dependent draws, unequal probabilities within a row, or an unbiased log estimate."
+  },
   "archive": {
     "question": "How much can storing approximate potential rows change a future finite weighted MBAR contrast?",
     "entry": "audit",
