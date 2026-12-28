@@ -55,7 +55,7 @@ Given weights with sum S, the probability assigned to old index i is wᵢ/max(m,
 
 For each fresh attempt, propose y from Q along with m−1 new P draws. Accept with the **complement** of the factor inside that expectation. Always accept a Q-only y. The attempt contributes precisely the missing measure. Its total success probability equals the initial fallback probability f. On the fallback route repeat with fresh randomness until success, which gives the missing measure normalized by f. When f = 0 the route is never entered. This proves the marginal statement and covers disjoint supports.
 
-When f > 0 the conditional expected number of attempts is 1/f, and the unconditional mean is one. The unconditional mean number of auxiliary P draws is m−1. These draws need no expensive measurements. There is no deterministic time bound. Dropping slow jobs or replacing a late fallback by a plain Q draw can bias the result. Report failures and avoid this method under a hard deadline unless a separate argument justifies the stopping rule.
+When f > 0 the conditional expected number of attempts is 1/f, and the unconditional mean is one. The unconditional mean number of auxiliary P draws is m−1. These draws need no expensive measurements. If f = 0 no proposals are needed. If f = 1 one attempt suffices. For 0 < f < 1 the number of attempts has no fixed upper bound. Dropping slow jobs or replacing a late fallback by a plain Q draw can bias the result. Report failures and avoid this method under a hard deadline unless a separate argument justifies the stopping rule.
 
 ## Context and return path
 
