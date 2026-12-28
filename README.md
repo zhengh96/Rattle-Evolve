@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**New in 0.3.0rc34.** [Which gaps in a record matter for this decision?](research/cut_queries.md) When timestamps are missing, find the smallest fixed set of rank comparisons needed to decide if a threshold was crossed at any time cut. The example uses two ordered streams and a fully specified event table.
+
 **New in 0.3.0rc33.** [Can changing frame weights recover a reported free-energy vector?](research/frame_support.md) Before trying more subsampling rules, check if the recorded states jointly exclude every shared set of weights. A contradiction can survive arbitrary changes of the common reference on each frame.
 
 **New in 0.3.0rc32.** [Can a finite model settle a rare-state question directly?](examples/conditional_odds/README.md) Bound the odds of one state against all alternatives in a pairwise model. Start with cheap local bounds, then refine selected conditional probabilities. Includes a C++17 kernel, a Python driver and an exhaustive check for small examples.

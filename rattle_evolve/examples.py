@@ -4,6 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
+from . import cut_queries
 from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
@@ -73,6 +74,13 @@ def _mixed() -> None:
     _expect(plan.covers([(3, 1), (2, 2)]), False)
     _expect(plan.covers([(3, 2)]), True)
     _expect(plan.pair((1, 2), (1, 2), [0]), Q(4, 9))
+
+
+def _cut_queries() -> None:
+    rule = cut_queries.plan(4, (3, 4), 2, [(2, 1, 2)])
+    _expect(rule.questions, ((2, 0, 2),))
+    _expect(rule.decide([False]), True)
+    _expect(rule.decide([True]), False)
 
 
 def _frame_support() -> None:
@@ -374,6 +382,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "discount": _discount,
     "retarget": _retarget,
     "flow": _flow,
+    "cut_queries": _cut_queries,
     "frame_support": _frame_support,
     "common_step": _common_step,
     "strata": _strata,
