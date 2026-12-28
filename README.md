@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[Can a previous run supply one new draw?](examples/reuse/README.md) Compare a certified rejection bound with a sampler that uses exact likelihood ratios. Both require a random bank of independent starts. A fixed collection seen during design needs a different analysis.
+
 [Can shorter runs improve on full measurements?](examples/prefix_value/README.md) Check the linear prediction needed to justify each price across an interval of target ratios. A joint archive can rule out every listed group even when each group is cheap.
 
 [Check whether a reference correction can reverse a ranking](examples/reference_check/README.md). Compare two fixed sets of predictions against shared reference intervals. Retain the smallest subset of already verified references that establishes a strict winner under these assumptions.

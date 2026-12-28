@@ -8,6 +8,7 @@ from pair_risk.pair_risk import audit
 from paired_stop.gate import witness
 from reference_check.compare import Pair, compare
 from shared_launches.launches import budget, pair_risk, risk
+from reuse.reuse import select, retry
 
 
 class Component(int):
@@ -37,6 +38,11 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_prepaid(self):
+        huge = supplied(2**64)
+        self.assertEqual(select([huge, huge]), (F(1, 2), F(1, 2)))
+        self.assertEqual(retry(huge, [huge]), 1 - F(1, 2**64))
+
     def test_weighted_ranking(self):
         row = Pair("large", 0, 2**32, 0, 0, supplied(2**32))
         self.assertEqual(compare([row]).high, -(2**32))
