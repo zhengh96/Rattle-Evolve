@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[Check whether a reference correction can reverse a ranking](examples/reference_check/README.md). Compare two fixed sets of predictions against shared reference intervals. Retain the smallest subset of already verified references that establishes a strict winner under these assumptions.
+
 [Check whether the next work pair can change a screening decision](examples/paired_stop/README.md). For equal-count Bennett pilots that must also survive every paired deletion, a rational witness can rule out all completions. It cannot certify physical accuracy.
 
 [Check whether occasional unrestricted moves could be enough](examples/move_quota/README.md) using two event probabilities. The example budgets both directions together and returns an exact rational interval for the best possible overlap under one local restriction.
