@@ -2,8 +2,9 @@
 
 Bank rows must be iid P, drawn independently of the fixed Q and selection policy.
 The output is Q after integrating over the bank, not conditional on its contents.
-Use each independent bank once. Old and fresh continuations must have the same
-conditional law for each key. Never select on unmodelled outcomes or costs.
+Use each independent bank once. Given the whole bank of keys, each response
+must still have the new experiment's law for its own key. Keep all selection
+randomness independent of responses. Never filter on outcomes or costs.
 """
 
 from fractions import Fraction

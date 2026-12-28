@@ -8,6 +8,24 @@ from reuse import Result, bounded, retry, select, take
 
 
 class ExactLaw(unittest.TestCase):
+    def test_response_depends_on_other_state(self):
+        from random import Random
+
+        for method in [bounded, take]:
+            total = 0
+            for bank in product(range(2), repeat=2):
+                rng = Random(8)
+                ratio = lambda x: F(2 * x)
+                if method is bounded:
+                    out = bounded(bank, lambda: 1, ratio, rng, F(2))
+                else:
+                    out = take(
+                        bank, lambda rng=rng: rng.randrange(2), lambda: 1, ratio, rng
+                    )
+                self.assertEqual(out.key, 1)
+                total += F(1, 2) if out.index is None else bank[1 - out.index]
+            self.assertEqual(total / 4, F(3, 8))
+
     def test_bounded(self):
         from random import Random
 

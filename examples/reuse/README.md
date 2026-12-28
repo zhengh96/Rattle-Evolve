@@ -2,9 +2,11 @@
 
 Suppose sampling a starting state is cheap and measuring its response is expensive. An earlier study drew m independent states from P and measured all of them. You want one state drawn from Q and its response. Both methods here can reuse an old measurement while preserving the marginal distribution of the new experiment.
 
-**Check eligibility first.** Fix Q, the bank size and the decision rule independently of the bank. Use all m original entries, including duplicates. Require independent draws and the same conditional measurement law given each state. A bank filtered by successful outcomes, correlated snapshots or a change in the instrument can break these assumptions. Count spent work separately.
+**Check eligibility first.** Fix Q, the bank size and the decision rule independently of the bank. Use all m original entries, including duplicates. Independent state–response pairs with the same response law as the new experiment given the state suffice. More generally, given **all** the independent states, the response at each index must still have the new experiment's conditional law for its own state. Keep selection randomness independent of the measurements. A bank filtered by success, correlated snapshots or a change in the instrument can break these assumptions. Count spent work separately.
 
-**One draw averaged over random banks.** The result need not have law Q given one particular bank. For example, with P = Q and one entry, the algorithm returns that entry every time. To get independent repetitions, use fresh independent banks and randomness. If Q must hold conditionally on a known file, reuse can have probability at most Q of its distinct stored states. For an atomless Q that probability is zero.
+**One draw averaged over random banks.** The result need not have law Q given one particular bank. For example, with P = Q and one entry, `take` returns that entry every time. To get independent repetitions, use fresh independent banks and randomness. If Q must hold conditionally on a known file, reuse can have probability at most Q of its distinct stored states. For an atomless Q that probability is zero.
+
+**Why all states matter.** Let two independent fair bits be the old states, with each response equal to the other bit. Given its own state, either response looks like a fair bit. Request state 1 with an independent fair response. Both `take` and `bounded` with C = 2 always return the right state. But only bank (1,1) returns an old 1, and only (0,0) draws a fresh response. The probability of returning a 1 is 3/8 instead of 1/2.
 
 ## Try it
 
