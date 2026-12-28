@@ -55,6 +55,14 @@ class CompletionTests(unittest.TestCase):
                 self.assertTrue(all(r.adverse[i]==r.best[i]==v for i,v in seen.items()))
                 self.assertEqual(r.decision, "reject" if 3*opt>variance(g) else "open")
 
+    def test_repeated_knots(self):
+        # Multiple coincident fixed endpoints on each side of an interior root.
+        g = [0,0,0,0,0,0]
+        y = {0:0,1:0,2:1,3:1}
+        r = audit(g, y, 2, 3, domain="unit")
+        self.assertEqual(r.best, (0,0,1,1,F(1,2),F(1,2)))
+        self.assertEqual(r.decision, "reject")
+
     def test_equality_and_nonconstant_prediction(self):
         for domain in ("unit","real"):
             self.assertEqual(audit([9]*4, {i:0 for i in range(4)}, 1, 2,

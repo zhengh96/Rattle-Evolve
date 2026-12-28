@@ -32,7 +32,7 @@ def _closest(intervals):
     def slope(c):
         return len(intervals)*c - sum(clip(c))
 
-    knots = sorted({v for pair in intervals for v in pair})
+    knots = sorted(v for pair in intervals for v in pair)
     i = bisect_left(knots, 0, key=slope)
     right = knots[i]
     sr = slope(right)
