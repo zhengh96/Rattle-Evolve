@@ -41,6 +41,6 @@ Its derivative at zero is the gap. A negative derivative allows a small positive
 
 ## Scope and reuse
 
-This is a special case of grouped linear estimation. See [Croci, Willcox and Wright, section 2](https://arxiv.org/abs/2301.07831). The check gives no guarantee for estimated population moments, data-dependent stopping, nonlinear controls, correlated purchases, a ratio estimator, fixed small budgets or other price models. If the full observation lacks cheap channels, the necessity argument can fail. A small archive can substantially overstate predictability. Evaluate frozen choices on separate data and include acquisition and fitting costs.
+This is a special case of grouped linear estimation. See [Croci, Willcox and Wright, section 2](https://arxiv.org/abs/2301.07831). The check gives no guarantee for estimated population moments, data-dependent stopping, nonlinear controls, correlated purchases, a ratio estimator, fixed small budgets or other price models. If a full purchase omits a cheap channel, a negative gap may no longer imply a possible improvement. A small archive can substantially overstate predictability. Evaluate frozen choices on separate data and include acquisition and fitting costs.
 
 To return a correction, supply a redistributable joint example, prices, a failing assertion and an independent calculation. Remove this directory to stop using it. No package installation or data download is required.
