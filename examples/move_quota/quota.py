@@ -1,5 +1,6 @@
 """Bound bidirectional overlap from two event masses and a pooled call quota."""
 from fractions import Fraction as F
+from operator import index
 
 _TOL = F(1, 10**10)
 
@@ -7,9 +8,10 @@ _TOL = F(1, 10**10)
 def _probability(x):
     if type(x) not in (int, F):
         raise TypeError("supply exact integers or fractions")
+    x = F(index(x.numerator), index(x.denominator))
     if not 0 <= x <= 1:
         raise ValueError("probability outside [0, 1]")
-    return F(x)
+    return x
 
 
 def _term(x, y):

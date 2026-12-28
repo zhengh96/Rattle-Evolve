@@ -1,5 +1,6 @@
 """Exact, equal-price launch counts for two equal panels. See README.md."""
 from fractions import Fraction
+from operator import index
 
 
 def _count(x, minimum=0):
@@ -8,15 +9,19 @@ def _count(x, minimum=0):
 
 
 def _probability(x):
-    if type(x) is not Fraction or not 0 < x < 1:
+    if type(x) is not Fraction:
         raise ValueError("use an exact Fraction strictly between zero and one")
+    x = Fraction(index(x.numerator), index(x.denominator))
+    if not 0 < x < 1:
+        raise ValueError("use an exact Fraction strictly between zero and one")
+    return x
 
 
 def pair_risk(a, b, ratio):
     """Worst probability of all high observations for a fixed count pair."""
     _count(a)
     _count(b)
-    _probability(ratio)
+    ratio = _probability(ratio)
     if not a+b:
         return Fraction(1)
     a, b = max(a, b), min(a, b)
@@ -32,7 +37,7 @@ def risk(d, total, ratio, *, conditional=False):
     """
     _count(d, 1)
     _count(total)
-    _probability(ratio)
+    ratio = _probability(ratio)
     if type(conditional) is not bool:
         raise ValueError("conditional must be a boolean")
     n, remainder = divmod(total, d)
@@ -43,7 +48,7 @@ def risk(d, total, ratio, *, conditional=False):
 
 def budget(d, ratio, alpha, *, conditional=False):
     """Minimum total for mean bound / target. See risk for the seed rule."""
-    _probability(alpha)
+    alpha = _probability(alpha)
     low, high = 0, 1
     while risk(d, high, ratio, conditional=conditional) > alpha:
         low, high = high, 2*high

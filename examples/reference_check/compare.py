@@ -2,6 +2,7 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from operator import index
 
 Number = int | Fraction
 
@@ -27,7 +28,7 @@ class Result:
 def exact(value: Number) -> Fraction:
     if type(value) not in (int, Fraction):
         raise ValueError("use integers or Fraction values")
-    return Fraction(value)
+    return Fraction(index(value.numerator), index(value.denominator))
 
 
 def compare(rows: Iterable[Pair], checked: Mapping[str, Number] | None = None) -> Result:
