@@ -25,6 +25,25 @@ class Matching(unittest.TestCase):
         rows = [(2, 2, 0), (2, 2, 0), (2, 2, 1)]
         self.assertEqual(audit(y, rows), Audit(2, 3, F(5, 3), F(20, 9)))
 
+    def test_random_records(self):
+        totals = [F(0)] * 4
+        for y in product(range(2), repeat=3):
+            mass = F(2**y.count(0), 27)
+            table = [[yi if yk else 2 for yk in y] for yi in y]
+            for k, v in enumerate(audit(y, table)):
+                totals[k] += mass*v
+        self.assertEqual(totals, [F(20,9), F(26,9), F(58,27), F(196,81)])
+
+    def test_ambiguous_inputs(self):
+        row = [2, 1, 0]
+        for obj in (dict(enumerate(row)), set(row), bytes(row), bytearray(row)):
+            with self.assertRaises(TypeError):
+                audit(obj, [row]*3)
+            with self.assertRaises(TypeError):
+                audit(row, [row, obj, row])
+        with self.assertRaises(TypeError):
+            audit(row, dict(enumerate([row]*3)))
+
     def test_every_binary_three_run_table(self):
         for entries in product((0, 1), repeat=12):
             y = entries[:3]

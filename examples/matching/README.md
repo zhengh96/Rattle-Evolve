@@ -20,7 +20,11 @@ assert out.shuffle == F(20, 9)
 
 Lower squared loss is better. The chosen plan beats the average shuffle (2 versus 20/9), but loses to a plan from a separate pilot (2 versus 5/3). A shuffle still answers a descriptive question about reassigning this fixed portfolio.
 
+The reversal also occurs in expectation with independent records. Draw three independent bits with probability 1/3 of one. In this synthetic model a pilot reveals its own bit. Choose A on zero and B on one. A always predicts 2. B predicts the evaluated row's bit. Each reference is its own bit. Across the eight possible samples the expected losses in the order above are 20/9, 26/9, 58/27 and 196/81. See `test_random_records`.
+
 ## Supply your own table
+
+Pass ordered iterables of values. Direct mappings, sets and byte buffers are rejected. Iterators cannot be checked for provenance. Explicitly align the run IDs before dropping labels.
 
 Use a separate call for each group of at least three comparable runs. Freeze the rule before evaluation. Let each run choose using only its own pilot and common fixed information. In row i, column k, supply the prediction for i under the action selected on k. Reference j has value y[j]. Supply every entry and keep the same ordering on all axes. Use Python integers or fractions. For stored finite floats, `F.from_float(x)` evaluates the exact stored value. Converting earlier cannot recover lost precision.
 
