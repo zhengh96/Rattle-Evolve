@@ -131,6 +131,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "linkage": {
+    "question": "Can missing links to external references reverse a repeat decision?",
+    "entry": "compare",
+    "requires": "Use triplicates, two fixed pilot priorities per possible pilot (one per policy), a common repeat count and fixed external targets. Each row needs its own catalog record.",
+    "avoid": "Keep row order for ties. Extrema allow every injection consistent with the given values. They do not account for measurement uncertainty, restrictions on matches or future runs."
+  },
   "cut_queries": {
     "question": "Which missing record positions can change a decision across several time cuts?",
     "entry": "plan",
