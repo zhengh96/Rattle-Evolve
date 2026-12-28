@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from itertools import combinations
+from operator import index
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,12 @@ def _negative_direction(d, h, e):
     return 1, -1 if h > 0 else 1
 
 
+def _normalize(x):
+    if type(x) is Q:
+        return Q(index(x.numerator), index(x.denominator))
+    return x
+
+
 def audit(n, weights, cap, steps):
     """Maximize the candidate estimator's coin probability on a 1/steps grid.
 
@@ -36,9 +43,10 @@ def audit(n, weights, cap, steps):
     """
     if type(n) is not int or n < 3 or type(steps) is not int or steps < 1:
         raise ValueError("need integer n >= 3 and positive integer steps")
+    cap = _normalize(cap)
     if type(cap) not in (int, Q) or cap < 1:
         raise ValueError("cap must be an integer or Fraction at least 1")
-    w = tuple(weights)
+    w = tuple(map(_normalize, weights))
     if len(w) != n*(n-1)//2 or any(type(x) not in (int,Q) or x < 0 for x in w):
         raise ValueError("supply a nonnegative exact weight for every pair")
     pairs = list(combinations(range(n),2))

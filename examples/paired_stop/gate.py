@@ -8,6 +8,7 @@ never means approval. See PROOF.md for the exact scope.
 """
 from fractions import Fraction as Q
 import math
+from operator import index
 
 
 def _number(x):
@@ -15,6 +16,8 @@ def _number(x):
         raise TypeError("expected int, finite float or Fraction")
     if type(x) is float and not math.isfinite(x):
         raise ValueError("nonfinite input")
+    if type(x) is Q:
+        return Q(index(x.numerator), index(x.denominator))
     return Q(x)
 
 

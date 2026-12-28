@@ -1,6 +1,7 @@
 """Construct two positive laws with the same importance-weight second moment."""
 from dataclasses import dataclass
 from fractions import Fraction
+from operator import index
 
 
 @dataclass(frozen=True)
@@ -20,9 +21,12 @@ class Witness:
 def _positive(values):
     result = []
     for x in values:
-        if type(x) not in (int, Fraction) or x <= 0:
+        if type(x) not in (int, Fraction):
             raise ValueError("expected positive integers or fractions")
-        result.append(Fraction(x))
+        x = Fraction(index(x.numerator), index(x.denominator))
+        if x <= 0:
+            raise ValueError("expected positive integers or fractions")
+        result.append(x)
     return tuple(result)
 
 
