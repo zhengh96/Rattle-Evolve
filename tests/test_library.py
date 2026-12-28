@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 47)
+        self.assertEqual(len(entries), 48)
         self.assertEqual(entries["allocation"]["entry"], "fit")
         self.assertEqual(entries["flow"]["entry"], "witness")
         from rattle_evolve.examples import EXAMPLES
@@ -120,6 +120,7 @@ class Library(unittest.TestCase):
             "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
                             "A sharp ratio condition for nonintegral totals"],
             "linkage": ["Can missing links reverse a repeat decision?"],
+            "stopped": ["Reusing rejection runs stopped at fixed success counts"],
             "repeat": ["When buying another measurement can hurt"],
         }
         for name, expected in titles.items():

@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
-from . import cut_queries, linkage
+from . import cut_queries, linkage, stopped
 from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
@@ -263,6 +263,12 @@ def _reference() -> None:
     _expect(reference.contains_root(q, q + Q(1, 2**52), a=2, b=1, d=2), True)
 
 
+def _stopped() -> None:
+    sources = [stopped.Stop(1, 2, 1), stopped.Stop(1, 1, 1)]
+    _expect(stopped.replay(sources, 1, lambda n: 0), ((0, 0),))
+    _expect(stopped.replay(sources, 1, lambda n: n - 1), ((1, 0),))
+
+
 def _linkage() -> None:
     c = linkage.compare([(1, 1, 7), (2, 2, 2)], [(0, 0, 3), (2, 2, 2)],
                         [(0, 0, 0), (1, 1, 1)], 1)
@@ -414,6 +420,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "reference": _reference,
     "refresh": _refresh,
     "linkage": _linkage,
+    "stopped": _stopped,
     "repeat": _repeat,
     "reporting": _reporting,
     "retention": _retention,
