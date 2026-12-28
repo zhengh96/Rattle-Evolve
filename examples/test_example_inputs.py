@@ -9,6 +9,7 @@ from paired_stop.gate import witness
 from reference_check.compare import Pair, compare
 from shared_launches.launches import budget, pair_risk, risk
 from reuse.reuse import select, retry
+from matching.matching import audit as audit_matching
 
 
 class Component(int):
@@ -38,6 +39,11 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_matching(self):
+        big = supplied(2**64)
+        out = audit_matching([big]*3, [[supplied(1)]*3]*3)
+        self.assertEqual(out, ((2**64 - 1)**2,)*4)
+
     def test_prepaid(self):
         huge = supplied(2**64)
         self.assertEqual(select([huge, huge]), (F(1, 2), F(1, 2)))
