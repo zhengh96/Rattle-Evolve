@@ -18,6 +18,8 @@ jobs:
           python-version: '3.12'
       - name: Check rational inputs across source examples
         run: python examples/test_example_inputs.py
+      - name: Check pilot choices against separate reference runs
+        run: python examples/matching/test_matching.py
       - name: Check exact reuse and residual draws
         run: python examples/reuse/test_reuse.py
       - name: Check partial measurement prices
