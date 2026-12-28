@@ -161,6 +161,12 @@
     "requires": "Two known target vectors, one or more base predictions and a shared library of additive directions. Use integers or fractions, common coefficients and unweighted squared error.",
     "avoid": "The comparison holds the base fixed. It does not choose a policy for unseen targets. Do not mix incompatible directions or allow the coefficients to change across coordinates."
   },
+  "midpoint": {
+    "question": "Can two stopped samplers supply a new geometric midpoint with fewer fresh draws?",
+    "entry": "sample",
+    "requires": "Independent rejection runs stopped at fixed hit counts, total trials, ordered hits with exact positive (G/M1)/(F/M0) ratios and a fresh iid midpoint sampler.",
+    "avoid": "Keep every batch including those with fresh draws. Do not condition on saved work, reuse trajectories as iid inputs or choose the target from the records."
+  },
   "stopped": {
     "question": "Can stopped rejection runs supply a new mixture without more proposals?",
     "entry": "replay",

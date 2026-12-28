@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**New in 0.3.0rc37.** [Can earlier rejection runs reduce the number of fresh draws at a geometric midpoint?](research/midpoint.md) Keep the stopping counts. Use the supplied reference sampler to buy just the missing draws. Filtering for batches with no purchases can bias the result. Try `python -m rattle_evolve --check midpoint`.
+
 **New in 0.3.0rc36.** [Can you remix independent rejection runs without new proposals?](research/stopped.md) Keep each source's final trial number with its fixed success count, ordered marks and envelope mass. Learn the sharp limit on how many draws this supports and why querying a fixed archive twice does not double the evidence. Try `python -m rattle_evolve --check stopped`.
 
 **New in 0.3.0rc35.** [Can missing links reverse a repeat decision?](research/linkage.md) Compare two ways of buying repeat measurements against external references. One confirmed link can settle the choice even if both policies always report the same value for that row. Try `python -m rattle_evolve --check linkage`.
