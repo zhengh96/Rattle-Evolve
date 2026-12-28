@@ -131,6 +131,12 @@
     "requires": "Provide at least two independent origins for one scalar target law. Freeze each revision without seeing other origins. Use exact rational histograms.",
     "avoid": "Shared ancestry, biased pilots or tuning on other runs invalidate the interpretation. Pairing variance excludes new-run uncertainty."
   },
+  "cut_queries": {
+    "question": "Which missing record positions can change a decision across several time cuts?",
+    "entry": "plan",
+    "requires": "Two ordered streams occupy unknown, independently chosen subsets of equal length schedules. List every triggering cut and remaining count pair.",
+    "avoid": "Coupled schedules, reordering or missing trigger states can invalidate the result. Minimality covers fixed rank comparisons only."
+  },
   "frame_support": {
     "question": "Can aligned state energies rule out a reported single-reference free-energy vector under every common weighting?",
     "entry": "obstruction",
