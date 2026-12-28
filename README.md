@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**New in 0.3.0rc38.** [Can excellent fits disagree about a missing region?](research/likelihood.md) Compare two models on the same observations before spending more on fitting. A synthetic example puts them within 0.0002 natural log units of the optimum, yet one crosses the decision threshold and the other does not. Try `python -m rattle_evolve --check likelihood`.
+
 **New in 0.3.0rc37.** [Can earlier rejection runs reduce the number of fresh draws at a geometric midpoint?](research/midpoint.md) Keep the stopping counts. Use the supplied reference sampler to buy just the missing draws. Filtering for batches with no purchases can bias the result. Try `python -m rattle_evolve --check midpoint`.
 
 **New in 0.3.0rc36.** [Can you remix independent rejection runs without new proposals?](research/stopped.md) Keep each source's final trial number with its fixed success count, ordered marks and envelope mass. Learn the sharp limit on how many draws this supports and why querying a fixed archive twice does not double the evidence. Try `python -m rattle_evolve --check stopped`.
