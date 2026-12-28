@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Verify the shared launch example
+        run: python examples/shared_launches/test_launches.py
       - name: Verify the finite sampler example
         run: python examples/moment_witness/test_witness.py
       - name: Test the installed distribution away from the checkout
