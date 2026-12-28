@@ -11,6 +11,10 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 Both questions remain open. The examples establish what can be checked under stated assumptions. Follow the [comparison and return procedure](research/transfer.md) to test a new use, report a failed transfer or contribute a correction.
 
+## Can two panels share measurements?
+
+[Price a shared launch schedule](examples/shared_launches/README.md) for an action required whenever every score reaches a fixed target. The exact minimum can depend on whether the error limit applies before drawing a schedule or separately to every schedule. The example uses independent synthetic observations and the Python standard library.
+
 ## Check a sampler before discarding its target
 
 An accurate sampler for one task can leave a later measurement undetermined. [Construct two targets with the same sampling summary](examples/moment_witness/README.md) and compare their predictions using exact fractions. Run `python examples/moment_witness/witness.py` from a checkout.
