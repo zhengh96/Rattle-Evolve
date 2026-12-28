@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[Check whether the next work pair can change a screening decision](examples/paired_stop/README.md). For equal-count Bennett pilots that must also survive every paired deletion, a rational witness can rule out all completions. It cannot certify physical accuracy.
+
 [Check whether occasional unrestricted moves could be enough](examples/move_quota/README.md) using two event probabilities. The example budgets both directions together and returns an exact rational interval for the best possible overlap under one local restriction.
 
 [Check the effect of one or two bad predictions](examples/pair_risk/README.md) before ordering new measurements. Even a plan that gives every item the same chance can triple the error variance. The check returns a safe mixing probability and a counterexample at the next grid point.

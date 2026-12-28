@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Verify paired screening certificates
+        run: python examples/paired_stop/test_gate.py
       - name: Verify pooled move quotas
         run: python examples/move_quota/test_quota.py
       - name: Verify the pair sampling risk bound
