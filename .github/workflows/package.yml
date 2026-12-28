@@ -51,6 +51,10 @@ jobs:
           diff -r "$GITHUB_WORKSPACE/tests" verify-env/share/rattle-evolve/tests
           diff -r "$GITHUB_WORKSPACE/research" verify-env/share/rattle-evolve/research
           diff -r "$GITHUB_WORKSPACE/skills" verify-env/share/rattle-evolve/skills
+          odds=verify-env/share/rattle-evolve/examples/conditional_odds
+          diff -r "$GITHUB_WORKSPACE/examples/conditional_odds" "$odds"
+          c++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off "$odds/odds.cpp" -o odds-check
+          "$py" -B "$odds/test_odds.py" ./odds-check
           # A stale checkout must not shadow the installed CLI in child processes.
           mkdir -p shadow/rattle_evolve
           touch shadow/rattle_evolve/__init__.py

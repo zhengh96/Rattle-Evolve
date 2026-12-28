@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**New in 0.3.0rc32.** [Can a finite model settle a rare-state question directly?](examples/conditional_odds/README.md) Bound the odds of one state against all alternatives in a pairwise model. Start with cheap local bounds, then refine selected conditional probabilities. Includes a C++17 kernel, a Python driver and an exhaustive check for small examples.
+
 [How much can an incomplete audit prove?](examples/completion/README.md) Check a fixed prediction before paying for all the new measurements. Get a pair of completions that explain an undecided result, and see why a bounded response alone can fail to resolve it.
 
 [Can a few new measurements improve a historical correction?](examples/split_audit/README.md) Estimate the mean from a uniform sample, then use a complete validation table to compare budgets. A predictor trained on two measurements can help at one budget and hurt at another.
