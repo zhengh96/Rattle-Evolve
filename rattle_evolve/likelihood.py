@@ -2,6 +2,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction as Q
+from math import prod
 
 from ._exact import _fraction
 
@@ -10,11 +11,11 @@ Row = Sequence[int | Q]
 
 @dataclass(frozen=True)
 class Comparison:
-    """Natural log likelihood loss bounds, product TV bound and two max/min spreads."""
+    """Natural log likelihood loss bounds, product TV and two max/min spreads."""
 
     fit_gap: Q
     total_gap: Q
-    tv_bound: Q
+    trial_tv: Q
     fixed_spread: Q
     uniform_spread: Q
 
@@ -78,7 +79,8 @@ def compare(bias: Sequence[Row], weights: Sequence[Row], omitted: Sequence[bool]
     fit = d / (t + d) * m * bits * Q(7, 10)
     extra = [odds * x * columns[0] / y for x, y in zip(added, columns, strict=True)]
     total_gap = fit + t * sum(extra)
-    tv = min(Q(1), t * Q(k - 1, k) * sum(x / (1 + x) for x in extra))
+    # The fixed model dominates the mixture on its entire product support.
+    tv = 1 - prod(1 - Q(k - 1, k) * x / (1 + x) for x in extra) ** t
 
     def spread(row):
         ratios = []

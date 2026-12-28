@@ -16,7 +16,7 @@ class TestLikelihood(unittest.TestCase):
         x = compare(**example())
         self.assertEqual(x.fit_gap,0)
         self.assertEqual(x.total_gap,Q(1,5000))
-        self.assertLess(x.tv_bound,Q(1,10000))
+        self.assertLess(x.trial_tv,Q(1,10000))
         self.assertGreater(x.fixed_spread,250)
         self.assertLess(x.uniform_spread,2)
         self.assertTrue(all(type(y) is Q for y in vars(x).values()))
@@ -33,10 +33,26 @@ class TestLikelihood(unittest.TestCase):
                 layers.append([x/(1+add) for x in vec])
             return [x*y for x,y in product(*layers)]
         p,q = trial(False),trial(True)
-        self.assertLessEqual(sum(abs(a-b) for a,b in zip(p,q))/2,result.tv_bound)
+        self.assertEqual(sum(abs(a-b) for a,b in zip(p,q))/2,result.trial_tv)
         self.assertGreaterEqual(result.total_gap, math.log(1.1*1.9))
         self.assertEqual(p[:2],q[:2])
         self.assertEqual(p[4:6],q[4:6])
+
+    def test_four_draws_three_labels(self):
+        r = compare([(1,1)]*4, [(1,1,1)]*4, [False]*4, (1,2), (1,2,3), Q(1,2))
+        def prob(sequence, uniform):
+            p = Q(1)
+            for i, label in enumerate(sequence):
+                added = Q(1,3) if i < 2 else Q(1,2)
+                if label < 4:
+                    p *= (1-added)/4
+                else:
+                    p *= added/3 if uniform else added * int(label == 4)
+            return p
+        exact = sum(abs(prob(s,True)-prob(s,False)) for s in product(range(7), repeat=4))/2
+        self.assertEqual(r.trial_tv,exact)
+        self.assertEqual(r.fixed_spread,1)
+        self.assertEqual(r.uniform_spread,1)
 
     def test_direct_spread_and_repeated_observations(self):
         data = example()

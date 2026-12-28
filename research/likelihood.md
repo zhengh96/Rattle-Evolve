@@ -16,7 +16,7 @@ r = compare(
 )
 assert r.fit_gap == 0
 assert r.total_gap == F(1, 5000)
-assert r.tv_bound < F(1, 10000)
+assert r.trial_tv < F(1, 10000)
 assert r.uniform_spread < 2 < 250 < r.fixed_spread
 ```
 
@@ -46,7 +46,9 @@ For any matrix W with nonnegative entries, row sums one and column sums T, apply
 
 The second sum is nonpositive by the arithmetic mean bound. If d = max_l (S_l − T) vanishes, take W = p. Otherwise put e = d/(T+d), k_l = (T+d−S_l)/(nd). Each row W_i = (1−e)p_i + e k has the required margins. Convexity of relative entropy bounds the first sum by e M max log(1/p_il). For exact rational arithmetic, the code upper bounds log x for x ≥ 1 by 0.7 times the difference in bit lengths of numerator and denominator plus 0.7. This gives `fit_gap`, an upper bound in natural log units on the entire trial.
 
-For either addition write b_l = odds × new_bias_l / Z_l(q). Old atom probabilities at layer l are multiplied by 1/(1+b_l). This costs exactly T Σ_l log(1+b_l) in log likelihood, bounded by T Σ_l b_l. Adding this upper bound to `fit_gap` gives `total_gap`. The alternatives have identical old atom probabilities. Their one-draw total variation in layer l is (1−1/K)b_l/(1+b_l) for K distinct rotations. A union bound over all draws, capped at one, gives `tv_bound` for the full product laws.
+For either addition write b_l = odds × new_bias_l / Z_l(q). Old atom probabilities at layer l are multiplied by 1/(1+b_l). This costs exactly T Σ_l log(1+b_l) in log likelihood, bounded by T Σ_l b_l. Adding this upper bound to `fit_gap` gives `total_gap`. The alternatives have identical old atom probabilities.
+
+For K distinct new atoms, one draw from the uniform mixture in layer l lands outside the fixed model's support with probability v_l = (1−1/K)b_l/(1+b_l). On the common support, the fixed model assigns at least as much probability to every sequence. Hence the exact total variation distance `trial_tv` is the probability that the mixture ever leaves that support, 1 − (Π_l (1−v_l))^T. The numerator and denominator can grow with T.
 
 These are deterministic statements for the supplied table and model family. Data-dependent selection of a pair does not give a confidence level for a population or an error guarantee on future data. Check directly whether a new observation can distinguish endpoint labels. Repeatedly measuring just the invariant bias vector has the same distribution in the two models.
 
