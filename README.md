@@ -13,6 +13,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[Can a few new measurements improve a historical correction?](examples/split_audit/README.md) Estimate the mean from a uniform sample, then use a complete validation table to compare budgets. A predictor trained on two measurements can help at one budget and hurt at another.
+
 [Did the pilot help choose which work to continue?](examples/matching/README.md) Compare the actual plan to borrowing one from a run separate from both the prediction and its reference. A random shuffle can reverse the conclusion.
 
 [Can a previous run supply one new draw?](examples/reuse/README.md) Compare a certified rejection bound with a sampler that uses exact likelihood ratios. Both require a random bank of independent starts. A fixed collection seen during design needs a different analysis.
