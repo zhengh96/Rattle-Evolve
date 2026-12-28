@@ -11,7 +11,7 @@ class TestQuota(unittest.TestCase):
             self.assertIsInstance(value, (int, F))
             self.assertNotIsInstance(value, bool)
         self.assertLessEqual(lo, hi)
-        self.assertLessEqual(hi - lo, F(1, 10**9))
+        self.assertLessEqual(hi - lo, F(1, 10**10))
         return lo, hi
 
     def encloses(self, expected, *args):
