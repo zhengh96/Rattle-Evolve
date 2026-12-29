@@ -33,6 +33,7 @@ Choose the decision you face and check which evidence you have. Each module link
 |---|---|---|
 | How much variance could matching the starting conditions remove? | [paired_variance](paired_variance.md) | Independent draws after pairing, each using only its own label |
 | Could a step that retains observed scores change signs often enough? | [retained](retained.md) | Equal sign probabilities at stationarity and documented dependence among copies |
+| How often must an event change for a sequence of independent labels? | [label_path](label_path.md) | Distinguish a fixed window, an unlimited stream and a reversible Markov kernel. |
 | Share all simulation blocks or pay for independent draws? | [shared_blocks](shared_blocks.md) | Symmetric statistics of equal numbers of iid blocks with linear extra cost |
 | What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
 | Can the same pair satisfy both sampling budgets? | [budget](budget.md) | Exact population moments and caps on the two weight second moments |

@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from .allocation import fit
 from .shared_blocks import certify
 from .retained import regimes
-from . import reported
+from . import label_path, reported
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -236,6 +236,13 @@ def _paired_variance() -> None:
     _expect((out.independent, out.residual, out.mismatch, out.minimum),
             (Q(9, 4), Q(1, 2), Q(3, 4), Q(5, 4)))
     _expect(out.pairs, ((0, 1, Q(1, 2)), (1, 1, Q(1, 4)), (1, 0, Q(1, 4))))
+
+
+def _label_path() -> None:
+    d = Q(1, 2)
+    _expect(label_path.finite(d, 3), Q(0))
+    _expect(label_path.stationary(d), Q(1, 12))
+    _expect(label_path.reversible(d), Q(1, 4))
 
 
 def _reported() -> None:
@@ -498,6 +505,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "profile_box": _profile_box,
     "reference": _reference,
     "refresh": _refresh,
+    "label_path": _label_path,
     "linkage": _linkage,
     "likelihood": _likelihood,
     "midpoint": _midpoint,

@@ -1,0 +1,125 @@
+"""Lower bounds on event changes for fair labels or a fixed unknown label bias.
+
+Read research/label_path.md before interpreting a bound. Each routine returns
+a necessary expected fraction of changes, never a sufficient sampling test.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import ceil, comb, isqrt
+
+
+def _probability(value, high=1):
+    if type(value) is int:
+        value = Q(value)
+    if (type(value) is not Q or type(value.numerator) is not int
+            or type(value.denominator) is not int or not 0 <= value <= high):
+        raise ValueError("expected a probability in range as a built-in int or exact Fraction")
+    return value
+
+
+def stationary(d, *, epsilon=0):
+    """Stationary path of arbitrary length with label-history error at most epsilon.
+
+    At epsilon=0 this is sharp given only a lower bound d on E[X_t L_t].
+    Do not use this limit if only a finite window has the stated guarantee.
+    """
+    d = _probability(d)
+    e = _probability(epsilon, Q(1, 2))
+    gap = d - 2*e
+    if gap <= 0:
+        return Q(0)
+    k = max(1, ceil(2/gap) - 2)
+    return max(d - Q(1, 2) - e, (gap - Q(1, k+1))/k)
+
+
+@lru_cache(maxsize=128)
+def _score(n, k):
+    """Expected best offline agreement minus k per change over n fair signs."""
+    # Keys are clipped differences between the two optimal ending scores.
+    # Counts and the sum of twice the running midpoint are integers.
+    counts = {0: 1}
+    twice = 0
+    for _ in range(n):
+        nxt = {}
+        twice *= 2
+        for z, count in counts.items():
+            for w in (z-2, z+2):
+                key = max(-k, min(w, k))
+                twice += count * (abs(w) - abs(key))
+                nxt[key] = nxt.get(key, 0) + count
+        counts = nxt
+    twice += sum(abs(z)*count for z, count in counts.items())
+    return Q(twice, 2**(n+1))
+
+
+def finite(d, n, *, epsilon=0):
+    """Lower bound on the expected fraction of changes over n-1 transitions.
+
+    Require E[X_t L_t] >= d at every time. The probability of label +1
+    given every observed label history must be within epsilon of 1/2.
+    No hidden-state Markov assumption. Use modest n (hundreds to thousands).
+    """
+    d = _probability(d)
+    e = _probability(epsilon, Q(1, 2))
+    if type(n) is not int or n < 2:
+        raise ValueError("n must be a built-in integer of at least two")
+    gap = d - 2*e
+    pair = max(Q(0), d - Q(1, 2) - e)
+    # A constant sign chosen after seeing the string scores E|sum L_i|.
+    if gap <= 0 or gap <= Q(comb(n-1, (n-1)//2), 2**(n-1)):
+        return pair
+
+    def bound(k):
+        return (n*gap - _score(n, k))/(k*(n-1))
+
+    # n*gap - score is concave in k. Once its ratio to k stops
+    # increasing, no later ratio is higher. k >= n forces a constant optimum.
+    # Bracket the first nonpositive difference before binary search.
+    lo = hi = 1
+    while hi < n and bound(hi+1) > bound(hi):
+        lo, hi = hi+1, min(n, 2*hi)
+    while lo < hi:
+        mid = (lo+hi)//2
+        if bound(mid+1) > bound(mid):
+            lo = mid+1
+        else:
+            hi = mid
+    return max(pair, bound(lo))
+
+
+def uncertain_bias(delta, n, *, minimum):
+    """Finite bound when the fixed iid label probability is in [minimum, 1-minimum].
+
+    Delta bounds the conditional event probability difference from below
+    at every time, with the same orientation. This is not a product moment
+    for imbalanced labels. Assumes both signs have positive probability.
+    """
+    delta = _probability(delta)
+    a = _probability(minimum, Q(1, 2))
+    if type(n) is not int or n < 2:
+        raise ValueError("n must be a built-in integer of at least two")
+    pair = max(Q(0), 2*(1-a)*(a+delta-1))
+    mass = 2*n*a
+    net = mass*delta - Q(1, 4)
+    if net <= 0:
+        return pair
+    # After thinning to fair labels, an analytic upper bound on the score
+    # gives a lower bound whose forward difference has sign 2*mass/(k+2)-net.
+    k = min(n, max(1, ceil(2*mass/net)-2))
+    return max(pair, (net - mass/(k+1) - Q(k, 4))/(k*(n-1)))
+
+
+def reversible(d, *, lag_two_upper=0):
+    """Stationary reversible Markov kernel, fair labels, zero lag-one moment.
+
+    lag_two_upper bounds E[L_t L_(t+2)] from above. The default requires
+    zero lag-two moment. Round the square root up to protect the lower bound.
+    """
+    d = _probability(d)
+    r = _probability(lag_two_upper)
+    a = (1-d*d)*r
+    scale = 10**15
+    square = a.numerator*a.denominator*scale**2
+    s = isqrt(square)
+    upper = Q(s + int(s*s != square), a.denominator*scale)
+    return max(Q(0), d - Q(1, 2), (d-upper)/2)
