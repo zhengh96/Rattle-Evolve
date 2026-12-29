@@ -10,6 +10,7 @@ Choose the decision you face and check which evidence you have. Each module link
 | Did the calculator respond when I changed a setting? | [carryover](carryover.md) | Compare both switch directions with fresh starts. Use four independent sessions and eight vector readings. |
 | Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
 | How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
+| Can an MBAR fit lose precision on an extreme energy row? | [fit_stress](fit_stress.md) | Test offsets and weights against six known solutions before using the solver. |
 | How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |
 | Can changing frame weights recover the reported free energies? | [frame_support](frame_support.md) | A contradiction rules out all common weights on aligned frames. Separate weights for each state need a different test. |
 | Are the forward and reverse averages compatible? | [tilt](tilt.md) | Requires simultaneous bounds on four population moments |

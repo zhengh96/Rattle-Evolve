@@ -89,6 +89,12 @@
     "requires": "Fix the binary reference and all free information. For each fixed input require the risk bound on every current labeling. One query reveals one label. Always accept when all checked labels agree. You may abstain on a discrepancy.",
     "avoid": "Use the whole randomized mixture, then uniform draws within each reference class. The false acceptance limit is unconditional. It does not bound the number of wrong rows."
   },
+  "fit_stress": {
+    "question": "Can an MBAR solver lose ordinary differences in a row containing one extreme reduced potential?",
+    "entry": "check",
+    "requires": "A callable returning state offsets and sample-by-state weights for one sample per state. The six synthetic panels need no simulation.",
+    "avoid": "Passing a finite stress test cannot certify an arbitrary fit or equilibrium. Check actual, unmodified inputs separately."
+  },
   "fixed_truth": {
     "question": "Can repeated estimates rule out a 95% accuracy claim before a reference is available?",
     "entry": "first_rejection",
