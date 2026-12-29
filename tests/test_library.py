@@ -56,6 +56,26 @@ class Library(unittest.TestCase):
                 self.assertIn(item["avoid"], detail.stdout)
                 self.assertIn("#", detail.stdout)
 
+    def test_preview_links_each_catalog_entry_once(self):
+        from rattle_evolve.__main__ import _GUIDES, guide
+
+        result = invoke("--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        entries = json.loads(result.stdout)["capabilities"]
+        expected = [f"[{name}]({_GUIDES.get(name, (name,))[0]}.md)" for name in entries]
+        links = []
+        for block in guide("preview").split("\n\n"):
+            lines = block.splitlines()
+            if not lines or lines[0] != "| Question | Module | Essential distinction |":
+                continue
+            self.assertEqual(lines[1], "|---|---|---|")
+            for row in lines[2:]:
+                question, link, distinction = (cell.strip() for cell in row.strip("|").split("|"))
+                self.assertTrue(question.endswith("?") and distinction, row)
+                links.append(link)
+        self.maxDiff = None
+        self.assertCountEqual(links, expected)
+
     def test_paired_entry_discoverable_without_scanning_guide(self):
         from inspect import signature
         from rattle_evolve.pooling import paired_excess
