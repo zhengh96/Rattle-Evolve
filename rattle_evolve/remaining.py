@@ -29,7 +29,7 @@ def first_rejection(
     stake: Number = 1,
     cells: int = 128,
 ) -> int | None:
-    """Return the first prefix rejecting a bound on residual variance, or None.
+    """Return the first prefix rejecting a bound on the variance of the conditional mean, or None.
 
     Test Var(E[Y|W]) <= fraction * Var(Y). Each forecast series must use
     only earlier data and the current retained information W. Fix all rules
