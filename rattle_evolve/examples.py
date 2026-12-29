@@ -243,6 +243,9 @@ def _label_path() -> None:
     _expect(label_path.finite(d, 3), Q(0))
     _expect(label_path.stationary(d), Q(1, 12))
     _expect(label_path.reversible(d), Q(1, 4))
+    _expect(label_path.count_changes(1, 31, minimum=d, variance_upper=1), Q(450, 31))
+    _expect(label_path.motion_ratio(31, minimum=d, variance_upper=7), Q(4, 31))
+    _expect(label_path.variance_floor(0, 31, minimum=d), Q(7))
 
 
 def _reported() -> None:

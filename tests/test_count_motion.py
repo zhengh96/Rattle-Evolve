@@ -10,16 +10,16 @@ class CountMotion(unittest.TestCase):
     def test_units_and_tangent(self):
         args = dict(minimum=Q(1, 2), variance_upper=1)
         # delta=1. A trajectory with n-1 observed transitions.
-        self.assertEqual(count_changes(1, 31, **args), 30 * Q(15, 32))
+        self.assertEqual(count_changes(1, 31, **args), Q(450,31))
         self.assertEqual(count_changes(Q(1, 4), 31, **args), 0)
         self.assertEqual(count_changes(1, 31, blocks=31, **args), 0)
         self.assertEqual(motion_ratio(31, blocks=31, **args), 0)
         self.assertEqual(variance_floor(0, 31, minimum=Q(1, 2), blocks=31), 0)
         self.assertEqual(variance_floor(0, 31, minimum=Q(1, 2)), 7)
         # Four times the intercept is the branch point in the inverse.
-        self.assertEqual(variance_floor(Q(1, 8), 31, minimum=Q(1, 2)), 7)
-        self.assertEqual(variance_floor(Q(1, 2), 31, minimum=Q(1, 2)), Q(5, 2))
-        self.assertEqual(motion_ratio(31, minimum=Q(1, 2), variance_upper=7), Q(1,8))
+        self.assertEqual(variance_floor(Q(4,31), 31, minimum=Q(1,2)), 7)
+        self.assertEqual(variance_floor(Q(1,2), 31, minimum=Q(1,2)), Q(2495,961))
+        self.assertEqual(motion_ratio(31, minimum=Q(1,2), variance_upper=7), Q(4,31))
         self.assertEqual(motion_ratio(31, minimum=Q(1, 2), variance_upper=8), 0)
         self.assertGreater(motion_ratio(31, **args), Q(9, 10))
         for n, blocks in ((3, 1), (31, 1), (31, 2), (101, 7)):
@@ -61,6 +61,17 @@ class CountMotion(unittest.TestCase):
         actual = Q(sum(flips),len(flips))
         self.assertGreater(count_changes(1,n,minimum=Q(1,2),variance_upper=0),actual)
         self.assertGreater(variance_floor(2*actual/(n-1),n,minimum=Q(1,2)),0)
+
+    def test_antithetic_starts_break_the_assumption(self):
+        # Each length-50 block has an identity kernel. Opposite starts
+        # make the total count constant without moving inside either block.
+        paths = [([x]*50, [1-x]*50) for x in (0,1)]
+        self.assertTrue(all(sum(left)+sum(right)==50 for left,right in paths))
+        self.assertGreater(count_changes(1,100,minimum=Q(1,2),variance_upper=0,blocks=2),0)
+
+    def test_installed_guide(self):
+        from rattle_evolve.__main__ import guide
+        self.assertIn("variance_floor",guide("label_path"))
 
     def test_treat_as_bounds(self):
         for bad in (True, -1, 0.5, float('nan'), '1'):

@@ -11,6 +11,7 @@ from . import __version__
 
 _GUIDES = {
     "conditional": ("conditional-root",),
+    "label_path": ("label_path", "count_motion"),
     "profile_box": ("balanced-minimum", "fractional-minimum"),
     "repeat": ("repeat-value",),
 }

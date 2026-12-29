@@ -141,9 +141,19 @@ def _terms(n, blocks, minimum):
     if type(blocks) is not int or not 1 <= blocks <= n:
         raise ValueError("expected 1 to n fixed, nonempty blocks")
     a = _probability(minimum, Q(1, 2))
-    transitions = n - blocks
-    slope = 4*a*(1-a)*(transitions+1)/n
-    return transitions, slope, Q(blocks, n+blocks)
+    # Use V <= sum(n_i - 1/n_i), D = B - B^2/n and
+    # sum((n_i - 1/n_i)*F_i) <= U*F. See the proof for monotonicity.
+    longest = n - blocks + 1
+    correction = Q(blocks**2, n)
+    v = n - correction
+    u = n * (1 - Q(1, longest**2))
+    return 4*a*(1-a)*v*v, v, u, blocks - correction
+
+
+def _quadratic(n, blocks, minimum, variance_upper):
+    weight, v, u, offset = _terms(n, blocks, minimum)
+    upper = _nonnegative(variance_upper)
+    return (weight/(v+u*upper) if v else Q(0)), offset
 
 
 def count_changes(delta, n, *, minimum, variance_upper, blocks=1):
@@ -155,9 +165,8 @@ def count_changes(delta, n, *, minimum, variance_upper, blocks=1):
     Var(total label count)/(n*p*(1-p)) above. See research/count_motion.md.
     """
     gap = _probability(delta)
-    u, slope, offset = _terms(n, blocks, minimum)
-    k = slope/(1+_nonnegative(variance_upper))
-    return u * max(Q(0), k*gap*gap-offset)
+    k, offset = _quadratic(n, blocks, minimum, variance_upper)
+    return max(Q(0), k*gap*gap-offset)
 
 
 def motion_ratio(n, *, minimum, variance_upper, blocks=1):
@@ -167,15 +176,14 @@ def motion_ratio(n, *, minimum, variance_upper, blocks=1):
     the integral of the excess absolute conditional CDF gap over one half.
     The denominator uses n-1 even when there are several blocks.
     """
-    u, slope, offset = _terms(n, blocks, minimum)
-    k = slope/(1+_nonnegative(variance_upper))
-    if not u or k < 4*offset:
+    k, offset = _quadratic(n, blocks, minimum, variance_upper)
+    if k < 4*offset:
         return Q(0)
     # Round the nonnegative root down. Keep the rational term exact.
     a = k*(k-4*offset)
     scale = 1 << 64
     root = Q(isqrt(a.numerator*a.denominator*scale**2), a.denominator*scale)
-    return (k+root)*u/(n-1)
+    return (k+root)/(n-1)
 
 
 def variance_floor(ratio_upper, n, *, minimum, blocks=1):
@@ -185,10 +193,10 @@ def variance_floor(ratio_upper, n, *, minimum, blocks=1):
     upper bound on expected within-block total variation divided by (n-1)*J.
     Invert the exact quadratic certificate, before square-root rounding.
     """
-    u, slope, offset = _terms(n, blocks, minimum)
+    weight, v, u, offset = _terms(n, blocks, minimum)
     ratio = _nonnegative(ratio_upper)
     if not u:
         return Q(0)
-    c = ratio*(n-1)/u
+    c = ratio*(n-1)
     limit = 4*offset if c <= 4*offset else c*c/(2*(c-2*offset))
-    return max(Q(0), slope/limit-1)
+    return max(Q(0), (weight/limit-v)/u)

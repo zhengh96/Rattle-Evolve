@@ -17,6 +17,8 @@ Each result bounds the expected fraction of adjacent observations at which X mus
 
 ## Choosing the assumptions
 
+If you only have a variance guarantee on the **total** label count, see the [finite variance and motion calculation](count_motion.md). It allows correlated labels in stationary reversible chains and accounts for fixed restart schedules. Its units differ from the single-event fractions below.
+
 - Use `finite(d, n, epsilon=0)` for n labels. At every time require E[XL] ≥ d for the same signed event. Given each past label string of positive probability, including the empty history, require the next plus probability to lie within epsilon of one half. The rate denominator is n−1.
 - If the label probability is unknown but fixed and the labels are iid, use `uncertain_bias(delta, n, minimum=a)` with an interval [a, 1−a]. Use a guaranteed conditional event probability difference for delta. Do not pass a bound on a product moment without checking marginal balance. For example, `uncertain_bias(Q(1, 2), 750, minimum=Q(1, 4))` gives a positive lower bound even when the single-step bound is zero.
 - Use `stationary(d, epsilon=0)` for a stationary process with the conditional guarantee of `finite` for arbitrarily long strings. This is exact at zero epsilon when only the scalar agreement is specified.
