@@ -285,6 +285,8 @@ def _reported() -> None:
     conflict = reported.solve(rows)
     _expect(isinstance(conflict, reported.Conflict), True)
     reported.verify(rows, conflict)
+    packed = reported.pack_conflicts(rows[:2], rows[2:])
+    _expect(reported.verify_packing(rows[:2], rows[2:], packed), (0, 0))
 
 
 def _retained() -> None:

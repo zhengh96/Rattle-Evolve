@@ -105,3 +105,79 @@ def solve(rows: Iterable[Row]) -> Assignment | Conflict:
             u, direction = parent[u]
             trail.append(direction)
     raise ArithmeticError("relaxation did not produce a certificate")
+
+
+class Packing(NamedTuple):
+    """A feasible table and walks that must miss distinct target rows."""
+
+    witness: Assignment
+    conflicts: tuple[Conflict, ...]
+
+
+class Bounds(NamedTuple):
+    lower: int
+    upper: int
+
+
+def _scope(required, targets):
+    rows = required + targets
+    links, names = _links(rows) if rows else ({}, set())
+    return links, names, {row[0] for row in targets}
+
+
+def _consume(links, names, targets, unused, conflict):
+    if type(conflict) is not Conflict:
+        raise ValueError("expected a signed conflict")
+    _check(links, names, conflict)
+    charged = {key for key, _ in conflict.steps} & targets
+    if not charged:
+        raise ValueError("required rows are inconsistent")
+    if not charged <= unused:
+        raise ValueError("a target occurs in more than one conflict")
+    unused.difference_update(charged)
+
+
+def verify_packing(required: Iterable[Row], targets: Iterable[Row], proof: Packing) -> Bounds:
+    """Certify bounds on the most target rows that can hold on one scale.
+
+    No search is performed. The witness must cover all named items and
+    satisfy every required row. Each target counts once, even if repeated
+    within one walk. Required rows may recur across walks.
+    """
+    hard, goals = list(required), list(targets)
+    links, names, ids = _scope(hard, goals)
+    if (type(proof) is not Packing or type(proof.conflicts) is not tuple
+            or type(proof.witness) is not Assignment):
+        raise ValueError("expected an assignment and a tuple of conflicts")
+    _check({k: v for k, v in links.items() if k[0] not in ids}, names, proof.witness)
+    values = proof.witness.values
+    lower = sum(lo <= values[a] - values[b] <= hi for _, a, b, lo, hi in goals)
+    unused = ids.copy()
+    for conflict in proof.conflicts:
+        _consume(links, names, ids, unused, conflict)
+    return Bounds(lower, len(ids) - len(proof.conflicts))
+
+
+def pack_conflicts(required: Iterable[Row], targets: Iterable[Row], *,
+                   initial: Iterable[Conflict] = ()) -> Packing:
+    """Greedily collect conflicts that share no target IDs, starting from optional seeds.
+
+    IDs must be unique across both inputs. Infeasible required rows raise
+    ValueError. Use verify_packing to get the achieved count and the upper
+    bound. An open gap is possible and depends on order and seeds.
+    """
+    hard, goals = list(required), list(targets)
+    links, names, ids = _scope(hard, goals)
+    unused = ids.copy()
+    conflicts = list(initial)
+    for conflict in conflicts:
+        _consume(links, names, ids, unused, conflict)
+    while True:
+        rows = hard + [row for row in goals if row[0] in unused]
+        answer = solve(rows) if rows else Assignment({})
+        if isinstance(answer, Assignment):
+            values = dict.fromkeys(sorted(names), 0)
+            values.update(answer.values)
+            return Packing(Assignment(values), tuple(conflicts))
+        _consume(links, names, ids, unused, answer)
+        conflicts.append(answer)

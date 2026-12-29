@@ -6,7 +6,7 @@ Choose the decision you face and check which evidence you have. Each module link
 
 | Question | Module | Essential distinction |
 |---|---|---|
-| Can one scale reproduce the stated pair differences? | [reported](reported.md) | Preserve exactly the requested comparisons, including repeats. Record which corrections can be shared. |
+| How many requested differences can one scale reproduce? | [reported](reported.md) | Separate required rows from optional targets. Check the witness and the disjoint conflicts. |
 | Did the calculator respond when I changed a setting? | [carryover](carryover.md) | Compare both switch directions with fresh starts. Use four independent sessions and eight vector readings. |
 | Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
 | How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
