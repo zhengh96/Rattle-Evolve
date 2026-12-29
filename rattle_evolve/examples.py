@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
-from . import cut_queries, likelihood, linkage, midpoint, stopped
+from . import carryover, cut_queries, likelihood, linkage, midpoint, stopped
 from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
@@ -263,6 +263,19 @@ def _reference() -> None:
     _expect(reference.contains_root(q, q + Q(1, 2**52), a=2, b=1, d=2), True)
 
 
+def _carryover() -> None:
+    def session():
+        seen = []
+        def read(setting):
+            seen.append(setting)
+            return [5, seen[0]]
+        return read
+    result = carryover.probe(session, (0, 0))
+    _expect((result.forward, result.reverse), ("previous", "previous"))
+    clean = carryover.probe(lambda: lambda setting: (5, setting), (0, 0))
+    _expect((clean.forward, clean.reverse), ("requested", "requested"))
+
+
 def _likelihood() -> None:
     r = likelihood.compare([(1, Q(1, 3)), (1, 3)], [(999999999, 1), (999999, 1)],
                            [False, True], (1, 1), (999999999, 1), Q(1, 10000))
@@ -401,6 +414,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "avoidance": _avoidance,
     "bar": _bar,
     "budget": _budget,
+    "carryover": _carryover,
     "conditional": _conditional,
     "proposal": _proposal,
     "clean": _clean,

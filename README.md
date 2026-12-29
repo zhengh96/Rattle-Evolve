@@ -11,6 +11,10 @@ Can one scientific agent pass a capability to another agent that can choose it, 
 
 Both questions remain open. The examples establish what can be checked under stated assumptions. Follow the [comparison and return procedure](research/transfer.md) to test a new use, report a failed transfer or contribute a correction.
 
+## Can I trust a calculation after changing settings?
+
+**New in 0.3.0rc39.** [Test for carryover](research/carryover.md) with a fixed input, two settings and eight readings. Check both directions against fresh starts before relying on an apparent lack of response. Run `python -m rattle_evolve --check carryover` for a synthetic example.
+
 ## Should I reuse a sampling plan?
 
 **New in 0.3.0rc38.** [Can excellent fits disagree about a missing region?](research/likelihood.md) Compare two models on the same observations before spending more on fitting. A synthetic example puts them within 0.0002 natural log units of the optimum, yet one crosses the decision threshold and the other does not. Try `python -m rattle_evolve --check likelihood`.
