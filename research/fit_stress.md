@@ -22,7 +22,7 @@ for result in check(fit):
 
 Use 3 to 64 states, with 11 by default. Each row is one sample from the state with the same index. Columns are states. The solver returns the dimensionless shifts and sample-by-state weights in that order. Both are converted to binary64. Offsets may have a common additive constant. A solver that explicitly abstains may return None. Malformed output and solver exceptions interrupt the check. Run only an adapter you trust.
 
-A pass requires the largest absolute error in any pairwise shift difference and any weight to be at most 1e-10. The check is a numerical regression test. It does not establish a physical tolerance, convergence of a simulation, or accuracy on other tables. The package's command-line self-check uses a synthetic solution, so run your actual adapter too.
+A pass requires the largest absolute error in any pairwise shift difference and any weight to be at most 1e-10. The tool accepts real numeric scalars, compares the binary64 outputs to the numerical reference using exact fractions and rounds only the reported errors. A contrast error too large for binary64 displays as infinity and fails. The check is a numerical regression test. It does not establish a physical tolerance, convergence of a simulation, or accuracy on other tables. The package's command-line self-check uses a synthetic solution, so run your actual adapter too.
 
 ## Why two spacings?
 

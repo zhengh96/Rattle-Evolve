@@ -1,4 +1,5 @@
 import math
+import sys
 import unittest
 
 from rattle_evolve.fit_stress import check
@@ -17,6 +18,27 @@ def direct(u, *, fixed=False):
 
 
 class Stress(unittest.TestCase):
+    def test_reject_lossy_nonreal_conversion(self):
+        class Coercible(complex):
+            def __float__(self):
+                return self.real
+
+        def nonreal(u):
+            f,p = direct(u)
+            p[1][1] = Coercible(p[1][1], 1)
+            return f,p
+        with self.assertRaises(ValueError):
+            check(nonreal)
+
+    def test_exact_comparison_before_display_rounding(self):
+        def shifts(u):
+            return [1.e-10, -1.e-29] + [0.]*(len(u)-2), direct(u)[1]
+        self.assertEqual(check(shifts)[-1].status,'fail')
+        def extreme(u):
+            a=sys.float_info.max
+            return [a,-a]+[0.]*(len(u)-2), direct(u)[1]
+        self.assertTrue(all(r.status=='fail' for r in check(extreme)))
+
     def test_size_and_gauge(self):
         for n in [3,4,11,64]:
             results=check(direct,states=n)

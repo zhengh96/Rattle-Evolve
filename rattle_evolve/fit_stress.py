@@ -1,6 +1,8 @@
 """Paired analytic controls for an equal-count multistate equilibrium fit."""
 import math
 from fractions import Fraction
+from numbers import Real
+import sys
 from typing import NamedTuple
 
 
@@ -25,7 +27,10 @@ def _panel(k, high, step):
 
 
 def _vector(row, k):
-    v = tuple(map(float, row))
+    items = tuple(row)
+    if any(isinstance(t, bool) or not isinstance(t, Real) for t in items):
+        raise ValueError("expected real numeric values")
+    v = tuple(map(float, items))
     if len(v) != k or not all(map(math.isfinite, v)):
         raise ValueError("expected one finite real value per state")
     return v
@@ -56,9 +61,11 @@ def check(fit, *, states: int = 11) -> tuple[Result, ...]:
             # Subtract in exact dyadics so a huge common offset in the result
             # cannot erase the known contrast in the checker itself.
             errors = [Fraction(f[i]) - Fraction(offsets[i]) for i in range(states)]
-            contrast = float(max(errors) - min(errors))
-            weight = max(abs(x - expected[(j-i) % states])
+            contrast = max(errors) - min(errors)
+            ref = tuple(map(Fraction, expected))
+            weight = max(abs(Fraction(x) - ref[(j-i) % states])
                          for i, row in enumerate(w) for j, x in enumerate(row))
-            status = "pass" if max(contrast, weight) <= 1.e-10 else "fail"
-            out.append(Result(high, step, status, contrast, weight))
+            status = "pass" if max(contrast, weight) <= Fraction(1, 10**10) else "fail"
+            display = math.inf if contrast > sys.float_info.max else float(contrast)
+            out.append(Result(high, step, status, display, float(weight)))
     return tuple(out)
