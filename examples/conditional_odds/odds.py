@@ -84,7 +84,7 @@ def choose(sizes, g, bias, edges, queries):
     def softmin(u):
         best = min(u)
         w = [math.exp(best-x) for x in u]
-        total = sum(w)
+        total = math.fsum(w)
         return [x/total for x in w]
 
     q = list(map(softmin, score))
@@ -92,7 +92,7 @@ def choose(sizes, g, bias, edges, queries):
         costs = [list(v) for v in score]
         for (i, j), block in edges.items():
             for x, values in enumerate(block):
-                costs[i][x] += sum(float(e)*p for e, p in zip(values, q[j]))
+                costs[i][x] += math.fsum(float(e)*p for e, p in zip(values, q[j]))
         q = [[(a+b)/2 for a, b in zip(prior, softmin(cost))]
              for prior, cost in zip(q, costs)]
     order = []

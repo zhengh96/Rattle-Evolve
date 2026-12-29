@@ -1,11 +1,11 @@
 """Choose a common proportional discount and return exact feasible weights."""
 from collections.abc import Iterable
 from fractions import Fraction
-from typing import NamedTuple
+from typing import NamedTuple, TypeAlias
 
 from ._exact import _fraction
 
-type Number = int | Fraction
+Number: TypeAlias = int | Fraction
 
 
 class Allocation(NamedTuple):

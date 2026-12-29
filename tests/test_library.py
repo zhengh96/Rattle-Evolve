@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import tomllib
 import unittest
 
 import rattle_evolve
@@ -21,6 +20,10 @@ class Library(unittest.TestCase):
     def test_runtime_version_matches_distribution(self):
         root = Path(rattle_evolve.__file__).resolve().parents[1]
         if (root / "pyproject.toml").is_file():
+            if sys.version_info < (3, 11):
+                import tomli as tomllib
+            else:
+                import tomllib
             with (root / "pyproject.toml").open("rb") as stream:
                 expected = tomllib.load(stream)["project"]["version"]
         else:

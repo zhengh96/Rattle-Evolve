@@ -2,11 +2,12 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction as Q
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Rows = Iterable[Iterable[int | Q]]
-type Vector = tuple[Q, ...]
+Rows: TypeAlias = Iterable[Iterable[int | Q]]
+Vector: TypeAlias = tuple[Q, ...]
 
 
 @dataclass(frozen=True)

@@ -1,10 +1,11 @@
 """Compare one Metropolis–Hastings move with redrawing a finite label."""
 from collections.abc import Iterable
 from fractions import Fraction as Q
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Row = Iterable[int | Q]
+Row: TypeAlias = Iterable[int | Q]
 
 
 def _exact(value: int | Q) -> Q:

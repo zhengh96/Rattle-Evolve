@@ -3,10 +3,11 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Number = int | Fraction
+Number: TypeAlias = int | Fraction
 
 
 @dataclass(frozen=True)

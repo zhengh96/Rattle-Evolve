@@ -3,12 +3,13 @@
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import product
+from typing import TypeAlias
 
 from ._exact import _fraction
 
 Number = int | Fraction
-type Pair = list[Number] | tuple[Number, Number]
-type Reports = list[Pair] | tuple[Pair, Pair, Pair, Pair]
+Pair: TypeAlias = list[Number] | tuple[Number, Number]
+Reports: TypeAlias = list[Pair] | tuple[Pair, Pair, Pair, Pair]
 
 
 @dataclass(frozen=True)
