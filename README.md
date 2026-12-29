@@ -8,6 +8,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
+| Repeated labels and a partially retained environment | [Bound how often a distinguishing event must change](research/label_path.md) | Independent labels over a short window need not stay independent over a long run. |
 | Differences reported for selected pairs | [Check whether one scale fits them all](research/reported.md) | [Changing which pairs count](skills/check-reported-pairs/SKILL.md) can reverse a verdict. |
 | A calculator and two settings | [Probe whether call order affects the result](research/carryover.md) | An unchanged response can have a physical explanation. |
 | Runs with restarts | [Bound the fraction of original starts with no hit in a fixed window](research/roster.md) | An independent start need not be equilibrated. |
