@@ -71,3 +71,42 @@ Give one (work, status) pair per attempt. True means hit, False means miss, None
 Each forward contribution decreases with its own work. Each signed reverse contribution increases. To minimize the score, assign the remaining forward hits to the largest available forward works and reverse hits to the smallest available reverse works. Reverse these choices for the maximum. The assignments are attainable when only the retained flags and totals constrain the links. Additional constraints such as shared path identities may exclude them, in which case the bounds still enclose the scores but the extreme examples may be infeasible.
 
 The two results enclose separately scaled scores. Compare signs, never their raw magnitudes. A positive lower bound on the minimum puts all roots below $d$. A negative upper bound on the maximum puts all roots above $d$. Certified opposite signs as in the example demonstrate ambiguity. An enclosure touching zero can also mean equality or insufficient arithmetic precision. Increase `bits` for an unresolved numerical sign before spending on new observations. Sorting costs $O(N\log N)$ comparisons, followed by at most two calls to the same rational kernel used for ordinary BAR. No sampling error bound is implied.
+
+## Before changing the starting label
+
+Suppose a forward switch starts at equilibrium and chooses one of K exchangeable molecules to decouple. Could choosing by geometry instead of uniformly give adequate path overlap without changing any dynamics? A quick screen needs neither a free energy estimate nor a fitted selector.
+
+```python
+from fractions import Fraction
+from rattle_evolve.bar import pilot_overlap
+
+# Synthetic works. Each tuple contains both possibilities for ONE shared start.
+report = pilot_overlap([(8, 5)]*1000, [2]*1000, labels=2,
+                       paired=True, risk=Fraction(1, 20))
+assert (report.cut, report.forward_tail, report.reverse_tail) == (5, 0, 0)
+assert report.upper == Fraction(49, 5000)
+```
+
+Use signed **physical** work for each process, before adding label corrections. As elsewhere in this module, reverse process work is negated internally. Labels may be any finite set of alternative actions. Either supply one uniform random action per forward start (`paired=False`, flat sample), or every potential action on the same start (`paired=True`, one row per start). Within-row randomness may be shared. Pass integers or fractions, preserving repeats. Convert finite recorded binary64 values via `Fraction.from_float`. The confidence guarantee concerns the observable as supplied. Use the same observable on a path and its time reversal after the sign change.
+
+Fix the risk, sampling design, work observable and sample sizes **before** seeing data. Each direction requires iid rows from the claimed pilot law. Do not treat correlated frames as independent starts or remove failed attempts. The future forward selector may use the full initial configuration and past experience. Changing the start distribution, action kernels or reverse protocol invalidates this comparison. Searching across different studies, pilot sizes or observables needs separate error control.
+
+### What the limit covers
+
+Write F for any permitted future forward path distribution and R for the fixed reverse paths in forward orientation. The common mass is $M=\\int\\min(dF,dR)$. For a raw work cut $h$, define $a=P(W_F<h)$ from the pilot and $b=P(-W_R\\ge h)$. In paired pilots take $W_F$ to be the minimum in the row. Then
+
+$$M \\le F(W<h)+R(W\\ge h) \\le c a + b,$$
+
+where $c=1$ for paired data and $c=K$ for uniform pilots. On each side the smaller measure is bounded by the indicated one. Every selected low work is possible in its paired row. For uniform pilots the sum of all K conditional probabilities bounds any mixture. Equality at the cut belongs only to the reverse tail. The code minimizes the empirical right side over observed cuts in a sorted sweep. It returns an upper confidence limit, which can be conservative. A result of one is inconclusive.
+
+For a fixed distribution, one draw per direction can produce either a forward path with density strictly lower under F than R, or a reverse path with density strictly lower under R than F. The sum of these probabilities is at most M. With n independent fresh pairs the chance of at least one such event is at most $1-(1-M)^n$. Count equal densities on at most one side. For example, the synthetic limit gives less than 10% for ten pairs, on the confidence event. This concerns final path likelihoods. It does **not** exclude an accurate estimate. Two reversed Bernoulli laws with probabilities 0.99 and 0.01 can yield perfectly symmetric log likelihood ratios even if all draws favor their generating law.
+
+### Why a data-dependent cut is valid
+
+For each direction and each possible observed tail count $j$, spend $\\delta_j=\\mathrm{risk}/[2(j+1)(j+2)]$. The sum over directions and counts is at most the requested risk. For any fixed $u$, if **some** nested tail of true mass above u contains only j observations, the number of uniform ranks at most u is at most j. Here use randomized ranks within atoms, counting from the relevant end. That count has the binomial law with parameters n and u. This argument works for both strict and closed tails. Related background on simultaneous distribution bounds appears in [Snell et al., Section 4](https://arxiv.org/abs/2212.13629).
+
+Take the smallest m with $2^{-m}\\le\\delta_j$. For binomial X and positive integer t,
+
+$$P(X\\le j)\\le 2^{tj} E[2^{-tX}] \\le 2^{tj} \\exp[-nu(1-2^{-t})].$$
+
+Use $u=0.7(m+tj)/[n(1-2^{-t})]$, capped at one. The cap is trivial and $0.7>\\ln 2$. Choose t by comparing consecutive bounds until they stop decreasing. The sign changes at most once since $j(2^{t+1}-2)-(m+tj)$ increases for positive j. For zero hits take the limit as t grows. This deliberately trades sharpness for rational arithmetic. Simultaneous control across counts justifies choosing a cut after inspection, including ties. The connection to the harmonic overlap in [Hahn and Then, Eq. 17](https://arxiv.org/pdf/0904.0625) requires the appropriate likelihood identity and regularity conditions. A finite-sample BAR root by itself gives no such guarantee.

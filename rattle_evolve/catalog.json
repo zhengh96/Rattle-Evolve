@@ -21,7 +21,7 @@
     "question": "Which interval encloses the Bennett acceptance ratio root for these samples?",
     "entry": "bracket",
     "requires": "Supply nonempty rational forward and reverse work samples in dimensionless units, using the reverse process sign for reverse work.",
-    "avoid": "Do not interpret numerical bracket width as sampling uncertainty. For restricted endpoints with known hit counts, use bar.return_residuals and retain every attempt."
+    "avoid": "Bracket width measures arithmetic uncertainty. Keep every attempt for bar.return_residuals. Before changing only the forward label choice, use bar.pilot_overlap on fixed iid pilots."
   },
   "budget": {
     "question": "Can one pair of populations meet both importance sampling budgets?",

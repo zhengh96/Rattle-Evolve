@@ -43,6 +43,8 @@ def _bar() -> None:
     if interval is None or not interval[0] <= 10 <= interval[1]:
         raise AssertionError(f"Expected a bracket containing 10, got {interval!r}")
     _expect(bar.verify(forward, reverse, interval), True)
+    paired = bar.pilot_overlap([(5, 6)]*1000, [2]*1000, labels=2, paired=True, risk=Q(1, 20))
+    _expect(paired.upper, Q(49, 5000))
 
 
 def _conditional() -> None:

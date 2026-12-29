@@ -1,6 +1,6 @@
 ---
 name: bar-root
-description: Check a finite-sample Bennett acceptance ratio root or residual sign when floating-point probabilities saturate or samples are unbalanced.
+description: Check a Bennett acceptance ratio root, a residual sign or a pilot bound on path overlap before changing the starting label.
 ---
 
 Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced work arrays and their sign convention before use. Use integer or Fraction inputs, repeated once per sample. Expand frequency tables explicitly. Keep the recorded words and any input conversion separate.
@@ -9,6 +9,10 @@ Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced 
 2. Call bracket(forward, reverse, width=width, bits=bits, steps=steps). If it returns None, retain the unresolved case. For an interval, call verify on the original samples and endpoints.
 3. To audit a proposed answer d, call residual(forward, reverse, d, bits=bits). A positive lower bound puts d above the root. A negative upper bound puts d below the root. The bounds apply to a scaled residual. Report the scale with them. An interval straddling zero cannot prove convergence.
 4. When a check fails, minimize a synthetic reproducer. Return a patch against the installed revision, a separate mathematical or numerical check, regression tests, costs and remaining limitations. Keep private data and unreleased evaluations out of the patch.
+
+## Before spending more on label selection
+
+For a fixed number of independent starts per direction, try bar.pilot_overlap with raw works and an explicit risk. Verify whether each forward start used a uniform random label or recorded all label works together. Keep reverse work in the reverse process sign. Read the sampling assumptions in research/bar.md. A small upper limit restricts common path mass for changes to the forward label alone. An inconclusive limit gives no reason to expect adequate sampling. Record changes to the protocol separately.
 
 ## Restricted endpoints
 
