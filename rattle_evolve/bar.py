@@ -1,4 +1,4 @@
-"""Enclose the finite-sample Bennett root using exact rational operations."""
+"""Audit finite Bennett roots and screen path overlap with exact rational arithmetic."""
 from collections import Counter
 from collections.abc import Mapping, Set
 from fractions import Fraction as Q
@@ -12,6 +12,74 @@ class Residual(NamedTuple):
     lower: Q
     upper: Q
     scale: Q
+
+
+class PilotOverlap(NamedTuple):
+    """A common raw-work cut, counts on the wrong sides and a mass upper limit."""
+    cut: Q
+    forward_tail: int
+    reverse_tail: int
+    upper: Q
+
+
+def _tail_upper(n, j, risk):
+    # Spend risk / (2 (j+1)(j+2)) on this direction and count. Round down
+    # to 2^-m. Apply E[r^X] to X~Binomial(n,u) at r=2^-t with ln 2 < 7/10.
+    budget = risk / (2*(j+1)*(j+2))
+    m = ((budget.denominator-1)//budget.numerator).bit_length()
+    if not j:
+        return min(Q(1), Q(7*m, 10*n))
+    t = 1
+    while j*((1 << (t+1))-2) < m+t*j:
+        t += 1
+    return min(Q(1), Q(7*(m+t*j)*(1 << t), 10*n*((1 << t)-1)))
+
+
+def pilot_overlap(forward, reverse, *, labels, paired, risk):
+    """Upper confidence limit on the common mass of forward and reverse path laws.
+
+    Use fixed counts of iid starts per direction and raw work in process
+    signs. Supply one forward work from a uniform label per start, or with
+    paired=True a sequence of all label works per start. Reverse is fixed.
+    Only the forward label choice may change. See research/bar.md.
+    """
+    if type(labels) is not int or labels < 1 or type(paired) is not bool:
+        raise ValueError("positive integer label count and Boolean paired flag required")
+    risk = _rational(risk)
+    if not 0 < risk < 1:
+        raise ValueError("require 0 < risk < 1")
+    unordered = (Mapping, Set, bytes, bytearray, memoryview)
+    if isinstance(forward, unordered) or isinstance(reverse, unordered):
+        raise TypeError("supply individual observations with repeats")
+    if paired:
+
+        def minimum(row):
+            if isinstance(row, unordered):
+                raise TypeError("supply all label works including repeats")
+            values = tuple(map(_rational, row))
+            if len(values) != labels:
+                raise ValueError("wrong number of labels at a start")
+            return min(values)
+
+        forward = map(minimum, forward)
+    f, r = Counter(map(_rational, forward)), Counter(map(_rational, reverse))
+    if not f or not r:
+        raise ValueError("both work samples must be nonempty")
+    nf, nr = f.total(), r.total()
+    factor = 1 if paired else labels
+    # Minimize observed weighted contamination. Confidence holds for every
+    # cut at once. Ties belong entirely to the reverse tail at the cut.
+    left, right = 0, nr
+    best = None
+    for cut in sorted(f.keys() | {-x for x in r}):
+        cost = factor*nr*left + nf*right
+        if best is None or cost < best[0]:
+            best = (cost, cut, left, right)
+        left += f[cut]
+        right -= r[-cut]
+    _, cut, left, right = best
+    upper = factor*_tail_upper(nf, left, risk) + _tail_upper(nr, right, risk)
+    return PilotOverlap(cut, left, right, min(Q(1), upper))
 
 
 def _exp_minus(x, bits):

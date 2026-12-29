@@ -17,6 +17,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+[Can a different starting label rescue path overlap?](research/bar.md#before-changing-the-starting-label) Screen all label choices with one randomized or paired pilot. Use the raw works before any selection correction. A small ceiling suggests changing the switching protocol if the goal requires overlapping paths.
+
 [Can missing endpoint labels change a work-based decision?](research/bar.md#when-a-path-must-end-in-a-specified-region) Use `bar.return_residuals` when you know how many paths reached each target but some links to individual works have been lost. Check both extreme assignments before recovering more labels.
 
 **New in 0.3.0rc38.** [Can excellent fits disagree about a missing region?](research/likelihood.md) Compare two models on the same observations before spending more on fitting. A synthetic example puts them within 0.0002 natural log units of the optimum, yet one crosses the decision threshold and the other does not. Try `python -m rattle_evolve --check likelihood`.
