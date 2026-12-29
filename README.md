@@ -37,6 +37,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**Still waiting for a reference?** [Check a 95% accuracy claim](research/fixed_truth.md) from up to 32 ordered attempts at the same scalar target. This can rule out a reliability claim early. Agreement alone cannot establish accuracy.
+
 **Can we report only batches that cost nothing extra?** The [default midpoint policy](research/midpoint.md#does-the-default-policy-also-bias-batches-selected-by-cost) can bias the first output even with equally sized archives. See the small-case criterion and the independent path sum in 0.3.0rc44.
 
 **Sampling correction in 0.3.0rc42.** Fixed-width components in a Python `Fraction` could change which [midpoint draws](research/midpoint.md) were retained in rc37–rc41. Reconstruct affected runs from intact inputs and recompute the draws and dependent results.

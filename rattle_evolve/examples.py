@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
-from . import carryover, cut_queries, likelihood, linkage, midpoint, stopped
+from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, stopped
 from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
@@ -368,6 +368,12 @@ def _judge() -> None:
     _expect((out.mean, out.pairing_variance), (Q(-5, 12), Q(2, 9)))
 
 
+def _fixed_truth() -> None:
+    _expect(fixed_truth.first_rejection([0, 3, 6], 1), 3)
+    _expect(fixed_truth.first_rejection([0, 2] * 16, 1), None)
+    _expect(fixed_truth.first_rejection([1, None, None], Q(1, 10)), 3)
+
+
 def _inspection() -> None:
     first, second, last = (36, 0), (44, 2), (53, 53)
     for early in (first, second):
@@ -425,6 +431,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "joint": _joint,
     "discount": _discount,
     "retarget": _retarget,
+    "fixed_truth": _fixed_truth,
     "flow": _flow,
     "cut_queries": _cut_queries,
     "frame_support": _frame_support,

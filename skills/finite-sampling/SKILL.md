@@ -1,9 +1,11 @@
 ---
 name: finite-sampling
-description: Audit small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
+description: Audit repeated accuracy claims without a reference, small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
 ---
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
+
+For repeated estimates without a trusted answer, check whether one fixed scalar truth and one predeclared absolute tolerance apply. If each attempt is claimed to have at most a 5% chance of missing given its full past, see `python -m rattle_evolve --show fixed_truth`. Use one ordered stream of up to 32 complete attempts. Include failed attempts as `None`. A rejection challenges that reliability claim. No rejection leaves accuracy unresolved, especially when attempts share a possible bias.
 
 If you must accept a perfectly matching binary table and can abstain on a discrepancy, run `python -m rattle_evolve --show clean`. Fix the smallest unacceptable change in the total and the allowed probability of a false acceptance. Use the randomized plan exactly. A check must reveal just one current label. If known constraints rule out some changes, the minimum can fall. For a limit on remaining individual errors after corrections, see `inspection`.
 
