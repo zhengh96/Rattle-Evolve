@@ -35,3 +35,39 @@ It is positive for $x=10000$. First-order scaling alone at 96 bits enclosed zero
 ## Cost and boundaries
 
 This is a small reference oracle for rational samples. Inputs can be integers or `fractions.Fraction`. Use `Fraction.from_float(x)` to audit a stored binary64 word. Use `Fraction("0.1")` for a stated exact decimal. These are different questions. Each probe processes distinct work values with arbitrary precision arithmetic. Long trajectories, unbounded input bit sizes and large precision requests can be expensive. Use explicit resource limits with untrusted inputs. No molecular data or model is required.
+
+## When a path must end in a specified region
+
+A reversible switching experiment may start in a restricted equilibrium region and end outside the conjugate region. Losing the link between terminal flags and recorded work can then change a decision even when both hit counts survive.
+
+Assume partial equilibrium in the specified regions, conjugate paths, correct work and a valid microscopic fluctuation relation. See [Junier et al., Eq. (3) and derivation](https://arxiv.org/abs/0901.3886). The partial-equilibrium relation is prior work. This routine only checks a **finite estimating equation** and what can be certified when labels are missing. It cannot establish those physical assumptions.
+
+Let $N_F,N_R$ count all attempts, $q=N_F/N_R$, and $A_i,B_j$ indicate that the final configuration meets its directional target test. With the work signs above, the restricted score at a proposed dimensionless difference $d$ is
+
+$$S(d) = \sum_i A_i g(w_i-d,q) - \sum_j B_j g(v_j+d,1/q).$$
+
+The reverse-process work $v_j$ has **not** been negated. At positive hit totals in each direction, every completion has a unique root. For known flags, solving ordinary BAR on the successes alone would instead use the hit-count ratio. To translate that root back to this equation, add $\log[(k_R/N_R)/(k_F/N_F)]$, where $k_F,k_R$ are the hit totals. This follows by equating the two exponential prefactors. The routine uses the attempt ratio directly.
+
+### Example with synthetic works
+
+```python
+from rattle_evolve.bar import return_residuals
+
+f = [(0, True), (0, True)]
+r = [(-4, None), (4, None)]
+totals = dict(forward_hits=2, reverse_hits=1)
+low, high = return_residuals(f, r, -1, **totals)
+assert low.upper < 0 < high.lower  # two assignments give opposite answers
+
+r[0] = (-4, False)  # one recovered terminal record
+low, high = return_residuals(f, r, -1, **totals)
+assert low.lower > 0  # all remaining roots are below -1
+```
+
+Give one (work, status) pair per attempt. True means hit, False means miss, None means a lost association. Supply exact positive hit counts including known hits. Use integers or fractions for work and the trial difference. Never discard failed paths or use this to impute missing work. With exactly one zero-hit direction the score has no finite root. With no hits in either direction it vanishes everywhere and identifies no unique root.
+
+### Why two assignments suffice
+
+Each forward contribution decreases with its own work. Each signed reverse contribution increases. To minimize the score, assign the remaining forward hits to the largest available forward works and reverse hits to the smallest available reverse works. Reverse these choices for the maximum. The assignments are attainable when only the retained flags and totals constrain the links. Additional constraints such as shared path identities may exclude them, in which case the bounds still enclose the scores but the extreme examples may be infeasible.
+
+The two results enclose separately scaled scores. Compare signs, never their raw magnitudes. A positive lower bound on the minimum puts all roots below $d$. A negative upper bound on the maximum puts all roots above $d$. Certified opposite signs as in the example demonstrate ambiguity. An enclosure touching zero can also mean equality or insufficient arithmetic precision. Increase `bits` for an unresolved numerical sign before spending on new observations. Sorting costs $O(N\log N)$ comparisons, followed by at most two calls to the same rational kernel used for ordinary BAR. No sampling error bound is implied.

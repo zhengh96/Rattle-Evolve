@@ -107,6 +107,51 @@ def residual(forward, reverse, delta, *, bits=96):
     return _evaluate(*_inputs(forward, reverse, bits), _rational(delta), bits)
 
 
+def _returns(rows, total):
+    if isinstance(rows, (Mapping, Set)):
+        raise TypeError("pass one (work, status) pair per attempt, including repeats")
+    if type(total) is not int or total <= 0:
+        raise ValueError("need a positive integer hit count in each direction")
+    hits, unknown = [], []
+    attempts = 0
+    for row in rows:
+        if isinstance(row, (Mapping, Set)):
+            raise TypeError("an attempt must be an ordered (work, status) pair")
+        work, status = row
+        attempts += 1
+        w = _rational(work)
+        if status is None:
+            unknown.append(w)
+        elif status is True:
+            hits.append(w)
+        elif status is not False:
+            raise TypeError("each status must be True, False or None")
+    k = total - len(hits)
+    if not 0 <= k <= len(unknown):
+        raise ValueError("hit count incompatible with retained flags")
+    unknown.sort()
+    return attempts, Counter(hits + unknown[:k]), Counter(hits + unknown[len(unknown)-k:])
+
+
+def return_residuals(forward, reverse, delta, *, forward_hits, reverse_hits, bits=96):
+    """Enclose the minimum and maximum restricted BAR scores at delta.
+
+    Each attempted path supplies (reduced work, end-in-target flag or None).
+    Use reverse-process signs. The exact hit totals include known hits.
+    Each returned Residual has its own positive scaling factor. Compare signs.
+    """
+    _precision(bits)
+    d = _rational(delta)
+    nf, f_small, f_large = _returns(forward, forward_hits)
+    nr, r_small, r_large = _returns(reverse, reverse_hits)
+    ratio = Q(nf, nr)  # attempts, including paths that missed
+    # A forward contribution falls with work. A signed reverse one rises.
+    low = _evaluate(f_large, r_small, ratio, d, bits)
+    if f_large == f_small and r_small == r_large:
+        return low, low
+    return low, _evaluate(f_small, r_large, ratio, d, bits)
+
+
 def _width(value):
     w = _rational(value)
     if w <= 0:
