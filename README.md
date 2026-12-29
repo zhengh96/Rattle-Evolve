@@ -37,6 +37,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**Can we report only batches that cost nothing extra?** The [default midpoint policy](research/midpoint.md#does-the-default-policy-also-bias-batches-selected-by-cost) can bias the first output even with equally sized archives. See the small-case criterion and the independent path sum in 0.3.0rc44.
+
 **Sampling correction in 0.3.0rc42.** Fixed-width components in a Python `Fraction` could change which [midpoint draws](research/midpoint.md) were retained in rc37–rc41. Reconstruct affected runs from intact inputs and recompute the draws and dependent results.
 
 [Can a different starting label rescue path overlap?](research/bar.md#before-changing-the-starting-label) Screen all label choices with one randomized or paired pilot. Use the raw works before any selection correction. A small ceiling suggests changing the switching protocol if the goal requires overlapping paths.

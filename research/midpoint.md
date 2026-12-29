@@ -55,6 +55,35 @@ Finish the thinning decision even on the last available hit. After exhaustion ap
 
 **What goes wrong if you keep only the cheapest batches?** Use F and G above, both envelope masses 5, two hits per arm, request two points and use constant speeds 4 and 1. Every source trial succeeds. For each label the probabilities of retaining atom zero, retaining atom one and rejecting, respectively, are (128,68,144)/425 and (8,68,9)/425 as joint probabilities with the label. Enumerating paths gives probability 7801/17627 for the first atom to be zero conditional on no fresh call. Keeping all batches gives 1/2 and the four ordered pairs are equiprobable. This counterexample uses a fixed speed policy to isolate the selection error.
 
+## Does the default policy also bias batches selected by cost?
+
+Yes, even with equal archives. Call a batch *free* when it uses no fresh draw. The following calculation averages over independent acquisitions and the sampler's randomness. Take strictly positive probability vectors f and g on a finite set. Every trial hits. Ask for two output points. Write
+
+    B = Σ √(fg),    h = √(fg)/B,    u = f/(f+g).
+
+At remaining capacities a and b the default source speeds are proportional to a and b. The probability of keeping the next hit is 2√(ab) B/(a+b). Conditional on keeping it, the point has law h, and the probability that it came from the left, given its value, is af/(af+bg). This last dependence makes selection by cost unsafe.
+
+**One left hit and two right hits.** Finishing for free requires keeping a right hit first and keeping the next hit from either source. Thus the first point in a free batch has mass proportional to
+
+    h(x) R(u(x)),    R(u) = 2(1−u)/(2−u).
+
+The second keep probability is B regardless of x. Since R is strictly decreasing, the first law is h only if f=g. With f=(9,1)/10 and g=(1,9)/10 the target is uniform. The two weights are proportional to 2/11 and 18/19. The first atom has conditional probability 19/118.
+
+**Two hits per side.** Three distinct values of f/g suffice to prove that the first point in a free batch has the wrong law. To see this, write t=2√2 B/3 for the keep probability at capacities (1,2) or (2,1), and L(u)=2u/(1+u). Define
+
+* cₗ and cᵣ as the probabilities of completing one more point for free after first keeping a left or right hit, respectively.
+* dₗ and dᵣ as the joint probabilities of choosing that side first and rejecting the hit.
+
+The first-point mass joint with finishing for free, divided by h(x), is
+
+    B [u cₗ + (1−u) cᵣ + t (dₗ R(u) + dᵣ L(u))].
+
+The first two terms cover a first-step keep. After a rejection the larger side must supply the first retained point, then the remaining (1,1) contest must succeed. These paths give the last two terms. For f≠g both rejection probabilities are positive. The expression is strictly concave in u since R and L have strictly negative second derivatives on (0,1). It cannot take the same value at three distinct points. An unbiased first marginal would require exactly that constancy.
+
+For example, f=(4,1,2)/7 and g=(1,4,2)/7 have a uniform midpoint. Summing the paths gives the third atom probability (63+35√2)/(189+104√2), greater than 1/3. By contrast the two-atom mirror example above gives 1/2 for the first atom with equal capacities. A passing symmetric example alone can miss the selection effect.
+
+Run `python -B -m unittest discover -s tests -p test_midpoint.py` in the checkout for the sampler check and separate high-precision enumeration. These small-capacity formulas do not quantify bias with larger archives or failed trials. Retain all batches under the sampling contract. Do not count repeated calls on the same two files as independent acquisitions.
+
 ## When is this worthwhile?
 
 For n old marks per source and k requested, write B = ∫√(fg), h = √(fg)/B and D for the number of fresh draws purchased. Assume continuous positive densities on a connected space, a full-support base and nonatomic h. Each output must come from the stored points or a fresh independent h draw. Decide to buy each draw before seeing it. For any set A the expected output count there cannot exceed the available count, so
@@ -68,5 +97,7 @@ A separate pilot policy attains this rate asymptotically. Discard m hits from ea
 The reference implementation can visit almost every archived trial. Count replay, acquisition, ratio evaluation, verification and startup of any fresh sampler when comparing total cost. A small fresh request can still incur the entire setup cost.
 
 ## Related methods
+
+[Fill (1998)](https://doi.org/10.1214/aoap/1027961037) discusses bias from interrupting perfect sampling when the running time and output are dependent. The event here concerns fresh draws purchased. The calculation above uses the finite archive policy.
 
 [Schmon, Doucet and Deligiannidis, Algorithm 2](https://proceedings.mlr.press/v89/schmon19a/schmon19a.pdf) develop Bernoulli races for unknown weights. [Masrani et al.](https://proceedings.mlr.press/v161/masrani21a.html) discuss geometric annealing and alternative paths. Here the task is to complete a fixed-size product sample when finite archives run out. The count bound, policy and checks above do not establish an advantage for an agent inheriting the method. To test a new use, [compare against rebuilding with the same observations](transfer.md).
