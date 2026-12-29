@@ -82,7 +82,16 @@ The first two terms cover a first-step keep. After a rejection the larger side m
 
 For example, f=(4,1,2)/7 and g=(1,4,2)/7 have a uniform midpoint. Summing the paths gives the third atom probability (63+35√2)/(189+104√2), greater than 1/3. By contrast the two-atom mirror example above gives 1/2 for the first atom with equal capacities. A passing symmetric example alone can miss the selection effect.
 
-Run `python -B -m unittest discover -s tests -p test_midpoint.py` in the checkout for the sampler check and separate high-precision enumeration. These small-capacity formulas do not quantify bias with larger archives or failed trials. Retain all batches under the sampling contract. Do not count repeated calls on the same two files as independent acquisitions.
+These small-capacity formulas do not quantify bias with larger archives or failed trials. Retain all batches under the sampling contract. Do not count repeated calls on the same two files as independent acquisitions.
+
+To run both the sampler check and the separate high-precision enumeration from an activated POSIX virtual environment with the wheel installed, use
+
+```sh
+prefix=$(python -I -c 'import sys; print(sys.prefix)')
+python -IB -m unittest discover -s "$prefix/share/rattle-evolve/tests" -p test_midpoint.py
+```
+
+From the source checkout, run `python -B -m unittest discover -s tests -p test_midpoint.py`.
 
 ## When is this worthwhile?
 
