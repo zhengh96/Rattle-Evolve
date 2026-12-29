@@ -3,10 +3,11 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from math import lcm, prod
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Row = Iterable[int | Q]
+Row: TypeAlias = Iterable[int | Q]
 
 
 def _positive(value: int | Q) -> Q:

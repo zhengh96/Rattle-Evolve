@@ -14,6 +14,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py310
+        with:
+          python-version: '3.10'
+          update-environment: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Check rational inputs across source examples
@@ -46,7 +51,8 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/verify-env"
           py="$RUNNER_TEMP/verify-env/bin/python"
-          "$py" -m pip install --no-compile .
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/dist" .
+          "$py" -m pip install --no-index --no-deps --no-compile "$RUNNER_TEMP"/dist/*.whl
           cd "$RUNNER_TEMP"
           diff -r "$GITHUB_WORKSPACE/tests" verify-env/share/rattle-evolve/tests
           diff -r "$GITHUB_WORKSPACE/research" verify-env/share/rattle-evolve/research
@@ -70,3 +76,18 @@ jobs:
           test -s verify-env/share/rattle-evolve/research/roster.md
           test -s verify-env/share/rattle-evolve/research/reporting.md
           test -s verify-env/share/rattle-evolve/skills/finite-sampling/SKILL.md
+      - name: Check the same wheel offline on the minimum supported Python
+        env:
+          PY310: ${{ steps.py310.outputs.python-path }}
+        run: |
+          cd "$RUNNER_TEMP"
+          "$PY310" -m venv verify310
+          py=verify310/bin/python
+          "$py" -m pip install --no-index --no-deps --no-compile dist/*.whl
+          share=verify310/share/rattle-evolve
+          diff -r verify-env/share/rattle-evolve "$share"
+          "$py" -B "$share/examples/conditional_odds/test_odds.py" ./odds-check
+          "$py" -IB -m unittest discover -s "$share/tests"
+          "$py" -I -m rattle_evolve --check --json > normal.json
+          "$py" -IO -m rattle_evolve --check --json > optimized.json
+          cmp normal.json optimized.json

@@ -3,12 +3,13 @@
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import pairwise
+from typing import TypeAlias
 
 from . import tilt
 from ._exact import _fraction
 
 Number = int | Fraction
-type Points = list[Number] | tuple[Number, Number, Number, Number]
+Points: TypeAlias = list[Number] | tuple[Number, Number, Number, Number]
 
 
 @dataclass(frozen=True)

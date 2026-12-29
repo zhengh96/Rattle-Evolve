@@ -47,6 +47,16 @@ class Check(unittest.TestCase):
             if depth>=len(model["unary"])-1 and cutoff==0:
                 self.assertLess(hi-lo,D("1e-9"))
 
+    def test_near_tie_in_pivot_choice(self):
+        # The middle contribution can vanish between two opposing terms.
+        model = dict(unary=[[0, 0], [-10, 0, 10]],
+                     pairs=[[0, 1, [[10, D("6e-16"), -10], [10, 0, -10]]]],
+                     queries=[[1, 1]])
+        result = evaluate(SOLVER, model, depth=1, cutoff=0)
+        lo, hi = map(D, result["answers"][0]["log10_odds"])
+        self.assertTrue(lo <= direct(model)[0] <= hi)
+        self.assertEqual(result["pivots"], [1, 1])
+
     def test_single_rare_state(self):
         self.check(dict(unary=[[0,90,175]],pairs=[],queries=[[0,2]]),0,0)
         self.check(dict(unary=[[0,0]],pairs=[],queries=[[0,0]]),0,0)

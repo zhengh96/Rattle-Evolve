@@ -1,13 +1,14 @@
 """Check a proposed obstruction to using one linear readout across conditions."""
 from collections.abc import Iterable
 from fractions import Fraction
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Number = int | Fraction
-type Vector = tuple[Fraction, ...]
-type Matrix = tuple[Vector, ...]
-type Term = tuple[Number, Iterable[Number], Iterable[Iterable[Number]]]
+Number: TypeAlias = int | Fraction
+Vector: TypeAlias = tuple[Fraction, ...]
+Matrix: TypeAlias = tuple[Vector, ...]
+Term: TypeAlias = tuple[Number, Iterable[Number], Iterable[Iterable[Number]]]
 
 
 def _exact(x: Number) -> Fraction:

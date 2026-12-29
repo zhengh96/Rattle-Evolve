@@ -4,7 +4,9 @@ Use this when every state has a known positive mass in a finite pairwise model. 
 
 ## Run and check
 
-Use CPython 3.12+ and a C++17 compiler on a little-endian POSIX system with IEEE binary64 operations rounded to nearest. From the repository root run the following commands. For a regular wheel install, replace the first line by `src="$(python -c 'import sysconfig; print(sysconfig.get_path("data"))')/share/rattle-evolve/examples/conditional_odds"`.
+Use CPython 3.10+ and a C++17 compiler on a little-endian POSIX system with IEEE binary64 operations rounded to nearest. From the repository root run the following commands. For a regular wheel install, replace the first line by `src="$(python -c 'import sysconfig; print(sysconfig.get_path("data"))')/share/rattle-evolve/examples/conditional_odds"`.
+
+In 0.3.0rc43 the pivot heuristic uses `math.fsum` to reduce interpreter-dependent choices when opposing contributions nearly cancel. Pivots affect work and can affect interval width. The exhaustive small-model tests check enclosure independently. Record the pivots when comparing timings across machines.
 
 ~~~sh
 src=examples/conditional_odds

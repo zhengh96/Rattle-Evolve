@@ -131,9 +131,9 @@ When several states share a control value, [reuse their energies while keeping t
 
 ## Install and check
 
-This preview combines the public candidates in [one Python 3.12 distribution](research/preview.md). It uses only the standard library at runtime and requires no particular model, API key or agent host. The scientific functions are available directly in Python. A command-line catalog exposes their assumptions and signatures to other clients.
+The [Python package](research/preview.md) requires Python 3.10 or later and uses only the standard library at runtime. You can import individual functions or use the command-line catalog without a model, API key or agent host. Since 0.3.0rc43 some type aliases expand in printed signatures. Use the entry names and parameters for discovery. Separate source examples can have additional requirements.
 
-From a reviewed checkout, run `python3.12 -B -m unittest discover -s tests`. To install into a separate environment, run
+From a reviewed checkout, run `python3.12 -B -m unittest discover -s tests`. On Python 3.10 only, source tests need `tomli>=2` to read project metadata, available via the `test` extra. The installed suite reads the wheel metadata directly. To install into a separate environment, run
 
 ```sh
 python3.12 -m venv .venv
@@ -146,6 +146,29 @@ python3.12 -m venv .venv
 ```
 
 Use `--show NAME --json` for a single guide and `--check NAME` to verify its synthetic example. The installed distribution includes the full test suite for offline review. Run it outside the checkout in a clean environment. The tests check the implementation. Callers still need to establish the scientific assumptions. To pass a correction forward, follow the [return procedure](research/preview.md#returning-a-correction).
+
+### Offline installation
+
+On a build host with access to the build requirements, run the following from a reviewed checkout using an empty output directory. Record the revision and send the checksum through a trusted channel.
+
+```sh
+git rev-parse HEAD
+python3.12 -m pip wheel --no-deps --wheel-dir dist .
+python3.12 -m pip hash dist/*.whl
+```
+
+Copy just the wheel into an empty directory on an authorized host. Compare the hash with the build record before installation. The commands below assume a POSIX host with Python 3.10, pip and venv. Run from the directory containing the wheel.
+
+```sh
+python3.10 -m pip hash ./*.whl
+# Continue only if the digest matches.
+python3.10 -m venv .venv
+.venv/bin/python -m pip install --no-index --no-deps ./*.whl
+.venv/bin/python -I -m rattle_evolve --check --json
+.venv/bin/python -IB -m unittest discover -s .venv/share/rattle-evolve/tests
+```
+
+To roll back, switch back to the previous environment. Retain the wheel, digest and relevant inputs for independent review.
 
 ## How much precision should we keep for future fits?
 

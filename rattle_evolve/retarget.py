@@ -1,9 +1,10 @@
 """Sharp second-moment guarantees for changes to a finite target."""
 from fractions import Fraction
+from typing import TypeAlias
 
 from ._exact import _fraction
 
-type Number = int | Fraction
+Number: TypeAlias = int | Fraction
 
 
 def guarantees(moment: Number, spread: Number, *, limit: Number) -> bool:
