@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Generic, TypeVar
 
+from ._exact import _fraction
+
 T = TypeVar("T")
 Pick = Callable[[int], int]
 
@@ -21,8 +23,13 @@ class Run(Generic[T]):
                 or not isinstance(self.ratios, tuple) or not 1 <= len(self.marks) <= self.trials
                 or len(self.ratios) != len(self.marks)):
             raise ValueError("need a trial count and nonempty matching tuples of hits and ratios")
-        if any(type(q) not in (int, Fraction) or q <= 0 for q in self.ratios):
+        if any(type(q) not in (int, Fraction) for q in self.ratios):
             raise ValueError("need positive integer or Fraction ratios")
+        # A Fraction may retain fixed-width components even after reduction.
+        ratios = tuple(q if type(q) is int else _fraction(q) for q in self.ratios)
+        if any(q <= 0 for q in ratios):
+            raise ValueError("need positive integer or Fraction ratios")
+        object.__setattr__(self, "ratios", ratios)
 
 
 def _pick(draw: Pick, n: int) -> int:

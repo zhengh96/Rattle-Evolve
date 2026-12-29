@@ -4,7 +4,7 @@ import unittest
 
 from rattle_evolve import (
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
-    judge, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
+    judge, midpoint, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
 )
 
 
@@ -35,6 +35,26 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_midpoint_canonicalizes_before_comparing_and_thinning(self):
+        right = midpoint.Run(1, ("right",), (1,))
+        for ratio in (supplied(1, 8), supplied(8, 1)):
+            left = midpoint.Run(1, ("hit",), (ratio,))
+            stored, = left.ratios
+            self.assertIs(type(stored.numerator), int)
+            self.assertIs(type(stored.denominator), int)
+            # Choose the left run. The first and last cells of the unit
+            # interval lie on opposite sides of 2*sqrt(8)/9.
+            for cell, expected in [(0, "hit"), (2**32-1, "fresh")]:
+                with self.subTest(ratio=ratio, cell=cell):
+                    tape = iter([0, cell])
+                    got = midpoint.sample(left, right, 1, lambda k: ["fresh"]*k,
+                                          lambda n: next(tape))
+                    self.assertEqual(got, (expected,))
+                    self.assertEqual(list(tape), [])
+        for num in (0, -1):
+            with self.assertRaises(ValueError):
+                midpoint.Run(1, (0,), (supplied(num, 8),))
+
     def test_enclosure_weights_and_bounds(self):
         one = supplied(1)
         radius2 = supplied(2**61+1, 2**61+3)

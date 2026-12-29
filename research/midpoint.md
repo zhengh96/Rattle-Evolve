@@ -1,5 +1,7 @@
 # Buying fewer fresh draws at a geometric midpoint
 
+**Version note.** In 0.3.0rc37 through rc41, a `Fraction` containing fixed-width integers could overflow in the thinning comparison. At odds 1/8 the first cell of width 2⁻³² must be accepted, yet signed 64-bit arithmetic could reject it. Since rc42, constructing a `Run` converts the components to Python integers before comparing or multiplying. Reconstruct affected runs from the original inputs, including any previously serialized objects, then recompute the draws and downstream statistics. Conversion cannot recover a ratio that was already corrupted before the constructor received it.
+
 Suppose two old independent samplers used positive weights F and G on the same base measure. Now you want independent draws with weight √(FG). You can already draw that midpoint directly, but it is expensive. The trial numbers at which the old runs stopped can help reduce the number of new draws. Keep every completed batch. Selecting only the batches completed for free can bias a scientific conclusion.
 
 ## Try it
