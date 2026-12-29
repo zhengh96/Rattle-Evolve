@@ -42,6 +42,7 @@ Choose the decision you face and check which evidence you have. Each module link
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Can estimates rule out 95% reliability before a reference arrives? | [fixed_truth](fixed_truth.md) | One ordered stream with one fixed truth. Agreement cannot rule out shared bias. |
 | Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
 | Does borrowing a fixed historical value help a new pilot? | [pooling](pooling.md) | Preserve paired readings and distinguish replay from future risk |
 | Which current pilots should receive a second measurement? | [repeat](repeat-value.md) | Replay a fixed priority rule with three recorded trials per item |

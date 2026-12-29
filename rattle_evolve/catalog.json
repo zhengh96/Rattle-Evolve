@@ -89,6 +89,12 @@
     "requires": "Fix the binary reference and all free information. For each fixed input require the risk bound on every current labeling. One query reveals one label. Always accept when all checked labels agree. You may abstain on a discrepancy.",
     "avoid": "Use the whole randomized mixture, then uniform draws within each reference class. The false acceptance limit is unconditional. It does not bound the number of wrong rows."
   },
+  "fixed_truth": {
+    "question": "Can repeated estimates rule out a 95% accuracy claim before a reference is available?",
+    "entry": "first_rejection",
+    "requires": "Predeclare one stream of up to 32 complete attempts, a common scalar truth and an absolute tolerance. Under the claim, each conditional miss probability given the past is at most 5%. Keep failures in order.",
+    "avoid": "No rejection is inconclusive. Shared bias can hide every error. Do not restart after looking, select successful runs or claim simultaneous protection for multiple streams."
+  },
   "inspection": {
     "question": "How many predictions need checking to limit the risk of leaving too many errors?",
     "entry": "assess",
