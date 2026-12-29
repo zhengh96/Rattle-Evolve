@@ -48,6 +48,22 @@ class CountMotion(unittest.TestCase):
                 self.assertLessEqual(motion_ratio(n,variance_upper=f,**args),actual)
                 self.assertLessEqual(variance_floor(actual,n,**args),f)
 
+    def test_unequal_lengths_keep_the_offset(self):
+        # Check the relaxed quadratic against the uncombined bound
+        # even for segment variance ratios far apart.
+        for sizes in ((1,3), (1,1,31), (2,7,9), (1,8,71)):
+            n, b = sum(sizes), len(sizes)
+            w = sum(Q(i*i-1, i) for i in sizes)
+            self.assertLess(w, n-Q(b*b,n))
+            for fs in product((0,1,4), repeat=b):
+                f = Q(sum(i*x for i,x in zip(sizes,fs)),n)
+                for p, gap in ((Q(1,2),1),(Q(1,3),Q(3,4))):
+                    a = 4*p*(1-p)*gap*gap
+                    direct = sum(a*Q(i*i-1,i)/(1+x)-1+Q(1,i)
+                                 for i,x in zip(sizes,fs))
+                    combined = count_changes(gap,n,minimum=p,variance_upper=f,blocks=b)
+                    self.assertLessEqual(combined, max(0,direct))
+
     def test_hidden_direction_is_not_reversibility(self):
         n = 32
         # A random direction, fixed for a complete tour, reverses under

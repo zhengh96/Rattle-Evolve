@@ -141,8 +141,8 @@ def _terms(n, blocks, minimum):
     if type(blocks) is not int or not 1 <= blocks <= n:
         raise ValueError("expected 1 to n fixed, nonempty blocks")
     a = _probability(minimum, Q(1, 2))
-    # Use V <= sum(n_i - 1/n_i), D = B - B^2/n and
-    # sum((n_i - 1/n_i)*F_i) <= U*F. See the proof for monotonicity.
+    # W = sum(n_i - 1/n_i) <= V. The complete bound, including its
+    # offset n - blocks - W, is nonincreasing in W. See the proof.
     longest = n - blocks + 1
     correction = Q(blocks**2, n)
     v = n - correction

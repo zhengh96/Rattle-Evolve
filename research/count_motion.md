@@ -63,7 +63,13 @@ $$
 M\ge4q\delta^2\sum_i\frac{w_i}{1+F_i}-B+\sum_i1/n_i .
 $$
 
-This includes singletons. Define $V=N-B^2/N$, $U=N(1-(N-B+1)^{-2})$ and $d=B-B^2/N$. Then $W=\sum w_i\ge V$ by Cauchy–Schwarz. Each length is at most $N-B+1$, so $\sum w_iF_i\le UF$ by the count covariance assumption. Weighted Jensen gives a lower bound $W^2/(W+UF)$ on the sum of fractions, increasing in $W$. For $B<N$ we obtain
+This includes singletons. For $B<N$ define $V=N-B^2/N$, $U=N(1-(N-B+1)^{-2})$ and $d=B-B^2/N$. Cauchy–Schwarz gives $\sum_i 1/n_i\ge B^2/N$, so $0<W=\sum w_i\le V$. For example, lengths 1 and 3 give $W=8/3$ and $V=3$. Each length is at most $N-B+1$, so $\sum w_i F_i\le UF$ by the count covariance assumption. Weighted Jensen gives a lower bound $W^2/(W+UF)$ on the sum of fractions. Including the offset gives
+
+$$
+M\ge h(W)=4q\delta^2 W^2/(W+UF)+N-B-W.
+$$
+
+The derivative $4q\delta^2[1-(UF/(W+UF))^2]-1$ is nonpositive since $4q\delta^2\le1$. Thus $h(W)\ge h(V)$. Using $q\ge a(1-a)$ gives
 
 $$
 M\ge(K\delta^2-d)_+,\qquad K=\frac{4a(1-a)V^2}{V+UF}.
