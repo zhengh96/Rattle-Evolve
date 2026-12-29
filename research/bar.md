@@ -87,15 +87,15 @@ assert (report.cut, report.forward_tail, report.reverse_tail) == (5, 0, 0)
 assert report.upper == Fraction(49, 5000)
 ```
 
-Use signed **physical** work for each process, before adding label corrections. As elsewhere in this module, reverse process work is negated internally. Labels may be any finite set of alternative actions. Either supply one uniform random action per forward start (`paired=False`, flat sample), or every potential action on the same start (`paired=True`, one row per start). Within-row randomness may be shared. Pass integers or fractions, preserving repeats. Convert finite recorded binary64 values via `Fraction.from_float`. The confidence guarantee concerns the observable as supplied. Use the same observable on a path and its time reversal after the sign change.
+Use signed **physical** work for each process, before adding label corrections. As elsewhere in this module, reverse process work is negated internally. Labels may be any finite set of alternative actions. Either supply one action drawn uniformly conditional on each forward start (`paired=False`, flat sample), or every potential action on the same start (`paired=True`, one row per start). A balanced label histogram alone does not establish conditional uniformity. Within-row randomness may be shared. Pass integers or fractions, preserving repeats. Convert finite recorded binary64 values via `Fraction.from_float`. The confidence guarantee concerns the observable as supplied. Use the same observable on a path and its time reversal after the sign change.
 
 Fix the risk, sampling design, work observable and sample sizes **before** seeing data. Each direction requires iid rows from the claimed pilot law. Do not treat correlated frames as independent starts or remove failed attempts. The future forward selector may use the full initial configuration and past experience. Changing the start distribution, action kernels or reverse protocol invalidates this comparison. Searching across different studies, pilot sizes or observables needs separate error control.
 
 ### What the limit covers
 
-Write F for any permitted future forward path distribution and R for the fixed reverse paths in forward orientation. The common mass is $M=\\int\\min(dF,dR)$. For a raw work cut $h$, define $a=P(W_F<h)$ from the pilot and $b=P(-W_R\\ge h)$. In paired pilots take $W_F$ to be the minimum in the row. Then
+Write F for any permitted future forward path distribution and R for the fixed reverse paths in forward orientation. The common mass is $M=\int\min(dF,dR)$. For a raw work cut $h$, define $a=P(W_F<h)$ from the pilot and $b=P(-W_R\ge h)$. In paired pilots take $W_F$ to be the minimum in the row. Then
 
-$$M \\le F(W<h)+R(W\\ge h) \\le c a + b,$$
+$$M \le F(W<h)+R(W\ge h) \le c a + b,$$
 
 where $c=1$ for paired data and $c=K$ for uniform pilots. On each side the smaller measure is bounded by the indicated one. Every selected low work is possible in its paired row. For uniform pilots the sum of all K conditional probabilities bounds any mixture. Equality at the cut belongs only to the reverse tail. The code minimizes the empirical right side over observed cuts in a sorted sweep. It returns an upper confidence limit, which can be conservative. A result of one is inconclusive.
 
@@ -103,10 +103,10 @@ For a fixed distribution, one draw per direction can produce either a forward pa
 
 ### Why a data-dependent cut is valid
 
-For each direction and each possible observed tail count $j$, spend $\\delta_j=\\mathrm{risk}/[2(j+1)(j+2)]$. The sum over directions and counts is at most the requested risk. For any fixed $u$, if **some** nested tail of true mass above u contains only j observations, the number of uniform ranks at most u is at most j. Here use randomized ranks within atoms, counting from the relevant end. That count has the binomial law with parameters n and u. This argument works for both strict and closed tails. Related background on simultaneous distribution bounds appears in [Snell et al., Section 4](https://arxiv.org/abs/2212.13629).
+For each direction and each possible observed tail count $j$, spend $\delta_j=\mathrm{risk}/[2(j+1)(j+2)]$. The sum over directions and counts is at most the requested risk. For any fixed $u$, if **some** nested tail of true mass above u contains only j observations, the number of uniform ranks at most u is at most j. Here use randomized ranks within atoms, counting from the relevant end. That count has the binomial law with parameters n and u. This argument works for both strict and closed tails. Related background on simultaneous distribution bounds appears in [Snell et al., Section 4](https://arxiv.org/abs/2212.13629).
 
-Take the smallest m with $2^{-m}\\le\\delta_j$. For binomial X and positive integer t,
+Take the smallest m with $2^{-m}\le\delta_j$. For binomial X and positive integer t,
 
-$$P(X\\le j)\\le 2^{tj} E[2^{-tX}] \\le 2^{tj} \\exp[-nu(1-2^{-t})].$$
+$$P(X\le j)\le 2^{tj} E[2^{-tX}] \le 2^{tj} \exp[-nu(1-2^{-t})].$$
 
-Use $u=0.7(m+tj)/[n(1-2^{-t})]$, capped at one. The cap is trivial and $0.7>\\ln 2$. Choose t by comparing consecutive bounds until they stop decreasing. The sign changes at most once since $j(2^{t+1}-2)-(m+tj)$ increases for positive j. For zero hits take the limit as t grows. This deliberately trades sharpness for rational arithmetic. Simultaneous control across counts justifies choosing a cut after inspection, including ties. The connection to the harmonic overlap in [Hahn and Then, Eq. 17](https://arxiv.org/pdf/0904.0625) requires the appropriate likelihood identity and regularity conditions. A finite-sample BAR root by itself gives no such guarantee.
+Use $u=0.7(m+tj)/[n(1-2^{-t})]$, capped at one. The cap is trivial and $0.7>\ln 2$. Choose t by comparing consecutive bounds until they stop decreasing. The sign changes at most once since $j(2^{t+1}-2)-(m+tj)$ increases for positive j. For zero hits take the limit as t grows. This deliberately trades sharpness for rational arithmetic. Simultaneous control across counts justifies choosing a cut after inspection, including ties. The connection to the harmonic overlap in [Hahn and Then, Eq. 17](https://arxiv.org/pdf/0904.0625) requires the appropriate likelihood identity and regularity conditions. A finite-sample BAR root by itself gives no such guarantee.
