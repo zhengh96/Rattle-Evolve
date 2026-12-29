@@ -1,9 +1,11 @@
 ---
 name: finite-sampling
-description: Audit repeated accuracy claims without a reference, small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
+description: Plan how to pair starting conditions before sampling. Audit repeated accuracy claims without a reference, small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
 ---
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
+
+Before coupling two starts to reduce the variance of a difference, check that the labels are available before launch. If the two continuations are independent and each uses only its own label, run `python -m rattle_evolve --show paired_variance`. Compare the minimum with the variance budget. Record where the conditional moments came from. If estimated, test the plan on fresh outcomes before making a savings claim. Shared noise after launch needs a different check.
 
 For repeated estimates without a trusted answer, check whether one fixed scalar truth and one predeclared absolute tolerance apply. If each attempt is claimed to have at most a 5% chance of missing given its full past, see `python -m rattle_evolve --show fixed_truth`. Use one ordered stream of up to 32 complete attempts. Include failed attempts as `None`. A rejection challenges that reliability claim. No rejection leaves accuracy unresolved, especially when attempts share a possible bias.
 
