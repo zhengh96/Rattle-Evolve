@@ -1,7 +1,8 @@
 """Lower bounds on event changes for fair labels or a fixed unknown label bias.
 
 Read research/label_path.md before interpreting a bound. Each routine returns
-a necessary expected fraction of changes, never a sufficient sampling test.
+a necessary bound. The count routines distinguish total changes, normalized
+motion and a variance ratio. Passing a lower bound cannot establish feasibility.
 """
 from fractions import Fraction as Q
 from functools import lru_cache
@@ -123,3 +124,79 @@ def reversible(d, *, lag_two_upper=0):
     s = isqrt(square)
     upper = Q(s + int(s*s != square), a.denominator*scale)
     return max(Q(0), d - Q(1, 2), (d-upper)/2)
+
+
+def _nonnegative(value):
+    if type(value) is int:
+        value = Q(value)
+    if (type(value) is not Q or type(value.numerator) is not int
+            or type(value.denominator) is not int or value < 0):
+        raise ValueError("expected a nonnegative built-in int or exact Fraction")
+    return value
+
+
+def _terms(n, blocks, minimum):
+    if type(n) is not int or n < 2:
+        raise ValueError("n must be a built-in integer of at least two")
+    if type(blocks) is not int or not 1 <= blocks <= n:
+        raise ValueError("expected 1 to n fixed, nonempty blocks")
+    a = _probability(minimum, Q(1, 2))
+    # W = sum(n_i - 1/n_i) <= V. The complete bound, including its
+    # offset n - blocks - W, is nonincreasing in W. See the proof.
+    longest = n - blocks + 1
+    correction = Q(blocks**2, n)
+    v = n - correction
+    u = n * (1 - Q(1, longest**2))
+    return 4*a*(1-a)*v*v, v, u, blocks - correction
+
+
+def _quadratic(n, blocks, minimum, variance_upper):
+    weight, v, u, offset = _terms(n, blocks, minimum)
+    upper = _nonnegative(variance_upper)
+    return (weight/(v+u*upper) if v else Q(0)), offset
+
+
+def count_changes(delta, n, *, minimum, variance_upper, blocks=1):
+    """Lower bound on expected within-block changes of one event, in total.
+
+    Stationary ordinary reversible chains, uncorrelated block counts, common
+    label/event law. The fixed label probability lies in [minimum,1-minimum].
+    delta bounds the conditional event gap below. variance_upper bounds
+    Var(total label count)/(n*p*(1-p)) above. See research/count_motion.md.
+    """
+    gap = _probability(delta)
+    k, offset = _quadratic(n, blocks, minimum, variance_upper)
+    return max(Q(0), k*gap*gap-offset)
+
+
+def motion_ratio(n, *, minimum, variance_upper, blocks=1):
+    """Lower bound on expected within-block total variation divided by (n-1)*J.
+
+    Require the count_changes assumptions with a common real score. J > 0 is
+    the integral of the excess absolute conditional CDF gap over one half.
+    The denominator uses n-1 even when there are several blocks.
+    """
+    k, offset = _quadratic(n, blocks, minimum, variance_upper)
+    if k < 4*offset:
+        return Q(0)
+    # Round the nonnegative root down. Keep the rational term exact.
+    a = k*(k-4*offset)
+    scale = 1 << 64
+    root = Q(isqrt(a.numerator*a.denominator*scale**2), a.denominator*scale)
+    return (k+root)/(n-1)
+
+
+def variance_floor(ratio_upper, n, *, minimum, blocks=1):
+    """Lower bound on Var(total count)/(n*p*(1-p)) under a motion cap.
+
+    Use the assumptions and units of motion_ratio. ratio_upper is a proven
+    upper bound on expected within-block total variation divided by (n-1)*J.
+    Invert the exact quadratic certificate, before square-root rounding.
+    """
+    weight, v, u, offset = _terms(n, blocks, minimum)
+    ratio = _nonnegative(ratio_upper)
+    if not u:
+        return Q(0)
+    c = ratio*(n-1)
+    limit = 4*offset if c <= 4*offset else c*c/(2*(c-2*offset))
+    return max(Q(0), (weight/limit-v)/u)
