@@ -233,6 +233,12 @@
     "requires": "Supply exact rational probabilities, conditional means and conditional variances for each side. Pair labels freely, then draw independently using only each side's own label.",
     "avoid": "The minimum can fail for shared residual noise, cross-label effects, restricted matches or labels learned from the outcomes. Fitted moments describe a model only."
   },
+  "reported": {
+    "question": "Can a single scale reproduce every reported difference within its own tolerance?",
+    "entry": "solve",
+    "requires": "One ID per requested comparison, two item IDs and inclusive integer bounds on their signed difference in a common unit.",
+    "avoid": "Sharing a batch does not imply that every pair was requested. Keep repeated reports distinct. Feasibility cannot validate the choice of reference or a physical model."
+  },
   "retained": {
     "question": "Can a stationary step change signs often enough if it keeps all the observed scores?",
     "entry": "regimes",

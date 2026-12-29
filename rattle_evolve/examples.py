@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from .allocation import fit
 from .shared_blocks import certify
 from .retained import regimes
+from . import reported
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -235,6 +236,16 @@ def _paired_variance() -> None:
     _expect((out.independent, out.residual, out.mismatch, out.minimum),
             (Q(9, 4), Q(1, 2), Q(3, 4), Q(5, 4)))
     _expect(out.pairs, ((0, 1, Q(1, 2)), (1, 1, Q(1, 4)), (1, 0, Q(1, 4))))
+
+
+def _reported() -> None:
+    rows = [("p", "a", "b", 1, 2), ("q", "b", "c", 1, 2)]
+    answer = reported.solve(rows)
+    _expect(isinstance(answer, reported.Assignment), True)
+    rows.append(("r", "a", "c", -1, 1))
+    conflict = reported.solve(rows)
+    _expect(isinstance(conflict, reported.Conflict), True)
+    reported.verify(rows, conflict)
 
 
 def _retained() -> None:
@@ -478,6 +489,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "recheck": _recheck,
     "judge": _judge,
     "paired_variance": _paired_variance,
+    "reported": _reported,
     "retained": _retained,
     "shared_blocks": _shared_blocks,
     "pairing": _pairing,
