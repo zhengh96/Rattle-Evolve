@@ -12,7 +12,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 | A multistate free energy solver | [Check for lost contrasts using synthetic tables](research/fit_stress.md) | A small residual after rounding can describe a different table. |
 | Every attempted sample, including rejections | [Check a necessary budget for estimating a log ratio contrast](research/row_access.md) | The two alternatives must be possible even after accounting for prior knowledge. |
 | Repeated labels and a partially retained environment | [Bound how often an event must change](research/label_path.md) or [check a count variance target](research/count_motion.md) | Precise counts can coexist with correlated labels. Momentum reversal alone is insufficient for the variance calculation. |
-| Differences reported for selected pairs | [Check whether one scale fits them all](research/reported.md) | [Changing which pairs count](skills/check-reported-pairs/SKILL.md) can reverse a verdict. |
+| Differences reported for selected pairs | [Check a common scale or bound how many targets it can meet](research/reported.md) | [Changing which pairs count](skills/check-reported-pairs/SKILL.md) can reverse a verdict. |
 | A calculator and two settings | [Probe whether call order affects the result](research/carryover.md) | An unchanged response can have a physical explanation. |
 | Runs with restarts | [Bound the fraction of original starts with no hit in a fixed window](research/roster.md) | An independent start need not be equilibrated. |
 | State energies on fixed frames and reported free energies | [Try to rule out all common frame weights](research/frame_support.md) | An inconclusive result does not establish compatibility. |

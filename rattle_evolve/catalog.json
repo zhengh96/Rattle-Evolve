@@ -252,10 +252,10 @@
     "avoid": "Do not fit on future responses, tune on this stream, use correlated frames or interpret a missing rejection as evidence of success."
   },
   "reported": {
-    "question": "Can a single scale reproduce every reported difference within its own tolerance?",
+    "question": "Can a single scale reproduce the requested differences? How many optional targets could hold together?",
     "entry": "solve",
     "requires": "One ID per requested comparison, two item IDs and inclusive integer bounds on their signed difference in a common unit.",
-    "avoid": "Sharing a batch does not imply that every pair was requested. Keep repeated reports distinct. Feasibility cannot validate the choice of reference or a physical model."
+    "avoid": "Keep required rows separate from optional targets. Count each target ID once. A gap from pack_conflicts is unresolved. Feasibility cannot validate the choice of reference or a physical model."
   },
   "retained": {
     "question": "Can a stationary step change signs often enough if it keeps all the observed scores?",
