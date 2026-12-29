@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from .allocation import fit
 from .shared_blocks import certify
 from .retained import regimes
-from . import label_path, reported
+from . import label_path, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -236,6 +236,13 @@ def _paired_variance() -> None:
     _expect((out.independent, out.residual, out.mismatch, out.minimum),
             (Q(9, 4), Q(1, 2), Q(3, 4), Q(5, 4)))
     _expect(out.pairs, ((0, 1, Q(1, 2)), (1, 1, Q(1, 4)), (1, 0, Q(1, 4))))
+
+
+def _row_access() -> None:
+    pair = (Q(1,50), Q(1,60))
+    result = row_access.audit(pair, pair, tilt=Q(1,10), tolerance=Q(2,5), per_phase=100)
+    _expect(result.endpoint_per_phase, 3436)
+    _expect(result.extra_total, 155)
 
 
 def _label_path() -> None:
@@ -518,6 +525,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "retention": _retention,
     "risk": _risk,
     "roster": _roster,
+    "row_access": _row_access,
     "tilt": _tilt,
     "visits": _visits,
     "window": _window,

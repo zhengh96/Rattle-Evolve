@@ -42,7 +42,8 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 57)
+        self.assertEqual(len(entries), 58)
+        self.assertEqual(entries["row_access"]["entry"], "audit")
         self.assertEqual(entries["label_path"]["entry"], "finite")
         self.assertEqual(entries["reported"]["entry"], "solve")
         self.assertEqual(entries["retained"]["entry"], "regimes")
