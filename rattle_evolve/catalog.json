@@ -233,6 +233,12 @@
     "requires": "Supply exact rational probabilities, conditional means and conditional variances for each side. Pair labels freely, then draw independently using only each side's own label.",
     "avoid": "The minimum can fail for shared residual noise, cross-label effects, restricted matches or labels learned from the outcomes. Fitted moments describe a model only."
   },
+  "shared_blocks": {
+    "question": "Should I share all draws between two statistics, buy separate draws or keep more information?",
+    "entry": "certify",
+    "requires": "Two symmetric functions of n iid inputs from one law. Supply exact variances, full-sharing covariance and relative extra cost. Optional first-order projections can resolve ambiguity.",
+    "avoid": "Do not treat overlapping observations as independent blocks. Nonlinear costs, adaptive sharing and changing the marginal laws require another calculation."
+  },
   "pairing": {
     "question": "Which paired means must I save to recover all planned score means?",
     "entry": "capture",

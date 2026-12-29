@@ -39,6 +39,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 **Can I save runs by pairing starting conditions?** [Find the best label pairing](research/paired_variance.md) before drawing the outcomes. The variance that remains within each group sets a floor on what matching alone can achieve.
 
+**Is it cheaper to reuse the same draws for two estimates?** [Check which sharing policy the saved moments justify](research/shared_blocks.md). Two studies can agree on the entire joint distribution under full sharing and still need different policies.
+
 **Still waiting for a reference?** [Check a 95% accuracy claim](research/fixed_truth.md) from up to 32 ordered attempts at the same scalar target. This can rule out a reliability claim early. Agreement alone cannot establish accuracy.
 
 **Can we report only batches that cost nothing extra?** The [default midpoint policy](research/midpoint.md#does-the-default-policy-also-bias-batches-selected-by-cost) can bias the first output even with equally sized archives. See the small-case criterion and the independent path sum in 0.3.0rc44.

@@ -4,6 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
+from .shared_blocks import certify
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -235,6 +236,13 @@ def _paired_variance() -> None:
     _expect(out.pairs, ((0, 1, Q(1, 2)), (1, 1, Q(1, 4)), (1, 0, Q(1, 4))))
 
 
+def _shared_blocks() -> None:
+    args = (3, Q(1, 2), 1, 1, Q(-1, 3))
+    _expect(certify(*args), None)
+    _expect(certify(*args, first=(Q(1, 3),)*3), 3)
+    _expect(certify(3, 0, 1, 1, 1), 0)
+
+
 def _pairing() -> None:
     values = [-1, 1]
 
@@ -461,6 +469,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "recheck": _recheck,
     "judge": _judge,
     "paired_variance": _paired_variance,
+    "shared_blocks": _shared_blocks,
     "pairing": _pairing,
     "paths": _paths,
     "pooling": _pooling,
