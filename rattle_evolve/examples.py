@@ -4,7 +4,7 @@ from collections.abc import Callable
 from fractions import Fraction as Q
 
 from .allocation import fit
-from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, stopped
+from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
@@ -224,6 +224,15 @@ def _growth() -> None:
     _expect(growth.bounds(3, half, 20), (half, half))
     _expect(growth.periodic_rate(3, half, 1, (1, 0)), half)
     _expect(growth.periodic_rate(3, half, 1, (0, 1)), None)
+
+
+def _paired_variance() -> None:
+    left = [(Q(1, 2), -1, 1), (Q(1, 2), 1, 0)]
+    right = [(Q(1, 4), 2, 0), (Q(3, 4), 0, 0)]
+    out = paired_variance.plan(left, right)
+    _expect((out.independent, out.residual, out.mismatch, out.minimum),
+            (Q(9, 4), Q(1, 2), Q(3, 4), Q(5, 4)))
+    _expect(out.pairs, ((0, 1, Q(1, 2)), (1, 1, Q(1, 4)), (1, 0, Q(1, 4))))
 
 
 def _pairing() -> None:
@@ -451,6 +460,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "inspection": _inspection,
     "recheck": _recheck,
     "judge": _judge,
+    "paired_variance": _paired_variance,
     "pairing": _pairing,
     "paths": _paths,
     "pooling": _pooling,

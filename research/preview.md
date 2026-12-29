@@ -30,6 +30,7 @@ Choose the decision you face and check which evidence you have. Each module link
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| How much variance could matching the starting conditions remove? | [paired_variance](paired_variance.md) | Independent draws after pairing, each using only its own label |
 | What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
 | Can the same pair satisfy both sampling budgets? | [budget](budget.md) | Exact population moments and caps on the two weight second moments |
 | Can I drop conditional inputs without exceeding the weight second-moment limit? | [proposal](proposal.md) | Check the full sequence of conditional tables against the positive pair factors of the target. |
