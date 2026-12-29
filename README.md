@@ -8,6 +8,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
+| Every attempted sample, including rejections | [Check a necessary budget for estimating a log ratio contrast](research/row_access.md) | The two alternatives must be possible even after accounting for prior knowledge. |
 | Repeated labels and a partially retained environment | [Bound how often an event must change](research/label_path.md) or [check a count variance target](research/count_motion.md) | Precise counts can coexist with correlated labels. Momentum reversal alone is insufficient for the variance calculation. |
 | Differences reported for selected pairs | [Check whether one scale fits them all](research/reported.md) | [Changing which pairs count](skills/check-reported-pairs/SKILL.md) can reverse a verdict. |
 | A calculator and two settings | [Probe whether call order affects the result](research/carryover.md) | An unchanged response can have a physical explanation. |

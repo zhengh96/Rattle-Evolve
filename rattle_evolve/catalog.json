@@ -317,6 +317,12 @@
     "requires": "Supply aligned finite integer masses for target and proposal, positive proposal mass on every state and 1 to 64 independent draws with replacement.",
     "avoid": "Do not use this bound for error after taking a logarithm."
   },
+  "row_access": {
+    "question": "Can an estimator succeed on both alternatives even if it sees every rejected row?",
+    "entry": "audit",
+    "requires": "Two phases with unknown base masses. Supply each harmonic overlap upper bound and a lower bound on both directional moments. Draws are conditionally independent given the chosen source. Both perturbed worlds must be allowed.",
+    "avoid": "Do not infer a limit on known tables, dynamics, hardware speed or real populations from a fitted model. A common cap does not prescribe how many samples each phase actually uses."
+  },
   "roster": {
     "question": "What fraction of listed starts could have missed every observation through a fixed duration?",
     "entry": "first_window",
