@@ -1,4 +1,4 @@
-"""Lower bounds on changes of one sign correlated with a fair label stream.
+"""Lower bounds on event changes for fair labels or a fixed unknown label bias.
 
 Read research/label_path.md before interpreting a bound. Each routine returns
 a necessary expected fraction of changes, never a sufficient sampling test.
