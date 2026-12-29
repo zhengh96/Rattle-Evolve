@@ -233,6 +233,12 @@
     "requires": "Supply exact rational probabilities, conditional means and conditional variances for each side. Pair labels freely, then draw independently using only each side's own label.",
     "avoid": "The minimum can fail for shared residual noise, cross-label effects, restricted matches or labels learned from the outcomes. Fitted moments describe a model only."
   },
+  "retained": {
+    "question": "Can a stationary step change signs often enough if it keeps all the observed scores?",
+    "entry": "regimes",
+    "requires": "Two equally probable signs and two types of retained observations. Supply simultaneous one-sided bounds on nested events, an integer denominator and the number of copies per type.",
+    "avoid": "Do not infer independence from a count of replicas. A changing observation, an unbalanced target or a nonstationary start requires a different bound."
+  },
   "shared_blocks": {
     "question": "Should I share all draws between two statistics, buy separate draws or keep more information?",
     "entry": "certify",
