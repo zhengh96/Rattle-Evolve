@@ -1,6 +1,26 @@
 # Rattle-Evolve
 
-Can one scientific agent pass a capability to another agent that can choose it, verify it, improve it and return a better version? This repository publishes small reproducible experiments and tools for testing that question. A stronger tool alone does not establish better research performance.
+Can a new researcher, working with a different model or agent system, use a predecessor's work to reach a more reliable result or spend less overall? We study when to adopt, combine, revise or decline a method. We count the work of creating, verifying and maintaining it alongside the cost of use.
+
+## Start with a decision
+
+Browse the [question index](research/preview.md) or [install from a reviewed checkout](#install-and-check). Look for a maintained scientific library or community skill first. Use these tools when their assumptions match a question your current workflow leaves open.
+
+| What do you have? | What decision can it inform? | What could still go wrong? |
+|---|---|---|
+| A calculator and two settings | [Probe whether call order affects the result](research/carryover.md) | An unchanged response can have a physical explanation. |
+| Runs with restarts | [Bound the fraction of original starts with no hit in a fixed window](research/roster.md) | An independent start need not be equilibrated. |
+| State energies on fixed frames and reported free energies | [Try to rule out all common frame weights](research/frame_support.md) | An inconclusive result does not establish compatibility. |
+
+After installation, an agent can inspect the catalog, check one method against its own input requirements and try its synthetic example.
+
+```sh
+.venv/bin/python -I -m rattle_evolve --json
+.venv/bin/python -I -m rattle_evolve --show carryover --json
+.venv/bin/python -I -m rattle_evolve --check carryover
+```
+
+The [skills](skills/) guide method selection. The [Python package](rattle_evolve/) performs the calculations. Before using an output to change a decision, check it independently. [Report a correction, a failed transfer or a useful outcome](research/transfer.md) with a reproducible example that you can share.
 
 ## Open research questions
 
@@ -106,6 +126,8 @@ When several states share a control value, [reuse their energies while keeping t
 **New in 0.3.0rc13.** [Choosing which pilot to finish](research/continuation.md) can look helpful or harmful depending on which runs serve as the reference. Compare a frozen policy with uniform choice using four independent starts. Only two need final readings. The guide shows when three complete records alone are insufficient.
 
 **Numerical correction in 0.3.0rc11.** Earlier modules could overflow when a Python `Fraction` retained fixed-width integer components. For example, a one-dimensional length of 2³² could be reported as zero. If you used these inputs, regenerate all affected result objects from intact sources, including any saved plans or certificates. Convert both components to Python integers before creating a fraction or performing arithmetic. Install the package with its internal helpers. The package cannot recover values that overflowed before input.
+
+## Install and check
 
 This preview combines the public candidates in [one Python 3.12 distribution](research/preview.md). It uses only the standard library at runtime and requires no particular model, API key or agent host. The scientific functions are available directly in Python. A command-line catalog exposes their assumptions and signatures to other clients.
 

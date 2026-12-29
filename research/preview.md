@@ -1,42 +1,92 @@
 # Choosing a capability
 
-Start from the question and the type of evidence you already have. Run `python -I -m rattle_evolve --show NAME` for a specific module. Run the same command with `--json` to read it from a program. A missing prerequisite is a valid reason to decline a calculation.
+Choose the decision you face and check which evidence you have. Each module link opens its guide. In an installed environment, run `python -I -m rattle_evolve --show NAME` for the signature, assumptions and limits. Add `--json` for programmatic use. Run `python -I -m rattle_evolve --check NAME` to try the built-in synthetic example.
+
+## Check a calculation or a free energy estimate
 
 | Question | Module | Essential distinction |
 |---|---|---|
-| Can one observation per row give a positive unbiased total? | [allocation](allocation.md) | Independent uniform draws. Optimal calibration can still hurt on a new table. |
-| Can the audit detect a rare failure? | [rare](rare.md) | If the good law is silent, check the required effort at each possible failure site before paying for trials. |
-| Can a stationary return score reach a target on existing binary records? | [return_bound](return_bound.md) | An upper bound can rule out further tuning. Fitting to each record separately can give a spurious gain. |
-| Can separate archives assess a rule that completes several runs? | [mixed](mixed.md) | Check which pilots and final readings must remain linked within each archive. |
-| Which pilot records from a shared preparation must stay linked? | [grouped](grouped.md) | Compile the selection rule and check a pair of opposite decisions. |
-| Can cumulative visits recover simultaneous group counts? | [visits](visits.md) | Check both extreme pairings. Save the ordered assignments for round trips. |
-| Can three completed runs validate an adaptive extension? | [continuation](continuation.md) | A fourth independent pilot can supply missing information. Two of the four runs need final readings. |
-| How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |
-| Can we rule out a remeasurement budget before choosing a solver? | [recheck](recheck.md) | Prove that every subset of the specified size can hide a change beyond tolerance. Count unique rows. |
-| Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
-| Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
-| How many checks must I reserve to retain an unchanged binary total? | [clean](clean.md) | Fix free information. Accept on complete agreement and abstain on any discrepancy. Randomizing the allocation can reduce the required budget. |
-| Does a length cross a threshold? | [distance](distance.md) | Exact displacement vectors, not rounded norms |
-| Does an interval contain an analytic reference? | [reference](reference.md) | Inner and outer square roots both matter |
-| Can two paths be ordered? | [paths](paths.md) | An unresolved comparison is a possible outcome |
-| Do all branches of a grouped sampling plan fit the budget? | [group_risk](group_risk.md) | Compare error across possible shares of between-group variance |
-| Which records should I retain for a later measurement? | [retention](retention.md) | Fixed questions admit an expected error guarantee. Adaptive questions need separate bounds. |
-| What long-run growth follows from a grid update? | [growth](growth.md) | Check the rule at exact powers |
+| Did the calculator respond when I changed a setting? | [carryover](carryover.md) | Compare both switch directions with fresh starts. Use four independent sessions and eight vector readings. |
 | Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
+| How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
+| How much can a stored energy table change later MBAR fits? | [archive](archive.md) | Bound finite contrast drift before discarding any precision. |
+| Can changing frame weights recover the reported free energies? | [frame_support](frame_support.md) | A contradiction rules out all common weights on aligned frames. Separate weights for each state need a different test. |
 | Are the forward and reverse averages compatible? | [tilt](tilt.md) | Requires simultaneous bounds on four population moments |
-| Can the same pair satisfy both sampling budgets? | [budget](budget.md) | Exact population moments and caps on the two weight second moments |
-| What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
+| Can two near-optimal fits disagree about a missing region? | [likelihood](likelihood.md) | Keep the observations and layer biases fixed. The comparison assumes independent draws and equal counts per layer. |
+
+## Check coverage and dependence across runs
+
+| Question | Module | Essential distinction |
+|---|---|---|
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |
+| Can cumulative visits recover simultaneous group counts? | [visits](visits.md) | Check both extreme pairings. Save the ordered assignments for round trips. |
 | Can label dependence return after two draws? | [refresh](refresh.md) | Fixed reversible coordinate kernels and conditional equilibrium starts |
-| What can merging signals cost? | [reporting](reporting.md) | Budget holds in expectation under randomized funding |
+| Can a cheaper label move lose on a combination of states? | [flow](flow.md) | Compare corrected moves with independent redraws at one fixed configuration. Include the full cost of each. |
+| Can a stationary return score reach a target on existing binary records? | [return_bound](return_bound.md) | An upper bound can rule out further tuning. Fitting to each record separately can give a spurious gain. |
+
+## Select or reuse a sampler
+
+| Question | Module | Essential distinction |
+|---|---|---|
+| What is the short-run importance sampling risk? | [risk](risk.md) | Requires complete finite distributions |
+| Can the same pair satisfy both sampling budgets? | [budget](budget.md) | Exact population moments and caps on the two weight second moments |
+| Can I drop conditional inputs without exceeding the weight second-moment limit? | [proposal](proposal.md) | Check the full sequence of conditional tables against the positive pair factors of the target. |
+| Does a sampler still meet a second-moment limit after a target change? | [retarget](retarget.md) | Bound the old population moment and the spread of target multipliers. An empirical range alone is insufficient. |
+| Can I remix rejection runs without new proposals? | [stopped](stopped.md) | Keep the last trial number, ordered hits and relative proposal masses for independent runs stopped at fixed hit counts. |
+| Can these rejection runs save fresh draws at a geometric midpoint? | [midpoint](midpoint.md) | Supply exact ratios and a fresh midpoint sampler. Keep batches that require fresh draws. |
+| Can one observation per row give a positive unbiased total? | [allocation](allocation.md) | Independent uniform draws. Optimal calibration can still hurt on a new table. |
+
+## Choose repeats or compare predictions
+
+| Question | Module | Essential distinction |
+|---|---|---|
+| Does a revised distribution predict independent observations better? | [judge](judge.md) | Use other runs as judges. Random pairing adds variation even with the same observations. |
+| Does borrowing a fixed historical value help a new pilot? | [pooling](pooling.md) | Preserve paired readings and distinguish replay from future risk |
+| Which current pilots should receive a second measurement? | [repeat](repeat-value.md) | Replay a fixed priority rule with three recorded trials per item |
+| Could missing links to external references reverse the choice of repeat policy? | [linkage](linkage.md) | Keep triplicates and two fixed priority rules. Compare all assignments consistent with the known links. |
+| Can three completed runs validate an adaptive extension? | [continuation](continuation.md) | A fourth independent pilot can supply missing information. Two of the four runs need final readings. |
+| Which pilot records from a shared preparation must stay linked? | [grouped](grouped.md) | Compile the selection rule and check a pair of opposite decisions. |
+| Can separate archives assess a rule that completes several runs? | [mixed](mixed.md) | Check which pilots and final readings must remain linked within each archive. |
+| Can one correction improve predictions on two known targets? | [common_step](common_step.md) | Use the same base prediction and coefficients for both squared errors. The result does not predict transfer to new targets. |
+| Can one linear readout work across all conditions? | [joint](joint.md) | Use mean differences and covariances in the same coordinates. A certificate rules out common coefficients. Separate fits may still work. |
+
+## Plan verification and measurement costs
+
+| Question | Module | Essential distinction |
+|---|---|---|
+| Can the audit detect a rare failure? | [rare](rare.md) | If the good law is silent, check the required effort at each possible failure site before paying for trials. |
+| Can we rule out a remeasurement budget before choosing a solver? | [recheck](recheck.md) | Prove that every subset of the specified size can hide a change beyond tolerance. Count unique rows. |
+| Can we stop checking predictions early? | [inspection](inspection.md) | Bound the risk across all stops. A single severe miss needs a separate test. |
+| How many checks must I reserve to retain an unchanged binary total? | [clean](clean.md) | Fix free information. Accept on complete agreement and abstain on any discrepancy. Randomizing the allocation can reduce the required budget. |
+| How much could earlier stopping have saved? | [headroom](headroom.md) | Replay binary outcomes in launch and receipt order. The earliest possible decision is a retrospective bound. |
+| How many independent seeds support a two-way signal check? | [shared_seeds](shared_seeds.md) | Set a common weight ceiling and exception limit in advance. Count each shared seed once. |
+| Do all branches of a grouped sampling plan fit the budget? | [group_risk](group_risk.md) | Compare error across possible shares of between-group variance |
+| Can old binary totals rule out a stratified sampling budget? | [strata](strata.md) | Check even the easiest pairing consistent with the counts. The bound assumes continuous allocation and independent conditional draws. |
+| Which costs should receive a common discount? | [discount](discount.md) | Use one reduction factor and a budget on the number of discounts. The probability weights must be freely adjustable within the concentration limit. |
+
+## Retain or reconstruct records
+
+| Question | Module | Essential distinction |
+|---|---|---|
+| Which records should I retain for a later measurement? | [retention](retention.md) | Fixed questions admit an expected error guarantee. Adaptive questions need separate bounds. |
 | Which scores survive separation of paired streams? | [pairing](pairing.md) | Keep one verified pairing and the common score order |
+| Can running means reveal one missing count? | [count_gap](count_gap.md) | Supply exact step numbers and the display rule. A different rounding convention can change the answer. |
+| Which missing positions could change a decision at any time cut? | [cut_queries](cut_queries.md) | Preserve each stream’s order on the shared schedule. The possible placements must be independent across streams. |
+| What can merging signals cost? | [reporting](reporting.md) | Budget holds in expectation under randomized funding |
+
+## Check geometric and analytic bounds
+
+| Question | Module | Essential distinction |
+|---|---|---|
+| Does a length cross a threshold? | [distance](distance.md) | Exact displacement vectors, not rounded norms |
+| Can two paths be ordered? | [paths](paths.md) | An unresolved comparison is a possible outcome |
+| Can archived distances rule out a common open ball? | [enclosure](enclosure.md) | Use joint lower bounds on squared distances for up to four positions. A missing certificate leaves the question open. |
+| Does an interval contain an analytic reference? | [reference](reference.md) | Inner and outer square roots both matter |
 | Can a balanced logistic minimum be restricted to corners? | [profile_box](balanced-minimum.md) | Check the [nonintegral case](fractional-minimum.md) separately |
 | Can we average a nonlinear root over independent draws? | [conditional](conditional-root.md) | Solving after averaging inputs can change the answer |
-| Which current pilots should receive a second measurement? | [repeat](repeat-value.md) | Replay a fixed priority rule with three recorded trials per item |
-| How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
-| Does borrowing a fixed historical value help a new pilot? | [pooling](pooling.md) | Preserve paired readings and distinguish replay from future risk |
+| What long-run growth follows from a grid update? | [growth](growth.md) | Check the rule at exact powers |
 
 A useful refusal is as important as a successful call. For example, an incomplete collection of correlated runs can support a roster bound. It cannot justify passing the reported fractions to the longer-duration probability tools. In an integration test, include a case where the next step must stop.
 
@@ -48,7 +98,7 @@ Propose a patch with a failing regression first. A separate reviewer should run 
 
 ## Provenance
 
-The preview combines the public revisions listed below. The installer uses the packaged implementations, examples and guides without fetching the source branches.
+The following historical examples trace selected modules to earlier public revisions. Use the question tables above for the current selection. The installer uses the packaged implementations, examples and guides without fetching the source branches.
 
 | Source | Content |
 |---|---|
