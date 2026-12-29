@@ -70,6 +70,10 @@ class Returns(unittest.TestCase):
                                           reverse_hits=1), (expected, expected))
 
     def test_reject_inconsistent_receipts(self):
+        for row in ({0: False, True: False}, {0, True}, frozenset((0, True))):
+            for f, r in (([row], [(0, True)]), ([(0, True)], [row])):
+                with self.assertRaises(TypeError):
+                    return_residuals(f, r, 0, forward_hits=1, reverse_hits=1)
         for rows, count in (([], 0), ([(0, True)], 0), ([(0, False)], 1),
                             ([(1, True)], True), ([(1, True)], 1.0), ([(1., None)], 1),
                             ([(1, 1)], 1), ([(1, True), (1, True)], 1),

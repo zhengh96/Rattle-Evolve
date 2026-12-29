@@ -114,7 +114,10 @@ def _returns(rows, total):
         raise ValueError("need a positive integer hit count in each direction")
     hits, unknown = [], []
     attempts = 0
-    for work, status in rows:
+    for row in rows:
+        if isinstance(row, (Mapping, Set)):
+            raise TypeError("an attempt must be an ordered (work, status) pair")
+        work, status = row
         attempts += 1
         w = _rational(work)
         if status is None:

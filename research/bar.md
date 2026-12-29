@@ -64,7 +64,7 @@ low, high = return_residuals(f, r, -1, **totals)
 assert low.lower > 0  # all remaining roots are below -1
 ```
 
-Give one (work, status) pair per attempt. True means hit, False means miss, None means a lost association. Supply exact positive hit counts including known hits. Use integers or fractions for work and the trial difference. Never discard failed paths or use this to impute missing work. A zero-hit direction has no finite root in this formulation.
+Give one (work, status) pair per attempt. True means hit, False means miss, None means a lost association. Supply exact positive hit counts including known hits. Use integers or fractions for work and the trial difference. Never discard failed paths or use this to impute missing work. With exactly one zero-hit direction the score has no finite root. With no hits in either direction it vanishes everywhere and identifies no unique root.
 
 ### Why two assignments suffice
 
