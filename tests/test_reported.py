@@ -5,6 +5,16 @@ from rattle_evolve.reported import Assignment, Conflict, solve, verify
 
 
 class Reported(unittest.TestCase):
+    def test_arbitrary_narrowing_is_insufficient_for_robustness(self):
+        base = [("fixed","x","y",0,0)]
+        def possible(lo,hi):
+            return isinstance(solve(base+[("uncertain","x","y",lo,hi)]),Assignment)
+        self.assertTrue(possible(0,1))
+        self.assertTrue(possible(0,2))
+        self.assertFalse(possible(1,3))
+        self.assertFalse(possible(1,2))  # intersection
+        self.assertTrue(possible(0,3))    # enclosing interval
+
     def test_old_assignment_fails_but_revised_problem_has_a_solution(self):
         rows = [("first","x","y",0,1)]
         earlier = Assignment({"x":0, "y":0})
