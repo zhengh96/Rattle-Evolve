@@ -20,6 +20,7 @@ Choose the decision you face and check which evidence you have. Each module link
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Could exact averaging leave too much variance? | [remaining](remaining.md) | Use online predictions based only on information retained by the proposed method. |
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |

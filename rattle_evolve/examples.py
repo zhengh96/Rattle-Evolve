@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from .allocation import fit
 from .shared_blocks import certify
 from .retained import regimes
-from . import fit_stress, label_path, reported, row_access
+from . import fit_stress, label_path, remaining, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -269,6 +269,14 @@ def _label_path() -> None:
     _expect(label_path.variance_floor(0, 31, minimum=d), Q(7))
 
 
+def _remaining() -> None:
+    labels = [0, 1] * 30
+    # In this synthetic fixture, a visible binary switch sets the response.
+    _expect(remaining.first_rejection(labels, [labels], fraction=0,
+                                      alpha=Q(4, 5), cells=2), 2)
+    _expect(remaining.first_rejection(labels, [[Q(1, 2)] * 60], fraction=0), None)
+
+
 def _reported() -> None:
     rows = [("p", "a", "b", 1, 2), ("q", "b", "c", 1, 2)]
     answer = reported.solve(rows)
@@ -521,6 +529,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "recheck": _recheck,
     "judge": _judge,
     "paired_variance": _paired_variance,
+    "remaining": _remaining,
     "reported": _reported,
     "retained": _retained,
     "shared_blocks": _shared_blocks,

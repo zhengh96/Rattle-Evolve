@@ -245,6 +245,12 @@
     "requires": "Supply exact rational probabilities, conditional means and conditional variances for each side. Pair labels freely, then draw independently using only each side's own label.",
     "avoid": "The minimum can fail for shared residual noise, cross-label effects, restricted matches or labels learned from the outcomes. Fitted moments describe a model only."
   },
+  "remaining": {
+    "question": "Would too much variance remain after exact conditional averaging?",
+    "entry": "first_rejection",
+    "requires": "Use an iid stream of bounded responses. Commit each forecast rule in advance. Predict each response from retained inputs and earlier observations only.",
+    "avoid": "Do not fit on future responses, tune on this stream, use correlated frames or interpret a missing rejection as evidence of success."
+  },
   "reported": {
     "question": "Can a single scale reproduce every reported difference within its own tolerance?",
     "entry": "solve",

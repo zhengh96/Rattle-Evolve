@@ -8,6 +8,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
+| A proposal to integrate out expensive variables | [Test how much variation would remain](research/remaining.md) | Each prediction may use only retained inputs and past records. |
 | A multistate free energy solver | [Check for lost contrasts using synthetic tables](research/fit_stress.md) | A small residual after rounding can describe a different table. |
 | Every attempted sample, including rejections | [Check a necessary budget for estimating a log ratio contrast](research/row_access.md) | The two alternatives must be possible even after accounting for prior knowledge. |
 | Repeated labels and a partially retained environment | [Bound how often an event must change](research/label_path.md) or [check a count variance target](research/count_motion.md) | Precise counts can coexist with correlated labels. Momentum reversal alone is insufficient for the variance calculation. |
