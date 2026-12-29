@@ -39,7 +39,7 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 50)
+        self.assertEqual(len(entries), 51)
         self.assertEqual(entries["allocation"]["entry"], "fit")
         self.assertEqual(entries["flow"]["entry"], "witness")
         from rattle_evolve.examples import EXAMPLES
@@ -122,6 +122,7 @@ class Library(unittest.TestCase):
             "linkage": ["Can missing links reverse a repeat decision?"],
             "stopped": ["Reusing rejection runs stopped at fixed success counts"],
             "likelihood": ["Can excellent fits disagree about a missing region?"],
+            "carryover": ["Did the calculator respond to the new setting?"],
             "midpoint": ["Buying fewer fresh draws at a geometric midpoint"],
             "repeat": ["When buying another measurement can hurt"],
         }

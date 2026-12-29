@@ -77,6 +77,12 @@
     "requires": "Preassign complete rows. Use the same mixture of conditionally iid runs in every archive, a fresh independent reference and a fixed symmetric selection rule with nonuniform inclusion probabilities. Small finite rational pilots only.",
     "avoid": "The result concerns expected squared error of the replaced mean. It gives no precision guarantee. Equal marginal inclusion probabilities, informative missingness and changing preparations across sources need separate analysis."
   },
+  "carryover": {
+    "question": "When I switch a setting at fixed input, does a reused calculator still report the previous result?",
+    "entry": "probe",
+    "requires": "Provide four independent sessions, two deterministic settings, eight vector reads and one absolute tolerance per component.",
+    "avoid": "Matching an earlier result cannot identify a cache bug. Check the actual inputs received and repeat with a reset."
+  },
   "clean": {
     "question": "How many checks must I reserve to accept a matching binary total?",
     "entry": "plan",
