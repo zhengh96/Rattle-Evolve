@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from .allocation import fit
 from .shared_blocks import certify
 from .retained import regimes
-from . import label_path, reported, row_access
+from . import fit_stress, label_path, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
 
@@ -27,6 +27,20 @@ def _allocation() -> None:
     _expect(plan.estimate([0, 0], [1, 2]), Q(6))
     _expect(plan.estimate([1, 0], [3, 2]), Q(6))
     _expect([plan.estimate([i, 0], [1, 1]) for i in (0, 1)], [Q(4), Q(2)])
+
+
+def _fit_stress() -> None:
+    from math import exp, fsum
+
+    def synthetic(rows):
+        f = [row[j] for j, row in enumerate(rows)]
+        weights = []
+        for row in rows:
+            terms = [exp(c-x) for c, x in zip(f, row)]
+            weights.append([v / fsum(terms) for v in terms])
+        return f, weights
+
+    _expect([r.status for r in fit_stress.check(synthetic)], ["pass"] * 6)
 
 
 def _archive() -> None:
@@ -485,6 +499,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "joint": _joint,
     "discount": _discount,
     "retarget": _retarget,
+    "fit_stress": _fit_stress,
     "fixed_truth": _fixed_truth,
     "flow": _flow,
     "cut_queries": _cut_queries,
