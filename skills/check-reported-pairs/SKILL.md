@@ -13,4 +13,6 @@ Write down the intended decision before converting the measurements. Name what s
 4. Run `python -m rattle_evolve --check reported` in an environment with the package installed. Call `rattle_evolve.reported.solve(rows)` with a list of five-tuples in the order in step 1, splitting bounds into lower and upper. Independently reconstruct the rows from the source and check with `verify(rows, answer)`.
 5. For a conflict, trace each signed ID to its source. Check whether one extra comparison, changed sign or overwritten replicate caused it. For a fit, retain the assignment, counts of missing records and scope of the conclusion. Neither outcome identifies a faulty measurement or establishes physical accuracy.
 
+If the requested comparisons change, solve the revised set again. A previously valid assignment might fail a new report even when another assignment satisfies both sets.
+
 If the experiment shares additional unknowns beyond a common item scale, use a joint model that retains those constraints. For example, with fixed predictions and one offset per laboratory, intersect the allowable offset intervals within each laboratory. Keep a small synthetic example when a change of scope alters the decision. Return a versioned correction only with evidence of what the recipient should do differently.

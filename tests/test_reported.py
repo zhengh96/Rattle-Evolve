@@ -5,6 +5,15 @@ from rattle_evolve.reported import Assignment, Conflict, solve, verify
 
 
 class Reported(unittest.TestCase):
+    def test_old_assignment_fails_but_revised_problem_has_a_solution(self):
+        rows = [("first","x","y",0,1)]
+        earlier = Assignment({"x":0, "y":0})
+        verify(rows, earlier)
+        revised = rows + [("second","x","y",1,2)]
+        with self.assertRaises(ValueError):
+            verify(revised,earlier)
+        self.assertIsInstance(solve(revised),Assignment)
+
     def test_no_unrequested_pair(self):
         # Two instruments agree on the two requested differences.
         rows = [("m1","a","b",2,2), ("m2","b","a",-2,-2),
