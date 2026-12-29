@@ -13,12 +13,13 @@ assert stationary(d) == Q(1, 12)
 assert reversible(d) == Q(1, 4)
 ~~~
 
-Each result bounds the expected fraction of adjacent observations at which X must change. A proposal allowing at most 5% changes in expectation is ruled out for 750 independent fair labels. Three independent fair labels alone cannot rule it out. The stronger 25% bound needs a stationary reversible Markov kernel and zero label moments at lags one and two.
+Each result bounds the expected fraction of adjacent observations at which X must change. A proposal allowing at most 5% changes in expectation is ruled out for 750 independent fair labels. Three independent fair labels alone cannot rule it out. The reversible calculation gives 25% under a stationary reversible Markov kernel with zero label moments at lags one and two. Independent refresh of the next label given the full previous state also suffices.
 
 ## Choosing the assumptions
 
 - Use `finite(d, n, epsilon=0)` for n labels. At every time require E[XL] ≥ d for the same signed event. Given each past label string of positive probability, including the empty history, require the next plus probability to lie within epsilon of one half. The rate denominator is n−1.
-- Use `stationary(d, epsilon=0)` for a stationary process with this conditional guarantee for arbitrarily long strings. This is exact at zero epsilon when only the scalar agreement is specified.
+- If the label probability is unknown but fixed and the labels are iid, use `uncertain_bias(delta, n, minimum=a)` with an interval [a, 1−a]. Use a guaranteed conditional event probability difference for delta. Do not pass a bound on a product moment without checking marginal balance. For example, `uncertain_bias(Q(1, 2), 750, minimum=Q(1, 4))` gives a positive lower bound even when the single-step bound is zero.
+- Use `stationary(d, epsilon=0)` for a stationary process with the conditional guarantee of `finite` for arbitrarily long strings. This is exact at zero epsilon when only the scalar agreement is specified.
 - Use `reversible(d, lag_two_upper=0)` for a stationary reversible Markov kernel with fair labels, zero lag-one product expectation and a proven upper bound on the lag-two product expectation. A nonzero square root is rounded upward. Check reversibility at the recorded times. See the [construction](#exact-stationary-flip-probability).
 - Use built-in integers or fractions.Fraction with built-in integer components. For a guaranteed lower bound d compare the returned value strictly against an upper budget. Round input evidence conservatively. One empirical autocorrelation estimate or a few observed label frequencies cannot certify the assumptions. If signs are not balanced, the probability gap alone need not equal E[XL].
 - Count changes of the event on the actual reported observations. Count restarts or substitutions that change the event. A high required rate need not imply many atom moves or long wall time. A low rate does not establish accuracy, mixing or feasibility.
@@ -51,6 +52,22 @@ $$
  n=E z_n^2+s\sum E o_t+\sum E o_t^2.
 $$
 The second identity follows by expanding the square before and after clipping and using independence of the next field from previous labels. For integer k≥0 the overshoot is zero or one except possibly the first boundary crossing of a half-integer barrier, where it is one half. Thereafter z lives on the unit grid anchored at either barrier. Consequently $F_n(k)/n\to 1/(k+1)$, since the boundary corrections are bounded in n. This proves the lower bound by taking each k first.
+
+The finite routine brackets the optimum by doubling and then uses binary search. Runtime can grow near the constant-word threshold. The search uses at most order $n^2\log n$ state updates in the worst case with integers of order n bits. Very long windows may be expensive.
+
+## An unknown fixed label probability
+
+Assume iid labels with a common $p\in[a,1-a]$ strictly between zero and one. At each time let the same event have conditional probability difference at least $\delta$ under plus versus minus. The probability that the event sign mismatches the label is at most $(1-a)(1-\delta)$. The probability of a label flip is at least $2a(1-a)$. Subtracting two mismatch bounds gives the adjacent contribution $2(1-a)(a+\delta-1)$.
+
+For a second bound, retain each plus with probability $a/p$ and each minus with probability $a/(1-p)$ using fresh randomness independent of the original process. This is just a proof device. For $a>0$ the retained labels are fair iid conditional on the mask. Their count M has mean C=2na. The expected **total** agreement on retained positions is at least $C\delta$ by summing one-time expectations. Conditional agreement given a particular mask need not be the same. Changes on the retained subsequence never exceed changes on the full sequence.
+
+The clipped recursion gives $F_m(k)\le m/(k+1)+(k+1)/4$ for integer k≥1, including the empty sequence. Indeed $\sum(o_t-o_t^2)\le1/4$ and $|z_m|-z_m^2/(k+1)$ is maximized on the clipping interval at $|z_m|=k/2$. Therefore
+
+$$
+q\ \ge\ \frac{C(\delta-1/(k+1))-(k+1)/4}{k(n-1)}.
+$$
+
+The routine maximizes this expression over integer k from 1 to n and returns the largest of it, zero and the adjacent bound. At a=0 it returns zero. No sharpness is claimed for this extension. It applies separately to a run conditional on a fixed bias if the assumptions hold under that conditioning. A selected subset of successful runs, a changing bias or history-dependent labels needs its own justification.
 
 ## Attainment when the environment need not be reversible
 

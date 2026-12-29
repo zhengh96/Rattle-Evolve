@@ -147,7 +147,7 @@
     "question": "How often must a distinguishing event change if successive labels are to look independent?",
     "entry": "finite",
     "requires": "Encode the label and the same event as signs. Supply a lower bound on their expected product at every time and a label count. Given each observed label history the next plus probability must be within epsilon of one half.",
-    "avoid": "Use the stationary limit only with an unlimited history guarantee. Use the reversible formula only for a stationary reversible Markov kernel with justified lag constraints. An unexcluded budget is inconclusive."
+    "avoid": "For a fixed but unknown iid label probability use uncertain_bias with a conditional event gap. Use the stationary limit only with an unlimited history guarantee. The reversible formula needs a stationary reversible Markov kernel with justified lag constraints. An unexcluded budget is inconclusive."
   },
   "linkage": {
     "question": "Can missing links to external references reverse a repeat decision?",

@@ -68,15 +68,45 @@ def finite(d, n, *, epsilon=0):
     # A constant sign chosen after seeing the string scores E|sum L_i|.
     if gap <= 0 or gap <= Q(comb(n-1, (n-1)//2), 2**(n-1)):
         return pair
-    best = None
-    for k in range(1, n+1):
-        bound = (n*gap - _score(n, k))/(k*(n-1))
-        # n*gap - score is concave in k. Once its ratio to k stops
-        # increasing, no later ratio is higher. k >= n forces a constant optimum.
-        if best is not None and bound <= best:
-            break
-        best = bound
-    return max(pair, best)
+
+    def bound(k):
+        return (n*gap - _score(n, k))/(k*(n-1))
+
+    # n*gap - score is concave in k. Once its ratio to k stops
+    # increasing, no later ratio is higher. k >= n forces a constant optimum.
+    # Bracket the first nonpositive difference before binary search.
+    lo = hi = 1
+    while hi < n and bound(hi+1) > bound(hi):
+        lo, hi = hi+1, min(n, 2*hi)
+    while lo < hi:
+        mid = (lo+hi)//2
+        if bound(mid+1) > bound(mid):
+            lo = mid+1
+        else:
+            hi = mid
+    return max(pair, bound(lo))
+
+
+def uncertain_bias(delta, n, *, minimum):
+    """Finite bound when the fixed iid label probability is in [minimum, 1-minimum].
+
+    Delta bounds the conditional event probability difference from below
+    at every time, with the same orientation. This is not a product moment
+    for imbalanced labels. Assumes both signs have positive probability.
+    """
+    delta = _probability(delta)
+    a = _probability(minimum, Q(1, 2))
+    if type(n) is not int or n < 2:
+        raise ValueError("n must be a built-in integer of at least two")
+    pair = max(Q(0), 2*(1-a)*(a+delta-1))
+    mass = 2*n*a
+    net = mass*delta - Q(1, 4)
+    if net <= 0:
+        return pair
+    # After thinning to fair labels, an analytic upper bound on the score
+    # gives a lower bound whose forward difference has sign 2*mass/(k+2)-net.
+    k = min(n, max(1, ceil(2*mass/net)-2))
+    return max(pair, (net - mass/(k+1) - Q(k, 4))/(k*(n-1)))
 
 
 def reversible(d, *, lag_two_upper=0):

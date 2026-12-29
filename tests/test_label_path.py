@@ -2,7 +2,7 @@ from fractions import Fraction as Q
 from itertools import product
 import unittest
 
-from rattle_evolve.label_path import _score, finite, stationary, reversible
+from rattle_evolve.label_path import _score, finite, stationary, reversible, uncertain_bias
 
 
 class LabelPath(unittest.TestCase):
@@ -53,6 +53,34 @@ class LabelPath(unittest.TestCase):
         q = reversible(Q(1, 2), lag_two_upper=Q(1, 5))
         self.assertGreaterEqual((Q(1, 2)-2*q)**2, Q(3, 20))
         self.assertLess((Q(1, 2)-2*q)**2-Q(3, 20), Q(1, 10**12))
+
+    def test_finite_maximum_near_constant_solution(self):
+        from math import comb
+        for n in (25, 32, 63):
+            d = Q(comb(n-1, (n-1)//2), 2**(n-1)) + Q(1, 2**(n+4))
+            self.assertEqual(finite(d, n), max((n*d - _score(n, k))/(k*(n-1))
+                                               for k in range(1, n+1)))
+
+    def test_thinning(self):
+        from math import comb
+        for n in range(2, 13):
+            for a in (Q(0), Q(1, 5), Q(1, 2)):
+                keep = 2*a
+                for k in range(1, n+1):
+                    exact = sum(comb(n, m) * keep**m * (1-keep)**(n-m) * _score(m, k)
+                                for m in range(n+1))
+                    self.assertLessEqual(exact, n*keep/(k+1) + Q(k+1, 4))
+                for i in range(11):
+                    d = Q(i, 10)
+                    full = max([Q(0), 2*(1-a)*(a+d-1)] + [
+                        (n*keep*(d-Q(1, k+1))-Q(k+1, 4))/(k*(n-1)) for k in range(1, n+1)])
+                    self.assertEqual(uncertain_bias(d, n, minimum=a), full)
+                    self.assertLessEqual(full, finite(d, n))
+        self.assertEqual(uncertain_bias(1, 8, minimum=Q(1, 4)), Q(3, 8))
+        self.assertGreater(uncertain_bias(Q(1, 2), 750, minimum=Q(1, 4)), 0)
+        self.assertEqual(uncertain_bias(Q(1, 2), 3, minimum=Q(1, 2)), 0)
+        with self.assertRaises(ValueError):
+            uncertain_bias(1, 5, minimum=Q(3, 5))
 
     def test_inputs(self):
         for bad in (True, -1, 2, 0.2, "1", Q(11, 10)):
