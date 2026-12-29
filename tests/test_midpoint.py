@@ -1,3 +1,4 @@
+from decimal import Decimal, localcontext
 from fractions import Fraction as Q
 from itertools import product
 from random import Random
@@ -75,6 +76,63 @@ class Midpoint(unittest.TestCase):
                 m.sample(x,y,1,lambda k: (0,)*k,lambda n: value)
         with self.assertRaises(ValueError):
             m.sample(x,y,2,lambda k: (),Random(22).randrange)
+
+    def test_default_selection_on_archives(self):
+        # Average over both acquisition and replay. Mark each fresh purchase
+        # separately from its value, which may match an archived point.
+        rng = Random(803)
+        def acquire(side, count):
+            marks = tuple(side if rng.randrange(10) else 1-side for _ in range(count))
+            return m.Run(count, marks, tuple((Q(1,9), 9)[x] for x in marks))
+        def fresh(k):
+            nonlocal bought
+            bought = True
+            return [rng.randrange(2) for _ in range(k)]
+        free = zero = total = 0
+        trials = 10000
+        for _ in range(trials):
+            bought = False
+            first, _ = m.sample(acquire(0,1), acquire(1,2), 2, fresh, rng.randrange)
+            total += first == 0
+            if not bought:
+                free += 1
+                zero += first == 0
+        self.assertGreater(free, 1500)
+        self.assertLess(abs(zero/free - 19/118), 0.05)
+        self.assertLess(abs(total/trials - 0.5), 0.025)
+
+    def test_default_selection_by_path_enumeration(self):
+        # Independent calculation. Every trial hits, so the source speeds
+        # are proportional to the remaining capacities. Sum every free path.
+        with localcontext() as ctx:
+            ctx.prec = 60
+            def law(f, g, left):
+                free = [[Decimal(0) for _ in g] for _ in f]
+                def visit(a, b, word, mass):
+                    if len(word) == 2:
+                        free[word[0]][word[1]] += mass
+                        return
+                    if not a or not b:
+                        return
+                    for i, (x, y) in enumerate(zip(f, g, strict=True)):
+                        keep = 2 * Decimal(a*b*x*y).sqrt() / (a*x+b*y)
+                        for u, v, weight in ((a-1,b,a*x), (a,b-1,b*y)):
+                            hit = mass * weight / ((a+b)*sum(f))
+                            visit(u, v, word+(i,), hit*keep)
+                            visit(u, v, word, hit*(1-keep))
+                self.assertEqual(sum(f), sum(g))
+                visit(left, 2, (), Decimal(1))
+                total = sum(map(sum, free))
+                return [sum(row)/total for row in free]
+            root = Decimal(2).sqrt()
+            cases = [
+                ((9,1), (1,9), 1, 0, Decimal(19)/118),
+                ((9,1), (1,9), 2, 0, Decimal(1)/2),
+                ((4,1,2), (1,4,2), 2, 2, (63+35*root)/(189+104*root)),
+            ]
+            for f, g, left, atom, expected in cases:
+                with self.subTest(f=f, left=left):
+                    self.assertLess(abs(law(f, g, left)[atom] - expected), Decimal("1e-55"))
 
     def test_exact_equal_capacity_counterexample(self):
         # Independent two-atom model. Per-tick label odds 4:1, success always.
