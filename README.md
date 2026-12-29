@@ -37,6 +37,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**Sampling correction in 0.3.0rc42.** Fixed-width components in a Python `Fraction` could change which [midpoint draws](research/midpoint.md) were retained in rc37–rc41. Reconstruct affected runs from intact inputs and recompute the draws and dependent results.
+
 [Can a different starting label rescue path overlap?](research/bar.md#before-changing-the-starting-label) Screen all label choices with one randomized or paired pilot. Use the raw works before any selection correction. A small ceiling suggests changing the switching protocol if the goal requires overlapping paths.
 
 [Can missing endpoint labels change a work-based decision?](research/bar.md#when-a-path-must-end-in-a-specified-region) Use `bar.return_residuals` when you know how many paths reached each target but some links to individual works have been lost. Check both extreme assignments before recovering more labels.
