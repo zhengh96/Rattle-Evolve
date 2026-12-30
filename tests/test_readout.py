@@ -1,6 +1,6 @@
 import unittest
 from fractions import Fraction as F
-from itertools import combinations
+from itertools import combinations, product
 
 from rattle_evolve.readout import compare
 
@@ -15,6 +15,36 @@ def quadratic(matrix, c):
 
 
 class TestReadout(unittest.TestCase):
+    def test_three_steps_by_pool_sequence(self):
+        # Use pool labels as the Markov states and enumerate three successive reports.
+        a = [[0,2,4], [3,1,0], [1,0,1]]
+        mass = list(map(sum, a))
+        marginal = list(map(sum, zip(*a)))
+        reading = [F(2,3), -1, F(3,2)]
+        size = sum(mass)
+        mean = sum(m*x for m,x in zip(marginal, reading))/size
+        report = [sum(w*x for w,x in zip(row, reading))/s for row,s in zip(a, mass)]
+
+        def jump(i, j):
+            return sum(F(x*y, mass[i]*m) for x,y,m in zip(a[i], a[j], marginal))
+
+        direct = F(0)
+        for i,j,k in product(range(3), repeat=3):
+            probability = F(mass[i], size)*jump(i,j)*jump(j,k)
+            direct += probability*(report[i]+report[j]+report[k]-3*mean)**2/3
+        out = compare(a, [marginal], [reading], steps=3)
+        self.assertEqual(out.baseline[0][0], direct)
+        self.assertEqual(out.candidate[0][0], 0)
+        self.assertIsNone(out.worse)
+
+    def test_equal_variance_and_cross_term(self):
+        # Two projections preserve different features. The first linear combination ties.
+        a = [[1,1,0,0], [0,0,1,1], [1,1,1,1]]
+        b = [[1,0,1,0], [0,1,0,1], [1,1,1,1]]
+        out = compare(a,b,[[2,0,0,-2],[1,1,-1,-1]])
+        self.assertEqual(out.baseline[0][0], out.candidate[0][0])
+        self.assertGreater(quadratic(out.candidate, out.worse), quadratic(out.baseline, out.worse))
+
     def test_combination(self):
         first = compare(FINE, COARSE, STATE, steps=1)
         self.assertIsNone(first.worse)

@@ -1,5 +1,7 @@
 # Can changing the selection rule meet a variance target?
 
+If each step reports the mean over the pool, see [compare conditional reports](readout.md). This page concerns the state that gets selected.
+
 Use this before spending more effort tuning which **one** candidate to keep. The candidate generator, including duplicate and failed proposals, must already have a known finite law. The observable is membership outside a distinguished state, numbered zero.
 
 ```python

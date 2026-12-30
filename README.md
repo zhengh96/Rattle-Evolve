@@ -8,6 +8,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
+| Two finite heat baths reporting conditional means | [Check a whole family of future readings](research/readout.md) | Every single component and every pairwise difference can improve while a weighted contrast gets worse. |
 | A proposal to integrate out expensive variables | [Test how much variation would remain](research/remaining.md) | Each prediction may use only retained inputs and past records. |
 | A multistate free energy solver | [Check for lost contrasts using synthetic tables](research/fit_stress.md) | A small residual after rounding can describe a different table. |
 | Every attempted sample, including rejections | [Check a necessary budget for estimating a log ratio contrast](research/row_access.md) | The two alternatives must be possible even after accounting for prior knowledge. |
