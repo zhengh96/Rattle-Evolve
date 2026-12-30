@@ -1,6 +1,6 @@
 # Will a new heat bath help every planned reading?
 
-A colleague wants to merge two candidate pools. Each state probability and each pairwise difference improves in the long run. Can a later researcher safely inherit that decision for any weighted combination?
+A colleague wants to merge two candidate pools. The long-run variance decreases for every state indicator and every pairwise difference. Can a later researcher safely inherit that decision for any weighted combination?
 
 ## Check a decision
 
