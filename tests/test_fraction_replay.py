@@ -7,11 +7,11 @@ import unittest
 
 
 class Replay(unittest.TestCase):
-    def run_file(self, body, *flags, product="def check(x): return x > 0"):
+    def run_file(self, body, *flags, product="def check(x): return x > 0", setup=""):
         with TemporaryDirectory() as temp:
             client = Path(temp)/"test_client.py"
             client.write_text("import unittest\nfrom fractions import Fraction as F\n"
-                              "import product\nclass Example(unittest.TestCase):\n"
+                              "import product\n"+setup+"\nclass Example(unittest.TestCase):\n"
                               "    def test_case(self):\n        "+body+"\n", encoding="utf-8")
             (Path(temp)/"product.py").write_text(product+"\n",encoding="utf-8")
             cmd = [sys.executable, "-B"]
@@ -35,3 +35,26 @@ class Replay(unittest.TestCase):
         for call in ("self.assertTrue(product.check(1))","self.assertFalse(product.check(F(1)))",
                      "x=F(2,3); self.assertTrue(x>0)"):
             self.assertEqual(self.run_file(call).returncode,2)
+
+    def test_loading_failures(self):
+        for setup in ("import missing_replay_module", "raise SystemExit(0)", "if"):
+            result = self.run_file("pass", setup=setup)
+            self.assertEqual(result.returncode,2)
+            self.assertFalse(json.loads(result.stdout)["success"])
+
+    def test_only_successful_tests_can_confirm_reach(self):
+        for setup,body in (
+            ("product.check(F(1))", "pass"),
+            ("", "product.check(F(1)); self.skipTest('fixture')\n    def test_other(self): pass"),
+            ("", "pass\n    @unittest.expectedFailure\n    def test_expected(self):\n"
+                 "        product.check(F(1)); self.fail()"),
+        ):
+            p = self.run_file(body,setup=setup,product="def check(x): return bool(x)")
+            self.assertEqual(p.returncode,2,p.stdout)
+            self.assertFalse(json.loads(p.stdout)["reached"])
+
+    def test_shadowed_import_and_local_name(self):
+        p = self.run_file("F=lambda n: saved(n); product.check(F(1))",setup="saved=F")
+        self.assertEqual(p.returncode,2)
+        p = self.run_file("_replay_fraction=lambda x:x; product.check(F(1))")
+        self.assertEqual(p.returncode,1,p.stderr)

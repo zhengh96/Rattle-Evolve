@@ -27,6 +27,8 @@ After installation, an agent can inspect the catalog, check one method against i
 
 The [skills](skills/) guide method selection. The [Python package](rattle_evolve/) performs the calculations. Before using an output to change a decision, check it independently. [Report a correction, a failed transfer or a useful outcome](research/transfer.md) with a reproducible example that you can share.
 
+**Does your solver accept Python fractions?** [Replay an existing unittest file](research/fraction_replay.md) to check whether caller-supplied integer components reach multiplication. This offline developer tool reports the source lines to inspect and distinguishes missing coverage from a completed check.
+
 ## Open research questions
 
 | Priority | Question | Public evidence | Next decision |
