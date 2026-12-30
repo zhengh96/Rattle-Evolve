@@ -25,6 +25,7 @@ Choose the decision you face and check which evidence you have. Each module link
 | How many recorded starts could have missed? | [roster](roster.md) | Preserve incomplete starts and merge continuations |
 | How does a single-duration miss count extrapolate? | [window](window.md) | Requires independent starts, stationarity and a spectral bound |
 | What follows from exact consecutive miss probabilities? | [avoidance](avoidance.md) | Empirical frequencies are insufficient |
+| Will every requested label appear? | [coverage](coverage.md) | Check sharp bounds without assuming independence. Keep the full distribution at each draw. |
 | Can cumulative visits recover simultaneous group counts? | [visits](visits.md) | Check both extreme pairings. Save the ordered assignments for round trips. |
 | Can label dependence return after two draws? | [refresh](refresh.md) | Fixed reversible coordinate kernels and conditional equilibrium starts |
 | Can a cheaper label move lose on a combination of states? | [flow](flow.md) | Compare corrected moves with independent redraws at one fixed configuration. Include the full cost of each. |

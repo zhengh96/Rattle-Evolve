@@ -3,6 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
+    coverage,
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
     judge, midpoint, pairing, pooling, prefix, profile_box, refresh, repeat, retention, tilt, window,
 )
@@ -35,6 +36,15 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_coverage(self):
+        p = [[supplied(1, 3), supplied(2, 3)]] * 2
+        result = coverage.bounds(p)
+        self.assertEqual(result.upper, F(2, 3))
+        self.assertTrue(coverage.verify(p, result))
+        self.assertTrue(coverage.verify(p, coverage.Bounds(
+            supplied(0), supplied(2, 3), (0,), (),
+            ((supplied(1, 3), supplied(1, 3)),) * 2)))
+
     def test_midpoint_canonicalizes_before_comparing_and_thinning(self):
         right = midpoint.Run(1, ("right",), (1,))
         for ratio in (supplied(1, 8), supplied(8, 1)):
