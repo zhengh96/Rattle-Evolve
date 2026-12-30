@@ -37,7 +37,7 @@ class TestReadout(unittest.TestCase):
             self.assertEqual(out.baseline, out.candidate)
             self.assertEqual(out.candidate[1], (0,0))
             # Correlation of the conditional reports at lag j is (1/9)^j.
-            factor = F(5,4) if n is None else 1+2*sum(F(n-j,n)*F(1,9)**j for j in range(1,n))
+            factor = F(5,4) if n is None else F(1)+2*sum(F(n-j,n)*F(1,9)**j for j in range(1,n))
             self.assertEqual(out.baseline[0][0], factor/36)
 
     def test_degenerate(self):
