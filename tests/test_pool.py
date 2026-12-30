@@ -6,6 +6,15 @@ from rattle_evolve.pool import certify, optimize
 
 
 class PoolTests(unittest.TestCase):
+    def test_multilevel_tie_after_dropping_a_cut(self):
+        rows = [[0, 0, 4, 1, 0], [1, 0, 0, 1, 2], [1, 0, 0, 0, 0],
+                [0, 1, 0, 0, 2], [2, 1, 0, 0, 0], [9, 0, 0, 2, 0]]
+        out = optimize(rows)
+        self.assertEqual(out.potential, tuple(F(x, 189) for x in (0, 260, 702, 338, 338)))
+        self.assertEqual(out.ratio, F(4709, 1323))
+        self.assertEqual(out.flows[1][0, 3], F(2, 13))
+        self.assertEqual(out.flows[1][0, 4], F(11, 13))
+
     def test_equal_cost_decision_reverses(self):
         for p, q, ratio in ((F(1, 2), F(1, 2), F(9, 5)),
                             (F(3, 100), F(1, 100), F(90897, 148505))):
