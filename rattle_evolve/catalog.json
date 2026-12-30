@@ -281,6 +281,12 @@
     "requires": "Supply both paths as rational displacement vectors of one common positive dimension and use a rational threshold.",
     "avoid": "Do not pass absolute waypoints as displacements."
   },
+  "pool": {
+    "question": "Can any reversible selector within fixed candidate pools reach my variance target?",
+    "entry": "optimize",
+    "requires": "Give joint stationary mass by pool and current state in common exact units, with 2 to 8 connected states. Read the indicator of a nonzero state once per step.",
+    "avoid": "The bound needs detailed balance within each pool. It does not compare different pool generators, burn-in, parallel costs or estimators that also use unselected candidates."
+  },
   "pooling": {
     "question": "Does blending a single reading with a historical prediction reduce squared error against the mean of the other readings?",
     "entry": "excess",
