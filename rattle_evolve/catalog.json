@@ -299,6 +299,12 @@
     "requires": "Supply at least two rational readings in common units. Fix the rational historical prediction and its rational weight in [0, 1] before inspecting the readings.",
     "avoid": "Do not infer future performance from a replay of correlated repeats."
   },
+  "prefix": {
+    "question": "Can a shared random prefix affect a selection from a larger pool?",
+    "entry": "bound",
+    "requires": "An iid pool, a context that stops after reading a prefix, justified tail probability bounds and a fixed number of winners ranked by independent per-item keys using the same rule.",
+    "avoid": "Do not use with context-dependent scores, shared ranking noise, whole-pool statistics, unknown stopping tails or as a bound on unbounded expectations."
+  },
   "profile_box": {
     "question": "How small can the sum of 4p_i(1-p_i) get when p_i = x/(x+c_i) must sum to a fixed integer?",
     "entry": "minimize",

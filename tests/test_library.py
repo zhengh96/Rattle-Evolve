@@ -153,6 +153,7 @@ class Library(unittest.TestCase):
             "pool": ["Can changing the selection rule meet a variance target?"],
             "readout": ["Will a new heat bath help every planned reading?"],
             "pooling": ["When does a fixed historical contribution help?"],
+            "prefix": ["Can selecting from a pool dilute dependence on earlier draws?"],
             "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
                             "A sharp ratio condition for nonintegral totals"],
             "linkage": ["Can missing links reverse a repeat decision?"],
