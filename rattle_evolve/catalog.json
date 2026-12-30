@@ -137,6 +137,12 @@
     "requires": "Pass a nonempty dict of equal-width binary words after an initial zero and positive integer counts. Use one nonnegative score whose conditional mean is bounded by the odds of one for every stationary binary process.",
     "avoid": "The maximum is retrospective. Never treat a score selected on its own evaluation data as an independent estimate. Changing the sampling protocol or giving records separate rules changes the question."
   },
+  "readout": {
+    "question": "Will a new heat bath help every planned reading?",
+    "entry": "compare",
+    "requires": "Supply two connected finite joint pool mass tables with identical state probabilities in matching order. Report the exact pool mean at every stationary step. Specify the span of state readings.",
+    "avoid": "A comparison at equal step counts does not cover unequal costs, fixed starts, nonlinear transformations or updating from a different conditional law."
+  },
   "recheck": {
     "question": "Can any adaptive estimator meet my remeasurement budget even if the old table is correct?",
     "entry": "minimum_checks",

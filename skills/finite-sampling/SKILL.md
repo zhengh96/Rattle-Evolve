@@ -1,9 +1,11 @@
 ---
 name: finite-sampling
-description: Plan how to pair starting conditions before sampling. Audit repeated accuracy claims without a reference, small importance samples, incomplete runs, stationary miss probabilities or loss of information in a funding decision.
+description: Compare finite heat baths reporting conditional means. Plan paired starts and audit repeated accuracy claims without a reference, small importance samples, incomplete runs, stationary miss probabilities or information loss before a funding decision.
 ---
 
 Use the reviewed package and record the version, question, assumptions, inputs and decision threshold.
+
+When comparing candidate pools, identify the quantity saved at each step. If a stationary chain redraws exactly from a pool and reports its conditional mean, use `python -m rattle_evolve --show readout`. Keep the joint pool and state masses. Check the returned combination by summing over short sequences of pools or using an independent long-run calculation. A loss on a combination outside the intended question may be irrelevant. For a chain reporting only the selected state, `--show pool` addresses a specific occupancy objective. Neither comparison identifies the best wall-clock performance from a list of acceptance counts.
 
 Before coupling two starts to reduce the variance of a difference, check that the labels are available before launch. If the two continuations are independent and each uses only its own label, run `python -m rattle_evolve --show paired_variance`. Compare the minimum with the variance budget. Record where the conditional moments came from. If estimated, test the plan on fresh outcomes before making a savings claim. Shared noise after launch needs a different check.
 

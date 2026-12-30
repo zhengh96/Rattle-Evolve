@@ -9,7 +9,7 @@ from .retained import regimes
 from . import fit_stress, label_path, remaining, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
-from . import pool
+from . import pool, readout
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
@@ -249,6 +249,22 @@ def _pool() -> None:
     result = pool.optimize(rows)
     _expect(result.ratio, Q(5, 3))
     _expect(pool.certify(rows, (0, 3, 4), result.flows), result.ratio)
+
+
+def _readout() -> None:
+    fine = [[1, 1, 1], [1, 1, 2], [1, 2, 1]]
+    merged = [[2, 2, 3], [1, 2, 1]]
+    readings = [[1, 0, 0], [0, 1, 0]]
+    _expect(readout.compare(fine, merged, readings, steps=1).worse, None)
+    result = readout.compare(fine, merged, readings)
+    _expect(result.baseline[0][0], Q(145, 103818))
+    _expect(result.candidate[0][0], Q(353, 1080772))
+    if result.worse is None:
+        raise AssertionError("A weighted reading must get worse.")
+    x, y = result.worse
+    def risk(m):
+        return x*x*m[0][0] + 2*x*y*m[0][1] + y*y*m[1][1]
+    _expect(risk(result.candidate) > risk(result.baseline), True)
 
 
 def _paired_variance() -> None:
@@ -540,6 +556,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "judge": _judge,
     "paired_variance": _paired_variance,
     "pool": _pool,
+    "readout": _readout,
     "remaining": _remaining,
     "reported": _reported,
     "retained": _retained,
