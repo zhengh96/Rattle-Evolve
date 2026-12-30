@@ -365,6 +365,12 @@
     "requires": "Four simultaneous positive rational intervals for population moments at quarter and half work in both directions. Common support and an exact fourth-power density tilt.",
     "avoid": "Empirical averages alone give no coverage guarantee. Do not infer equilibration from a pass or failed sampling from a rejection."
   },
+  "panels": {
+    "question": "Which measurement panel should I buy to identify a violated difference bound at minimum worst-case cost?",
+    "entry": "options",
+    "requires": "Persistent scalar readings, closed intervals on signed differences, fixed panel membership and positive integer costs. Any one violated report suffices.",
+    "avoid": "No drift, missing results or extra priors. A budget with no guarantee does not certify accuracy. Use reply to exhibit a counterexample to a proposed first purchase."
+  },
   "coverage": {
     "question": "Can every requested label be seen at least once given only the distribution at each draw?",
     "entry": "bounds",
