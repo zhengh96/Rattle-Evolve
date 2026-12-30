@@ -9,7 +9,7 @@ from .retained import regimes
 from . import fit_stress, label_path, remaining, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
-from . import coverage, pool, prefix, readout
+from . import coverage, panels, pool, prefix, readout
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
@@ -516,6 +516,14 @@ def _tilt() -> None:
     _expect(tilt.assess(wider, ratio=(1, 1)).feasible, True)
 
 
+def _panels() -> None:
+    edges = [(i, (i + 1) % 4, 1, 2) for i in range(4)]
+    offers = [(2, (i,)) for i in range(4)] + [(3, (0, 2))]
+    _expect(panels.options(4, edges, offers, {}, 5), (5, "buy", (4,)))
+    readings = panels.reply(4, edges, offers, {}, 5, 0)
+    _expect(panels.options(4, edges, offers, readings, 3), None)
+
+
 def _coverage() -> None:
     p = [[Q(x, 10) for x in row] for row in [(4, 4, 2), (1, 1, 8), (1, 1, 8)]]
     result = coverage.bounds(p)
@@ -594,6 +602,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "row_access": _row_access,
     "tilt": _tilt,
     "coverage": _coverage,
+    "panels": _panels,
     "visits": _visits,
     "window": _window,
 }

@@ -3,7 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
-    coverage,
+    coverage, panels,
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
     judge, midpoint, pairing, pooling, prefix, profile_box, refresh, repeat, retention, tilt, window,
 )
@@ -36,6 +36,14 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_panels(self):
+        edges = [(0, 1, supplied(1, 3), supplied(1, 3))]
+        orders = [(1, (1,))]
+        reading = {0: supplied(2, 3)}
+        self.assertIsNone(panels.options(2, edges, orders, reading, 1))
+        self.assertEqual(panels.reply(2, edges, orders, reading, 1, 0)[1], 1)
+        self.assertIsNone(panels.options(2, edges, orders, {**reading, 1: supplied(1)}, 0))
+
     def test_coverage(self):
         p = [[supplied(1, 3), supplied(2, 3)]] * 2
         result = coverage.bounds(p)
