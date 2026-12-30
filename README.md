@@ -8,6 +8,7 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
+| A label distribution at each draw | [Bound the chance of seeing every required label](research/coverage.md) | A probability conditional on the path so far may not be the marginal at that draw. |
 | Two outputs using the same initial random draws | [Bound dependence after ranking candidates](research/prefix.md) | Returning the full pool or letting the context change scores invalidates the bound. |
 | Two finite heat baths reporting conditional means | [Check a whole family of future readings](research/readout.md) | Every single component and every pairwise difference can improve while a weighted contrast gets worse. |
 | A proposal to integrate out expensive variables | [Test how much variation would remain](research/remaining.md) | Each prediction may use only retained inputs and past records. |

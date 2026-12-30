@@ -42,7 +42,8 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 63)
+        self.assertEqual(len(entries), 64)
+        self.assertEqual(entries["coverage"]["entry"], "bounds")
         self.assertEqual(entries["prefix"]["entry"], "bound")
         self.assertEqual(entries["readout"]["entry"], "compare")
         self.assertEqual(entries["pool"]["entry"], "optimize")
@@ -136,6 +137,7 @@ class Library(unittest.TestCase):
             "count_gap": ["Can later running means identify a missing count?"],
             "grouped": ["Which pilot records must stay linked?"],
             "mixed": ["Can separate archives answer a new selection question?"],
+            "coverage": ["Will every requested label appear?"],
             "visits": ["Which simultaneous visits can a table still identify?"],
             "continuation": ["Which of three runs should we finish?"],
             "archive": ["How much can archiving change a future MBAR fit?"],

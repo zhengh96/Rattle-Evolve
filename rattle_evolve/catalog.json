@@ -365,6 +365,12 @@
     "requires": "Four simultaneous positive rational intervals for population moments at quarter and half work in both directions. Common support and an exact fourth-power density tilt.",
     "avoid": "Empirical averages alone give no coverage guarantee. Do not infer equilibration from a pass or failed sampling from a rejection."
   },
+  "coverage": {
+    "question": "Can every requested label be seen at least once given only the distribution at each draw?",
+    "entry": "bounds",
+    "requires": "One categorical draw per row. Exact unconditional marginal probabilities in common column order. Keep optional columns intact.",
+    "avoid": "The endpoints allow arbitrary dependence. Do not substitute conditional probabilities from one realized path, empirical counts or simultaneous draws."
+  },
   "visits": {
     "question": "How many times could two windows have held different groups simultaneously?",
     "entry": "bounds",
