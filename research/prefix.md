@@ -35,4 +35,6 @@ Pay P(K>c) for the full replacement branch. On the remaining branch, the ordered
 
 ## Recheck or replace
 
-Run `python -m rattle_evolve --check prefix`. The packaged test enumerates fair-bit records and tie permutations for a data-dependent stopping time, then computes total variation directly from counts. Arithmetic uses exact fractions, with one pass over the supplied bounds and potentially growing denominators. The script cannot verify the sampling assumptions. When they fail, reconstruct the actual joint law or replay with separate streams. A useful improvement includes a reproducible example, its sampling law and an independent joint calculation. Removing the call restores the original workflow.
+Run `python -m rattle_evolve --check prefix` to check the 11/36 example. From the source root, run `python -m unittest discover -s tests -p test_prefix.py` for an independent check. It enumerates fair-bit records and tie permutations for a data-dependent stopping time, then computes total variation directly from counts.
+
+The bound uses exact fractions, with one pass over the supplied bounds and potentially growing denominators. The script cannot verify the sampling assumptions. When they fail, reconstruct the actual joint law or replay with separate streams. A useful improvement includes a reproducible example, its sampling law and an independent joint calculation. Removing the call restores the original workflow.
