@@ -42,7 +42,8 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 60)
+        self.assertEqual(len(entries), 61)
+        self.assertEqual(entries["pool"]["entry"], "optimize")
         self.assertEqual(entries["remaining"]["entry"], "first_rejection")
         self.assertEqual(entries["fit_stress"]["entry"], "check")
         self.assertEqual(entries["row_access"]["entry"], "audit")
@@ -148,6 +149,7 @@ class Library(unittest.TestCase):
             "conditional": ["Taking expectations after solving a nonlinear equation"],
             "group_risk": ["How much error can a grouped sampling plan incur?"],
             "contrast": ["From residuals to a simultaneous error bound for finite MBAR"],
+            "pool": ["Can changing the selection rule meet a variance target?"],
             "pooling": ["When does a fixed historical contribution help?"],
             "profile_box": ["Where can the minimum of a balanced logistic sum occur?",
                             "A sharp ratio condition for nonintegral totals"],

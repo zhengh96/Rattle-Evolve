@@ -33,6 +33,7 @@ Choose the decision you face and check which evidence you have. Each module link
 
 | Question | Module | Essential distinction |
 |---|---|---|
+| Can a better selection rule reach the required variance? | [pool](pool.md) | Keep the joint pool masses fixed. Compare with a serial sampler retaining every reading at equal proposal cost. |
 | How much variance could matching the starting conditions remove? | [paired_variance](paired_variance.md) | Independent draws after pairing, each using only its own label |
 | Could a step that retains observed scores change signs often enough? | [retained](retained.md) | Equal sign probabilities at stationarity and documented dependence among copies |
 | Can all attempted rows still be insufficient? | [row_access](row_access.md) | Include every rejection, specify which masses remain unknown and count any additional sources |

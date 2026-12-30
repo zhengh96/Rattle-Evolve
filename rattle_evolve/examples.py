@@ -9,6 +9,7 @@ from .retained import regimes
 from . import fit_stress, label_path, remaining, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
+from . import pool
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
@@ -241,6 +242,13 @@ def _growth() -> None:
     _expect(growth.bounds(3, half, 20), (half, half))
     _expect(growth.periodic_rate(3, half, 1, (1, 0)), half)
     _expect(growth.periodic_rate(3, half, 1, (0, 1)), None)
+
+
+def _pool() -> None:
+    rows = [[2, 1, 0], [0, 1, 1]]
+    result = pool.optimize(rows)
+    _expect(result.ratio, Q(5, 3))
+    _expect(pool.certify(rows, (0, 3, 4), result.flows), result.ratio)
 
 
 def _paired_variance() -> None:
@@ -531,6 +539,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "recheck": _recheck,
     "judge": _judge,
     "paired_variance": _paired_variance,
+    "pool": _pool,
     "remaining": _remaining,
     "reported": _reported,
     "retained": _retained,

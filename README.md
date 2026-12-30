@@ -42,6 +42,8 @@ Both questions remain open. The examples establish what can be checked under sta
 
 ## Should I reuse a sampling plan?
 
+**Is it worth tuning how I pick a candidate?** [Find the best reversible selection rule](research/pool.md) for fixed finite pools and an occupancy indicator. Check the optimality certificate separately. Compare against a serial sampler that keeps every reading when those readings are free.
+
 **Can I save runs by pairing starting conditions?** [Find the best label pairing](research/paired_variance.md) before drawing the outcomes. The variance that remains within each group sets a floor on what matching alone can achieve.
 
 **Is it cheaper to reuse the same draws for two estimates?** [Check which sharing policy the saved moments justify](research/shared_blocks.md). Two studies can agree on the entire joint distribution under full sharing and still need different policies.
