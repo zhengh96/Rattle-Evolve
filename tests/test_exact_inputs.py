@@ -4,7 +4,7 @@ import unittest
 
 from rattle_evolve import (
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
-    judge, midpoint, pairing, pooling, profile_box, refresh, repeat, retention, tilt, window,
+    judge, midpoint, pairing, pooling, prefix, profile_box, refresh, repeat, retention, tilt, window,
 )
 
 
@@ -115,6 +115,7 @@ class ExactInputs(unittest.TestCase):
                 judge.Run(key, {0: q, 1: 1}, {q: 1}, {1: 1}) for key in ("a", "b")),
             "pairing": lambda q: pairing.capture([[[q, 0], [0, 1]]], [0, 1]),
             "pooling": lambda q: pooling.excess([q, 1], q, q),
+            "prefix": lambda q: prefix.bound(10, 1, [1, q, 0]),
             "profile_box": lambda q: profile_box.minimize_fractional([(q, 1), (1, 1)], q),
             "refresh": lambda q: refresh.audit([[q, 0], [0, q]], [[q, 0], [0, q]], q),
             "repeat": lambda q: repeat.evaluate(
