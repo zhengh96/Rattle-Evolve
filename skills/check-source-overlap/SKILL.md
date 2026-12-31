@@ -32,4 +32,6 @@ These extremes describe sensitivity to selection. They do not estimate uncertain
 
 The exact search splits disconnected groups and can take exponential time within a group. It refuses connected overlap groups above 20 eligible cases. For larger inputs use a binary optimizer such as [SciPy MILP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) with one variable per case, one capacity per unit, then fix the optimum count and solve both signed objectives. Check optimality and replay integer witnesses. For prospective splitting by similarity consider [DataSAIL](https://doi.org/10.1038/s41467-025-58606-8).
 
+The two witnesses can share cases with each other. The CLI also obeys Python's integer-to-decimal conversion limit. Even with tiny groups, the number of panels can have thousands of digits. A conversion error means no report. Keep the limit in place and inspect smaller groups separately, or call `audit(data)` directly with Python integers.
+
 Keep the input ledger unchanged. To revise the check, retain a shareable counterexample, add a regression against exhaustive enumeration and record which decision changed. Revert by removing this standalone directory or using your previous wheel.
