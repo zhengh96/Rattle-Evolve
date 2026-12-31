@@ -11,6 +11,14 @@ Compare fresh agents, fixed written guidance, raw experience, generated assets a
 3. Invite the recipient to isolate a failure in synthetic form and propose a reusable change. Accept a change only after independent checks on new cases and regression checks on older tasks. Preserve negative results and the previous working version.
 4. Run later tasks with fresh contexts and changed problem families. Compare against both frozen releases and a new agent. Disclose ties, unstable findings and costs.
 
+## Can the next researcher recover the rule?
+
+Use the [decision transfer skill](../skills/check-decision-transfer/SKILL.md) to find which examples distinguish the intended action from specific alternative readings. The installed copy is under `share/rattle-evolve/skills/check-decision-transfer`.
+
+For example, a telescope schedules follow-up only when the signal reaches its lower limit and an independent calibration is valid. If every old record has a weak signal, both “never schedule” and “use the signal alone” fit the archive. One borderline valid case can separate the real rule from never scheduling and from a strict cutoff. One strong signal with a failed calibration separates it from using the signal alone. Retain which cases were observations and which were constructed.
+
+This is a finite, weighted version of a [teaching set](https://doi.org/10.1006/jcss.1995.1003) for one target. Each case covers the alternatives it contradicts. The helper keeps the cheapest subset for each coverage pattern. Equal coverage permits the same future choices, so more expensive prefixes can be discarded. For n cases and k alternatives there are at most 2ᵏ patterns per step. If an alternative agrees everywhere, even all examples together cannot distinguish it. The method says nothing about unlisted interpretations.
+
 ## What to record for a new problem
 
 Before the outcome is known, state the decision, the alternatives, the evidence available to each recipient and what would change the choice. Pin the versions used. After independent evaluation, report the action taken, any failed attempt or abstention, the check that determined the result and the effect of removing the inherited method while retaining access to the same data.

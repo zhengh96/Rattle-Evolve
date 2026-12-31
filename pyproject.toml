@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rattle-evolve"
-version = "0.3.0rc58"
+version = "0.3.0rc59"
 description = "Checkable capabilities for scientific agents"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -21,6 +21,8 @@ packages = ["rattle_evolve"]
 rattle_evolve = ["catalog.json"]
 
 [tool.setuptools.data-files]
+"share/rattle-evolve/skills/check-decision-transfer" = ["skills/check-decision-transfer/SKILL.md"]
+"share/rattle-evolve/skills/check-decision-transfer/scripts" = ["skills/check-decision-transfer/scripts/select_cases.py"]
 "share/rattle-evolve/examples/conditional_odds" = ["examples/conditional_odds/*.py", "examples/conditional_odds/odds.cpp", "examples/conditional_odds/example.json", "examples/conditional_odds/README.md"]
 "share/rattle-evolve/research" = ["research/*.md"]
 "share/rattle-evolve/tests" = ["tests/test_*.py"]
