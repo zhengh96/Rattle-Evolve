@@ -23,6 +23,10 @@ jobs:
           python-version: '3.12'
       - name: Check rational inputs across source examples
         run: python examples/test_example_inputs.py
+      - name: Check two readout times after a periodic relocation
+        run: |
+          python -m pip install --target "$RUNNER_TEMP/periodic-test" --only-binary=:all: python-flint==0.8.0 numpy==2.2.6
+          PYTHONPATH="$RUNNER_TEMP/periodic-test" python -B examples/periodic_response/test_response.py
       - name: Check completion witnesses and rational bounds
         run: |
           python examples/completion/test_completion.py
