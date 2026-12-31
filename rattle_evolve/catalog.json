@@ -365,6 +365,12 @@
     "requires": "Four simultaneous positive rational intervals for population moments at quarter and half work in both directions. Common support and an exact fourth-power density tilt.",
     "avoid": "Empirical averages alone give no coverage guarantee. Do not infer equilibration from a pass or failed sampling from a rejection."
   },
+  "work_cut": {
+    "question": "Can bounded work changes rescue both the Bennett acceptance mean and the two Kish sizes?",
+    "entry": "find_cut",
+    "requires": "Equal sample sizes, reduced works in forward and reverse process signs, a hard radius per work, a minimum mean and a minimum Kish size. Use integers or Fractions.",
+    "avoid": "A cut excludes the joint target on these observations. None is inconclusive. New samples, added states and bounds on average change are outside this test."
+  },
   "panels": {
     "question": "Which measurement panel should I buy to identify a violated difference bound at minimum worst-case cost?",
     "entry": "options",
