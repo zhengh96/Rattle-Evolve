@@ -3,7 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
-    coverage, panels,
+    coverage, panels, work_cut,
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
     judge, midpoint, pairing, pooling, prefix, profile_box, refresh, repeat, retention, tilt, window,
 )
@@ -36,6 +36,12 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_work_cut(self):
+        f, r = [supplied(8), 9], [8, supplied(9)]
+        spec = dict(radius=supplied(1, 2), mean=supplied(1, 4), kish=supplied(3, 2))
+        self.assertIsNotNone(work_cut.find_cut(f, r, **spec))
+        self.assertTrue(work_cut.verify(f, r, supplied(1, 3), **spec))
+
     def test_panels(self):
         edges = [(0, 1, supplied(1, 3), supplied(1, 3))]
         orders = [(1, (1,))]

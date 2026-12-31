@@ -9,7 +9,7 @@ from .retained import regimes
 from . import fit_stress, label_path, remaining, reported, row_access
 from . import carryover, cut_queries, fixed_truth, likelihood, linkage, midpoint, paired_variance, stopped
 from .frame_support import obstruction
-from . import coverage, panels, pool, prefix, readout
+from . import coverage, panels, pool, prefix, readout, work_cut
 
 from . import clean, common_step, count_gap, discount, enclosure, flow, grouped, headroom, joint, mixed, proposal, rare, return_bound, shared_seeds
 
@@ -516,6 +516,14 @@ def _tilt() -> None:
     _expect(tilt.assess(wider, ratio=(1, 1)).feasible, True)
 
 
+def _work_cut() -> None:
+    works = [-7, 12, 12, 12, 12]
+    args = dict(radius=1, mean=Q(1, 8), kish=2)
+    c = work_cut.find_cut(works, works, **args)
+    _expect(work_cut.verify(works, works, c, **args), True)
+    _expect(work_cut.find_cut([6], [-6], radius=0, mean=Q(1, 2), kish=1), None)
+
+
 def _panels() -> None:
     edges = [(i, (i + 1) % 4, 1, 2) for i in range(4)]
     offers = [(2, (i,)) for i in range(4)] + [(3, (0, 2))]
@@ -602,6 +610,7 @@ EXAMPLES: dict[str, Callable[[], None]] = {
     "row_access": _row_access,
     "tilt": _tilt,
     "coverage": _coverage,
+    "work_cut": _work_cut,
     "panels": _panels,
     "visits": _visits,
     "window": _window,

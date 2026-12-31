@@ -42,7 +42,8 @@ class Library(unittest.TestCase):
         doc = json.loads(p.stdout)
         self.assertEqual(doc["version"], rattle_evolve.__version__)
         entries = doc["capabilities"]
-        self.assertEqual(len(entries), 65)
+        self.assertEqual(len(entries), 66)
+        self.assertEqual(entries["work_cut"]["entry"], "find_cut")
         self.assertEqual(entries["panels"]["entry"], "options")
         self.assertEqual(entries["coverage"]["entry"], "bounds")
         self.assertEqual(entries["prefix"]["entry"], "bound")
@@ -139,6 +140,7 @@ class Library(unittest.TestCase):
             "grouped": ["Which pilot records must stay linked?"],
             "mixed": ["Can separate archives answer a new selection question?"],
             "coverage": ["Will every requested label appear?"],
+            "work_cut": ["Could changing the work values rescue a Bennett comparison?"],
             "panels": ["Which measurement panel should I buy first?"],
             "visits": ["Which simultaneous visits can a table still identify?"],
             "continuation": ["Which of three runs should we finish?"],

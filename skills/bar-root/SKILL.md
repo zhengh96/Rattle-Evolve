@@ -1,6 +1,6 @@
 ---
 name: bar-root
-description: Check a Bennett acceptance ratio root, a residual sign or a pilot bound on path overlap before changing the starting label.
+description: Check a Bennett acceptance ratio root, a residual sign, a proposed change to recorded works or a pilot bound on path overlap.
 ---
 
 Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced work arrays and their sign convention before use. Use integer or Fraction inputs, repeated once per sample. Expand frequency tables explicitly. Keep the recorded words and any input conversion separate.
@@ -9,6 +9,12 @@ Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced 
 2. Call bracket(forward, reverse, width=width, bits=bits, steps=steps). If it returns None, retain the unresolved case. For an interval, call verify on the original samples and endpoints.
 3. To audit a proposed answer d, call residual(forward, reverse, d, bits=bits). A positive lower bound puts d above the root. A negative upper bound puts d below the root. The bounds apply to a scaled residual. Report the scale with them. An interval straddling zero cannot prove convergence.
 4. When a check fails, minimize a synthetic reproducer. Return a patch against the installed revision, a separate mathematical or numerical check, regression tests, costs and remaining limitations. Keep private data and unreleased evaluations out of the patch.
+
+## Before changing recorded work values
+
+Use this route only for equal sample sizes on fixed observations. Check the signs first. For a table of B minus A gaps measured at both ends, negate the B-end column to obtain reverse process work. Include every occurrence. Record the proposed hard bound on each reduced work change and both target minima before inspecting the result.
+
+Use rattle_evolve.work_cut.find_cut with radius, mean and kish. A zero cut is valid. Check for None explicitly. Recheck any split with work_cut.verify on the original ordered inputs. A verified split rules out reaching all three minima under these changes. If no split is found, preserve the uncertainty. Read research/work_cut.md for a failure of the relaxation. Skip this test when the proposal introduces new observations or only bounds an average.
 
 ## Before spending more on label selection
 
