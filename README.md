@@ -8,6 +8,8 @@ Browse the [question index](research/preview.md) or [install from a reviewed che
 
 Before carrying an acceptance or stopping rule into a new workflow, [check which examples distinguish the rule from plausible shortcuts](skills/check-decision-transfer/SKILL.md). The standalone skill includes a Python helper. No package install or external service is required.
 
+If evaluation cases reuse observations, [check whether equally large disjoint subsets give opposite answers](skills/check-source-overlap/SKILL.md) before recommending a method.
+
 | What do you have? | What decision can it inform? | What could still go wrong? |
 |---|---|---|
 | A label distribution at each draw | [Bound the chance of seeing every required label](research/coverage.md) | A probability conditional on the path so far may not be the marginal at that draw. |
