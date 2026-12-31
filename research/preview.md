@@ -9,7 +9,7 @@ Choose the decision you face and check which evidence you have. Each module link
 | Which batch can expose a specific inconsistent report? | [panels](panels.md) | Pay once for a simultaneous panel. Later choices can use the observed readings. |
 | How many requested differences can one scale reproduce? | [reported](reported.md) | Separate required rows from optional targets. Check the witness and the disjoint conflicts. |
 | Did the calculator respond when I changed a setting? | [carryover](carryover.md) | Compare both switch directions with fresh starts. Use four independent sessions and eight vector readings. |
-| Where is a sampled Bennett root? | [bar](bar.md) | A narrow numerical bracket cannot validate physical sampling |
+| Where is a sampled Bennett root, even with missing works? | [bar](bar.md) | Fix final counts for prefix_residual. A narrow numerical bracket cannot validate physical sampling. |
 | Could bounded work changes rescue a Bennett comparison? | [work_cut](work_cut.md) | A mean can look adequate even when one observation dominates. Use reverse process signs. |
 | How accurate is a finite multistate free energy fit? | [contrast](contrast.md) | Requires positive counts and the full reduced-potential matrix |
 | Can an MBAR fit lose precision on an extreme energy row? | [fit_stress](fit_stress.md) | Test offsets and weights against six known solutions before using the solver. |

@@ -113,12 +113,15 @@ def _exp_minus(x, bits):
     return Q(low, unit), Q(high, unit)
 
 
-def _inputs(forward, reverse, bits):
+def _samples(forward, reverse, bits):
     _precision(bits)
     if any(isinstance(sample, (Mapping, Set)) for sample in (forward, reverse)):
         raise TypeError("pass individual samples with repeats, e.g. Counter.elements()")
-    f = Counter(map(_rational, forward))
-    r = Counter(map(_rational, reverse))
+    return Counter(map(_rational, forward)), Counter(map(_rational, reverse))
+
+
+def _inputs(forward, reverse, bits):
+    f, r = _samples(forward, reverse, bits)
     if not f or not r:
         raise ValueError("both work samples must be nonempty")
     return f, r, Q(f.total(), r.total())
@@ -173,6 +176,31 @@ def _evaluate(f, r, ratio, delta, bits):
 def residual(forward, reverse, delta, *, bits=96):
     """Return a signed enclosure at delta, with a positive scaling factor."""
     return _evaluate(*_inputs(forward, reverse, bits), _rational(delta), bits)
+
+
+def prefix_residual(forward, reverse, delta, *, final, bits=96):
+    """Enclose the unscaled residual over all finite missing works.
+
+    final=(n_forward, n_reverse) fixes both completed counts. Observed
+    works are immutable, equally weighted and in reduced process signs.
+    Each direction may still be empty. Only strict signs certify a side.
+    """
+    if type(final) is not tuple or len(final) != 2 or any(
+        type(n) is not int or n < 1 for n in final
+    ):
+        raise ValueError("final must be a pair of positive integer counts")
+    nf, nr = final
+    if any(isinstance(s, (str, bytes, bytearray, memoryview)) for s in (forward, reverse)):
+        raise TypeError("pass individual works, not text or binary buffers")
+    f, r = _samples(forward, reverse, bits)
+    missing_f, missing_r = nf - f.total(), nr - r.total()
+    if min(missing_f, missing_r) < 0:
+        raise ValueError("observed count exceeds final count")
+    low, high, scale = _evaluate(f, r, Q(nf, nr), _rational(delta), bits)
+    # A future term has magnitude at most one in unscaled units.
+    a, b = _exp_minus(scale, bits)
+    return Residual(min(low*a, low*b) - missing_r,
+                    max(high*a, high*b) + missing_f, Q(0))
 
 
 def _returns(rows, total):

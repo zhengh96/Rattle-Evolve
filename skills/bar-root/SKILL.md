@@ -1,6 +1,6 @@
 ---
 name: bar-root
-description: Check a Bennett acceptance ratio root, a residual sign, a proposed change to recorded works or a pilot bound on path overlap.
+description: Check a Bennett acceptance ratio root, a residual sign, whether remaining works can rescue a comparison, a proposed correction or a pilot bound on path overlap.
 ---
 
 Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced work arrays and their sign convention before use. Use integer or Fraction inputs, repeated once per sample. Expand frequency tables explicitly. Keep the recorded words and any input conversion separate.
@@ -15,6 +15,18 @@ Use an installation with rattle_evolve.bar. Confirm forward and reverse reduced 
 Use this route only for equal sample sizes on fixed observations. Check the signs first. For a table of B minus A gaps measured at both ends, negate the B-end column to obtain reverse process work. Include every occurrence. Record the proposed hard bound on each reduced work change and both target minima before inspecting the result.
 
 Use rattle_evolve.work_cut.find_cut with radius, mean and kish. A zero cut is valid. Check for None explicitly. Recheck any split with work_cut.verify on the original ordered inputs. A verified split rules out reaching all three minima under these changes. If no split is found, preserve the uncertainty. Read research/work_cut.md for a failure of the relaxation. Skip this test when the proposal introduces new observations or only bounds an average.
+
+## Before completing a fixed sample
+
+Use bar.prefix_residual(forward, reverse, delta, final=(nf, nr)) with
+the planned total counts, equal weights and immutable observations.
+An upper bound below zero puts every completed root above delta. A
+lower bound above zero puts every root below delta. Otherwise withhold
+judgment. Never add missing counts to the scaled residual in step 3.
+Only stop if these bounds contradict an actual required condition and
+partial evaluation is allowed. See the linked-report example in
+research/bar.md. Record the observed inputs, count plan and cut for
+independent replay. Recheck the conditions when the protocol changes.
 
 ## Before spending more on label selection
 

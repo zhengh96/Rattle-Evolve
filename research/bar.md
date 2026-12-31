@@ -6,6 +6,56 @@ $$R(d)=\sum_{w\in F}g(w-d,q) - \sum_{w\in R}g(w+d,1/q)=0.$$
 
 This is a numerical reference for a given sample. It says nothing about sampling bias, uncertainty, correlations or the physical accuracy of a free energy. Consult [Bennett (1976)](https://doi.org/10.1016/0021-9991%2876%2990078-4) for the estimator.
 
+## Can the remaining works still change a decision?
+
+Fix the final numbers of forward and reverse samples. Keep all observed
+values fixed and allow each missing work to be any finite real. For
+equal-weight samples the size ratio q in the equation above is the
+**final** ratio even when the current counts differ. If the observed
+terms at d sum to R and m_F, m_R are still missing, the final signed
+sum is enclosed by
+
+$$ [R-m_R, R+m_F]. $$
+
+Every forward term is between zero and one, and each reverse term is
+subtracted. The endpoints can be approached with unconstrained works.
+The code additionally encloses arithmetic error. A strictly negative
+upper bound proves the final root exceeds d. A strictly positive lower
+bound proves it lies below d. An interval touching zero is inconclusive.
+No probability or independence assumption is needed for this finite
+sample question.
+
+```python
+from rattle_evolve.bar import prefix_residual
+
+# Synthetic reduced works in process signs. One measurement remains
+# in each direction for each experiment.
+left = prefix_residual([4]*3, [-4]*3, 1, final=(4, 4))
+right = prefix_residual([-4]*3, [4]*3, -1, final=(4, 4))
+assert left.upper < 0 and right.lower > 0
+```
+
+These two completed roots must differ by more than two reduced units.
+Suppose each final report must lie within half a unit of its own root
+and the reports must agree within one unit. The triangle inequality
+limits the root difference to two. No completion can pass all three
+requirements. A separate agreement rule that does not link the reports
+to these roots would give no such conclusion.
+
+Use a pair of positive integer counts for `final`. Either observed list
+may be empty. Keep repeats. The returned `Residual` has scale zero.
+Never add missing counts directly to the scaled result of `residual`.
+For two forward works of 10 and two reverse works of 11 at zero, the
+scaled lower bound exceeds one, but one more pair can reverse the sign.
+The implementation bounds the observed sum multiplied by exp(−scale)
+after scaled evaluation and before adding the missing terms.
+
+This test does not justify dropping failed attempts, changing weights,
+estimating a mean from selectively completed experiments, or stopping
+when complete diagnostics are required. Keep the prefix, final counts,
+cuts and reasons for stopping. If precision limits the result, increase
+`bits` or continue collecting observations.
+
 ## Why a sign can disappear
 
 Take synthetic work values $F=(10-a,10+a)$ and $R=(-10-b,-10+b)$. The identity $g(x,1)+g(-x,1)=1$ gives the exact root 10. For $a=110$, $b=120$, evaluating either sum near the root in ordinary double precision can yield exactly 1 even when the two true sums differ. Directly checking a small floating residual is insufficient.

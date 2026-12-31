@@ -3,7 +3,7 @@ from fractions import Fraction as F
 import unittest
 
 from rattle_evolve import (
-    coverage, panels, work_cut,
+    bar, coverage, panels, work_cut,
     avoidance, budget, conditional, contrast, distance, enclosure, group_risk, growth, inspection,
     judge, midpoint, pairing, pooling, prefix, profile_box, refresh, repeat, retention, tilt, window,
 )
@@ -36,6 +36,12 @@ def supplied(n, d=1):
 
 
 class ExactInputs(unittest.TestCase):
+    def test_partial_works(self):
+        expected = bar.prefix_residual([F(1, 3)], [F(-1, 2)], F(1, 7), final=(2, 3))
+        actual = bar.prefix_residual([supplied(1, 3)], [supplied(-1, 2)],
+                                     supplied(1, 7), final=(2, 3))
+        self.assertEqual(actual, expected)
+
     def test_work_cut(self):
         f, r = [supplied(8), 9], [8, supplied(9)]
         spec = dict(radius=supplied(1, 2), mean=supplied(1, 4), kish=supplied(3, 2))
