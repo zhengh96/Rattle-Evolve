@@ -15,6 +15,8 @@ Compare fresh agents, fixed written guidance, raw experience, generated assets a
 
 Use the [decision transfer skill](../skills/check-decision-transfer/SKILL.md) to find which examples distinguish the intended action from specific alternative readings. The installed copy is under `share/rattle-evolve/skills/check-decision-transfer`.
 
+Cases with different answers can still share observations. The [source overlap skill](../skills/check-source-overlap/SKILL.md) reports how much an additive comparison varies across the largest sets of whole cases with no source in common. Inspect which populations disappear under each definition of source before interpreting the result.
+
 For example, a telescope schedules follow-up only when the signal reaches its lower limit and an independent calibration is valid. If every old record has a weak signal, both “never schedule” and “use the signal alone” fit the archive. One borderline valid case can separate the real rule from never scheduling and from a strict cutoff. One strong signal with a failed calibration separates it from using the signal alone. Retain which cases were observations and which were constructed.
 
 This is a finite, weighted version of a [teaching set](https://doi.org/10.1006/jcss.1995.1003) for one target. Each case covers the alternatives it contradicts. The helper keeps the cheapest subset for each coverage pattern. Equal coverage permits the same future choices, so more expensive prefixes can be discarded. For n cases and k alternatives there are at most 2ᵏ patterns per step. If an alternative agrees everywhere, even all examples together cannot distinguish it. The method says nothing about unlisted interpretations.
